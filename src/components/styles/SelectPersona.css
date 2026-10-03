@@ -1,0 +1,793 @@
+.persona-screen {
+  --persona-accent: #3b82f6;
+  --persona-soft: rgba(59, 130, 246, 0.22);
+  --persona-glow: rgba(59, 130, 246, 0.45);
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  overflow: hidden;
+  background: #06070a;
+  color: #fff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  user-select: none;
+}
+
+/* Atmospheric GTA / Animus background */
+.persona-screen__backdrop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.persona-screen__ambient {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 50% 60%, var(--persona-soft) 0%, transparent 60%),
+    radial-gradient(circle at 15% 20%, rgba(255, 255, 255, 0.03) 0%, transparent 40%),
+    linear-gradient(180deg, #050608 0%, #0a0d12 45%, #040507 100%);
+  transition: background 0.6s ease;
+}
+
+.persona-screen__grid {
+  position: absolute;
+  inset: 38% 0 0;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transform: perspective(700px) rotateX(68deg) scale(1.6);
+  transform-origin: bottom center;
+  opacity: 0.55;
+  mask-image: linear-gradient(180deg, transparent 0%, black 70%);
+}
+
+.persona-screen__vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.85) 100%);
+}
+
+.persona-screen__scanlines {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.15) 0px,
+    rgba(0, 0, 0, 0.15) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Top Telemetry Header */
+.persona-header {
+  position: absolute;
+  top: clamp(20px, 4vh, 48px);
+  left: clamp(24px, 5vw, 64px);
+  right: clamp(24px, 5vw, 64px);
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: auto;
+}
+
+.persona-header__branding {
+  display: flex;
+  flex-direction: column;
+}
+
+.persona-header__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  width: fit-content;
+}
+
+.persona-header__pulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--persona-accent);
+  box-shadow: 0 0 8px var(--persona-accent);
+  animation: persona-pulse 2s infinite ease-in-out;
+}
+
+@keyframes persona-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.persona-header__code {
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.persona-header__title {
+  margin: 12px 0 4px;
+  font-size: clamp(34px, 5.5vw, 68px);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  font-style: italic;
+  text-transform: uppercase;
+  line-height: 0.9;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+.persona-header__tagline {
+  margin: 0;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+}
+
+.persona-header__telemetry {
+  display: flex;
+  gap: 20px;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+}
+
+.persona-telemetry-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.persona-telemetry-label {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: rgba(255, 255, 255, 0.35);
+}
+
+.persona-telemetry-val {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  transition: color 0.3s ease;
+}
+
+/* Character Selection Stage */
+.persona-stage {
+  position: absolute;
+  inset: 15% 4% 17%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+}
+
+.persona-roster {
+  position: relative;
+  width: min(1080px, 86vw);
+  height: min(65vh, 600px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(12px, 2.5vw, 36px);
+}
+
+/* Character Card */
+.persona-card {
+  --card-accent: #3b82f6;
+  --card-glow: rgba(59, 130, 246, 0.45);
+  position: relative;
+  flex: 1 1 0;
+  height: 92%;
+  max-width: 360px;
+  min-width: 0;
+  padding: 0;
+  background: #0d1015;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  overflow: hidden;
+  cursor: pointer;
+  text-align: left;
+  outline: none;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
+  transform-origin: center bottom;
+  will-change: transform, opacity, filter;
+}
+
+.persona-card.is-selected {
+  z-index: 8;
+  height: 100%;
+  border-color: var(--card-accent);
+  box-shadow:
+    0 0 0 1px var(--card-accent),
+    0 0 45px var(--card-glow),
+    0 35px 80px rgba(0, 0, 0, 0.85);
+}
+
+.persona-card.is-hovered:not(.is-selected) {
+  z-index: 7;
+  border-color: rgba(255, 255, 255, 0.35);
+  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15), 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+.persona-card__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  pointer-events: none;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.persona-card.is-selected .persona-card__image {
+  transform: scale(1.04);
+}
+
+.persona-card__gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0.1) 0%,
+    rgba(0, 0, 0, 0.15) 35%,
+    rgba(6, 8, 12, 0.75) 70%,
+    rgba(6, 8, 12, 0.98) 100%
+  );
+  pointer-events: none;
+}
+
+.persona-card__border {
+  position: absolute;
+  inset: 0;
+  border: 1px solid transparent;
+  pointer-events: none;
+  transition: border-color 0.3s ease;
+}
+
+.persona-card.is-selected .persona-card__border {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Card Top Badges */
+.persona-card__top-badge {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  z-index: 3;
+}
+
+.persona-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  padding: 4px 8px;
+  border-radius: 2px;
+}
+
+.persona-badge.is-active {
+  background: var(--card-accent);
+  color: #07090d;
+}
+
+.persona-badge__dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #07090d;
+}
+
+.persona-badge.is-preview {
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.persona-badge.is-idle {
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Card Bottom Details */
+.persona-card__details {
+  position: absolute;
+  left: 20px;
+  right: 20px;
+  bottom: 22px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.persona-card__index-tag {
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  color: var(--card-accent);
+  font-weight: 700;
+}
+
+.persona-card__name {
+  font-size: clamp(26px, 3.2vw, 44px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.92;
+  color: #fff;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
+}
+
+.persona-card__subtitle {
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.12em;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.4;
+  margin-top: 2px;
+}
+
+/* Nav Arrows */
+.persona-nav-arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 10;
+  width: 52px;
+  height: 52px;
+  transform: translateY(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(12, 16, 22, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(10px);
+  border-radius: 4px;
+  color: #fff;
+  font-size: 32px;
+  line-height: 1;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.persona-nav-arrow:hover:not(:disabled) {
+  background: rgba(20, 26, 36, 0.9);
+  border-color: var(--persona-accent);
+  color: var(--persona-accent);
+  transform: translateY(-50%) scale(1.08);
+}
+
+.persona-nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.persona-nav-arrow--left {
+  left: 0;
+}
+
+.persona-nav-arrow--right {
+  right: 0;
+}
+
+/* GTA V-inspired Info / Stat Panel */
+.persona-info-panel {
+  position: absolute;
+  right: clamp(20px, 4vw, 56px);
+  bottom: clamp(68px, 11vh, 100px);
+  z-index: 15;
+  width: min(290px, 28vw);
+  background: rgba(8, 11, 16, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 3px solid var(--persona-accent);
+  backdrop-filter: blur(16px);
+  border-radius: 3px;
+  padding: 16px 18px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+  transition: border-color 0.4s ease;
+}
+
+.persona-info-panel__header {
+  margin-bottom: 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding-bottom: 10px;
+}
+
+.persona-info-panel__tag {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 8px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.persona-info-panel__id {
+  font-weight: 700;
+  transition: color 0.3s ease;
+}
+
+.persona-info-panel__title {
+  margin: 6px 0 2px;
+  font-size: 22px;
+  font-weight: 800;
+  font-style: italic;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.persona-info-panel__desc {
+  margin: 0;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 9px;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: 0.08em;
+}
+
+.persona-info-panel__list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.persona-trait-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.persona-trait-row__info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+}
+
+.persona-trait-row__index {
+  font-size: 8px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.15em;
+}
+
+.persona-trait-row__name {
+  font-size: 9px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.persona-trait-row__meter {
+  width: 100%;
+  height: 2px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+.persona-trait-row__bar {
+  height: 100%;
+  width: 100%;
+  border-radius: 1px;
+  transition: background-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Mouse Confirm Button */
+.persona-confirm-btn {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--persona-accent);
+  border-radius: 2px;
+  cursor: pointer;
+  overflow: hidden;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.persona-confirm-btn__bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.15;
+  transition: opacity 0.25s ease;
+}
+
+.persona-confirm-btn:hover:not(:disabled) .persona-confirm-btn__bg {
+  opacity: 0.35;
+}
+
+.persona-confirm-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--persona-glow);
+}
+
+.persona-confirm-btn__text {
+  position: relative;
+  z-index: 2;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+}
+
+.persona-confirm-btn__key {
+  position: relative;
+  z-index: 2;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 9px;
+  padding: 2px 6px;
+  background: rgba(0, 0, 0, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* GTA V-style character selector radial pill HUD */
+.persona-wheel-pill {
+  position: absolute;
+  bottom: clamp(68px, 10vh, 92px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  display: flex;
+  gap: 6px;
+  padding: 4px 6px;
+  background: rgba(10, 14, 20, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  border-radius: 30px;
+}
+
+.persona-wheel-tab {
+  --tab-accent: #3b82f6;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  color: rgba(255, 255, 255, 0.55);
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.persona-wheel-tab__indicator {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transition: all 0.2s ease;
+}
+
+.persona-wheel-tab.is-active {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--tab-accent);
+}
+
+.persona-wheel-tab.is-active .persona-wheel-tab__indicator {
+  background: var(--tab-accent);
+  box-shadow: 0 0 8px var(--tab-accent);
+}
+
+.persona-wheel-tab:hover:not(.is-active) {
+  color: rgba(255, 255, 255, 0.85);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Footer Hints */
+.persona-footer {
+  position: absolute;
+  bottom: clamp(18px, 3vh, 32px);
+  left: clamp(24px, 5vw, 64px);
+  right: clamp(24px, 5vw, 64px);
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.persona-footer__hints {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.persona-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 20px;
+  padding: 0 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 8px;
+}
+
+.persona-footer__progress {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* Confirmation Overlay Animation */
+.persona-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(3, 4, 7, 0.85);
+  backdrop-filter: blur(12px);
+}
+
+.persona-confirm-overlay__flash {
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  animation: confirm-flash 0.8s ease-out forwards;
+  pointer-events: none;
+}
+
+@keyframes confirm-flash {
+  0% { opacity: 0.6; }
+  100% { opacity: 0.08; }
+}
+
+.persona-confirm-modal {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 480px;
+  padding: 36px 40px;
+  background: rgba(9, 12, 18, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 4px;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
+}
+
+.persona-confirm-modal__telemetry {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 9px;
+  letter-spacing: 0.26em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+}
+
+.persona-confirm-modal__dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  animation: persona-pulse 1s infinite;
+}
+
+.persona-confirm-modal__name {
+  margin: 14px 0 6px;
+  font-size: clamp(38px, 6vw, 64px);
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.persona-confirm-modal__subtitle {
+  margin: 0 0 24px;
+  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.persona-confirm-modal__track {
+  width: 100%;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.persona-confirm-modal__fill {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+}
+
+/* Responsive Adaptations */
+@media (max-width: 1024px) {
+  .persona-info-panel {
+    display: none;
+  }
+  .persona-roster {
+    width: 92vw;
+    height: 56vh;
+    gap: 16px;
+  }
+}
+
+@media (max-width: 640px) {
+  .persona-header__telemetry {
+    display: none;
+  }
+  .persona-header__title {
+    font-size: 36px;
+  }
+  .persona-roster {
+    width: 96vw;
+    height: 54vh;
+    gap: 8px;
+  }
+  .persona-card {
+    height: 85%;
+  }
+  .persona-card.is-selected {
+    height: 98%;
+  }
+  .persona-card__name {
+    font-size: 24px;
+  }
+  .persona-card__subtitle {
+    display: none;
+  }
+  .persona-footer__hints {
+    gap: 10px;
+    font-size: 8px;
+  }
+  .persona-footer__progress {
+    display: none;
+  }
+  .persona-wheel-pill {
+    bottom: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .persona-card {
+    transition: none !important;
+  }
+  .persona-screen__pulse {
+    animation: none;
+  }
+}
