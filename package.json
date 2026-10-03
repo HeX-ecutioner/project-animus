@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/package.json",
   "name": "project-animus",
   "private": true,
-  "version": "0.1.0",
-  "codename": "Alpha",
+  "version": "0.2.0",
+  "codename": "Beta",
   "type": "module",
   "scripts": {
     "dev": "vite",
