@@ -2,6 +2,12 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.3.3-gamma] - 2026-10-05
+
+### Changed
+
+- Added a GTA V + Assassin's Creed inspired favicon.
+
 ## [0.3.2-gamma] - 2026-10-04
 
 ### Changed
