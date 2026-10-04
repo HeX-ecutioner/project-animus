@@ -84,7 +84,7 @@
 .persona-header__badge {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
   padding: 4px 10px;
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -93,8 +93,9 @@
 }
 
 .persona-header__pulse {
-  width: 6px;
-  height: 6px;
+  flex: 0 0 7px;
+  margin: 0 4px 0 0;
+  height: 7px;
   border-radius: 50%;
   background: var(--persona-accent);
   box-shadow: 0 0 8px var(--persona-accent);
@@ -107,25 +108,15 @@
 }
 
 .persona-header__code {
+  margin: 1.1px 0 0 0;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
   font-size: 10px;
   letter-spacing: 0.22em;
   color: rgba(255, 255, 255, 0.75);
 }
 
-.persona-header__title {
-  margin: 12px 0 4px;
-  font-size: clamp(34px, 5.5vw, 68px);
-  font-weight: 900;
-  letter-spacing: -0.04em;
-  font-style: italic;
-  text-transform: uppercase;
-  line-height: 0.9;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.8);
-}
-
 .persona-header__tagline {
-  margin: 0;
+  margin: 5px 0;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
   font-size: 11px;
   letter-spacing: 0.16em;
@@ -147,36 +138,48 @@
 }
 
 .persona-telemetry-label {
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.2em;
   color: rgba(255, 255, 255, 0.35);
 }
 
 .persona-telemetry-val {
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.12em;
   transition: color 0.3s ease;
 }
 
-/* Character Selection Stage */
 .persona-stage {
   position: absolute;
-  inset: 15% 4% 17%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  inset: 0;
   z-index: 5;
 }
 
 .persona-roster {
-  position: relative;
-  width: min(1080px, 86vw);
-  height: min(65vh, 600px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(12px, 2.5vw, 36px);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  background: #050608;
+}
+
+.persona-background-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+  object-position: center;
+
+  pointer-events: none;
+
+  will-change: opacity, transform, filter;
 }
 
 /* Character Card */
@@ -215,21 +218,6 @@
   z-index: 7;
   border-color: rgba(255, 255, 255, 0.35);
   box-shadow: 0 0 25px rgba(255, 255, 255, 0.15), 0 25px 60px rgba(0, 0, 0, 0.7);
-}
-
-.persona-card__image {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 15%;
-  pointer-events: none;
-  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.persona-card.is-selected .persona-card__image {
-  transform: scale(1.04);
 }
 
 .persona-card__gradient {
@@ -349,10 +337,10 @@
   z-index: 10;
   width: 52px;
   height: 52px;
-  transform: translateY(-50%);
   display: flex;
   align-items: center;
   justify-content: center;
+  transform: translateY(-50%);
   background: rgba(12, 16, 22, 0.65);
   border: 1px solid rgba(255, 255, 255, 0.18);
   backdrop-filter: blur(10px);
@@ -362,6 +350,11 @@
   line-height: 1;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.persona-nav-arrow span {
+  display: block;
+  transform: translateY(-5px);
 }
 
 .persona-nav-arrow:hover:not(:disabled) {
@@ -377,26 +370,25 @@
 }
 
 .persona-nav-arrow--left {
-  left: 0;
+  left: clamp(24px, 5vw, 64px);
 }
 
 .persona-nav-arrow--right {
-  right: 0;
+  right: clamp(24px, 5vw, 64px);
 }
 
-/* GTA V-inspired Info / Stat Panel */
 .persona-info-panel {
   position: absolute;
-  right: clamp(20px, 4vw, 56px);
-  bottom: clamp(68px, 11vh, 100px);
+  right: clamp(24px, 5vw, 64px);
+  bottom: clamp(18px, 3vh, 32px);
   z-index: 15;
-  width: min(290px, 28vw);
+  width: min(320px, 32vw);
   background: rgba(8, 11, 16, 0.82);
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-left: 3px solid var(--persona-accent);
   backdrop-filter: blur(16px);
   border-radius: 3px;
-  padding: 16px 18px;
+  padding: 18px 20px;
   box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
   transition: border-color 0.4s ease;
 }
@@ -412,13 +404,13 @@
   justify-content: space-between;
   align-items: center;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-  font-size: 8px;
+  font-size: 9px;
   letter-spacing: 0.22em;
   color: rgba(255, 255, 255, 0.4);
 }
 
 .persona-info-panel__id {
-  font-weight: 700;
+  font-weight: 800;
   transition: color 0.3s ease;
 }
 
@@ -434,7 +426,7 @@
 .persona-info-panel__desc {
   margin: 0;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-  font-size: 9px;
+  font-size: 10px;
   color: rgba(255, 255, 255, 0.6);
   letter-spacing: 0.08em;
 }
@@ -488,7 +480,6 @@
   transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
-/* Mouse Confirm Button */
 .persona-confirm-btn {
   position: relative;
   width: 100%;
@@ -531,10 +522,9 @@
 }
 
 .persona-confirm-btn__key {
-  position: relative;
   z-index: 2;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-  font-size: 9px;
+  font-size: 9.5px;
   padding: 2px 6px;
   background: rgba(0, 0, 0, 0.4);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -579,8 +569,8 @@
 }
 
 .persona-wheel-tab__indicator {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.25);
   transition: all 0.2s ease;
@@ -613,7 +603,7 @@
   align-items: center;
   justify-content: space-between;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 0.18em;
   color: rgba(255, 255, 255, 0.45);
 }
@@ -644,10 +634,6 @@ kbd {
   font-size: 8px;
 }
 
-.persona-footer__progress {
-  color: rgba(255, 255, 255, 0.35);
-}
-
 /* Confirmation Overlay Animation */
 .persona-confirm-overlay {
   position: fixed;
@@ -676,9 +662,11 @@ kbd {
 .persona-confirm-modal {
   position: relative;
   z-index: 2;
-  text-align: center;
-  max-width: 480px;
+  box-sizing: border-box;
+  width: fit-content;
+  max-width: calc(100vw - 48px);
   padding: 36px 40px;
+  text-align: center;
   background: rgba(9, 12, 18, 0.95);
   border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 4px;
@@ -688,6 +676,7 @@ kbd {
 .persona-confirm-modal__telemetry {
   display: inline-flex;
   align-items: center;
+  line-height: 1;
   gap: 8px;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
   font-size: 9px;
@@ -697,6 +686,8 @@ kbd {
 }
 
 .persona-confirm-modal__dot {
+  display: block;
+  flex: 0 0 6px;
   width: 6px;
   height: 6px;
   border-radius: 50%;
@@ -705,12 +696,13 @@ kbd {
 
 .persona-confirm-modal__name {
   margin: 14px 0 6px;
-  font-size: clamp(38px, 6vw, 64px);
+  font-size: clamp(32px, 5vw, 52px);
   font-weight: 900;
   font-style: italic;
   letter-spacing: -0.04em;
   line-height: 0.9;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 
 .persona-confirm-modal__subtitle {
@@ -738,7 +730,7 @@ kbd {
 /* Responsive Adaptations */
 @media (max-width: 1024px) {
   .persona-info-panel {
-    display: none;
+    width: min(360px, calc(100vw - 48px));
   }
   .persona-roster {
     width: 92vw;
@@ -750,9 +742,6 @@ kbd {
 @media (max-width: 640px) {
   .persona-header__telemetry {
     display: none;
-  }
-  .persona-header__title {
-    font-size: 36px;
   }
   .persona-roster {
     width: 96vw;
@@ -774,9 +763,6 @@ kbd {
   .persona-footer__hints {
     gap: 10px;
     font-size: 8px;
-  }
-  .persona-footer__progress {
-    display: none;
   }
   .persona-wheel-pill {
     bottom: 58px;

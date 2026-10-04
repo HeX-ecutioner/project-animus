@@ -56,7 +56,7 @@ const PERSONA_CONFIGS: Record<PersonaId, PersonaConfig> = {
     accent: '#22c55e',
     accentSoft: 'rgba(34, 197, 94, 0.22)',
     glow: 'rgba(34, 197, 94, 0.45)',
-    subtitle: 'Player 01 — Ready.',
+    subtitle: 'Ready Player One.',
     items: [
       'Player 01',
       'Games',
@@ -70,11 +70,11 @@ const PERSONA_CONFIGS: Record<PersonaId, PersonaConfig> = {
 const imageFor = (id: PersonaId): string => {
   switch (id) {
     case 'casual':
-      return new URL('../assets/characters/character-casual.jpg', import.meta.url).href;
+      return new URL('../assets/archetypes/casual.png', import.meta.url).href;
     case 'professional':
-      return new URL('../assets/characters/character-professional.jpg', import.meta.url).href;
+      return new URL('../assets/archetypes/professional.png', import.meta.url).href;
     case 'gamer':
-      return new URL('../assets/characters/character-gamer.jpg', import.meta.url).href;
+      return new URL('../assets/archetypes/gamer.png', import.meta.url).href;
   }
 };
 
@@ -131,9 +131,9 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
     <motion.main
       className="persona-screen"
       style={{
-        '--persona-accent': activeConfig.accent,
-        '--persona-soft': activeConfig.accentSoft,
-        '--persona-glow': activeConfig.glow
+        '--persona-accent': selectedConfig.accent,
+        '--persona-soft': selectedConfig.accentSoft,
+        '--persona-glow': selectedConfig.glow
       } as React.CSSProperties}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
@@ -154,16 +154,13 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
         <div className="persona-header__branding">
           <div className="persona-header__badge">
             <span className="persona-header__pulse" />
-            <span className="persona-header__code">ANIMUS // 03-ARCHIVE</span>
+            <span className="persona-header__code">ANIMUS // ONLINE</span>
           </div>
-          <h1 className="persona-header__title">SELECT PERSONA</h1>
           <p className="persona-header__tagline">Synchronize subject archetype profile</p>
         </div>
 
         <div className="persona-header__telemetry">
           <div className="persona-telemetry-item">
-            <span className="persona-telemetry-label">SYSTEM</span>
-            <span className="persona-telemetry-val">READY</span>
           </div>
           <div className="persona-telemetry-item">
             <span className="persona-telemetry-label">ACTIVE SELECTION</span>
@@ -189,78 +186,28 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
           <span>‹</span>
         </button>
 
-        <div className="persona-roster">
-          {ORDER.map((id, index) => {
-            const config = PERSONA_CONFIGS[id];
+        <div className="persona-roster" aria-hidden="true">
+          {ORDER.map((id) => {
             const isSelected = id === selected;
-            const isHovered = id === hovered;
-            const isPreviewDominant = id === activePersonaId;
 
             return (
-              <motion.button
+              <motion.img
                 key={id}
-                type="button"
-                className={`persona-card ${isSelected ? 'is-selected' : ''} ${isHovered ? 'is-hovered' : ''}`}
-                onClick={() => {
-                  if (confirming) return;
-                  if (isSelected) {
-                    handleConfirm();
-                  } else {
-                    setSelected(id);
-                    setHovered(null);
-                  }
-                }}
-                onMouseEnter={() => {
-                  if (!confirming) setHovered(id);
-                }}
+                src={imageFor(id)}
+                alt=""
+                className="persona-background-image"
                 animate={{
-                  scale: isPreviewDominant ? 1.05 : 0.86,
-                  y: isPreviewDominant ? -12 : 8,
-                  opacity: isPreviewDominant ? 1 : 0.44,
-                  filter: isPreviewDominant
-                    ? 'grayscale(0%) contrast(1.08) brightness(1)'
-                    : 'grayscale(65%) contrast(0.9) brightness(0.65)'
+                  opacity: isSelected ? 1 : 0,
+                  scale: isSelected ? 1 : 1.02,
+                  filter: isSelected
+                    ? 'blur(0px) saturate(1)'
+                    : 'blur(2px) saturate(0.75)',
                 }}
-                transition={{ type: 'spring', stiffness: 240, damping: 24 }}
-                style={{
-                  '--card-accent': config.accent,
-                  '--card-glow': config.glow
-                } as React.CSSProperties}
-                aria-pressed={isSelected}
-                disabled={confirming}
-              >
-                {/* Character portrait */}
-                <img
-                  src={imageFor(id)}
-                  alt={`Persona ${config.name}`}
-                  className="persona-card__image"
-                />
-
-                {/* Shading, scanlines, and edge highlights */}
-                <div className="persona-card__gradient" />
-                <div className="persona-card__border" />
-
-                {/* Top Badge: Selection Status */}
-                <div className="persona-card__top-badge">
-                  {isSelected ? (
-                    <span className="persona-badge is-active">
-                      <span className="persona-badge__dot" />
-                      SELECTED
-                    </span>
-                  ) : isHovered ? (
-                    <span className="persona-badge is-preview">PREVIEW</span>
-                  ) : (
-                    <span className="persona-badge is-idle">0{index + 1}</span>
-                  )}
-                </div>
-
-                {/* Bottom Card Identity Info */}
-                <div className="persona-card__details">
-                  <div className="persona-card__index-tag">ARCHETYPE 0{index + 1}</div>
-                  <strong className="persona-card__name">{config.name.toUpperCase()}</strong>
-                  <span className="persona-card__subtitle">{config.subtitle}</span>
-                </div>
-              </motion.button>
+                transition={{
+                  duration: 0.8,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              />
             );
           })}
         </div>
@@ -275,58 +222,80 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
         </button>
       </section>
 
-      {/* GTA V-inspired Persona Info / Stat Panel */}
-      <aside className="persona-info-panel" aria-label="Persona Characteristics">
-        <div className="persona-info-panel__header">
-          <div className="persona-info-panel__tag">
-            <span>SPECIFICATION</span>
-            <span className="persona-info-panel__id" style={{ color: activeConfig.accent }}>
-              [{activeConfig.name.toUpperCase()}]
-            </span>
-          </div>
-          <h2 className="persona-info-panel__title">{activeConfig.name}</h2>
-          <p className="persona-info-panel__desc">{activeConfig.subtitle}</p>
-        </div>
-
-        <div className="persona-info-panel__list">
-          {activeConfig.items.map((item, idx) => (
-            <div className="persona-trait-row" key={item}>
-              <div className="persona-trait-row__info">
-                <span className="persona-trait-row__index">0{idx + 1}</span>
-                <span className="persona-trait-row__name">{item}</span>
+      <AnimatePresence mode="wait">
+        {hovered && (
+          <motion.aside
+            key={activePersonaId}
+            className="persona-info-panel"
+            aria-label="Persona Characteristics"
+            style={{
+              '--persona-accent': activeConfig.accent,
+              '--persona-glow': activeConfig.glow
+            } as React.CSSProperties}
+            initial={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
+            exit={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
+            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <div className="persona-info-panel__header">
+              <div className="persona-info-panel__tag">
+                <span>SPECIFICATION</span>
+                <span className="persona-info-panel__id" style={{ color: activeConfig.accent }}>
+                  [PREVIEW]
+                </span>
               </div>
-              <div className="persona-trait-row__meter" aria-hidden="true">
-                <div
-                  className="persona-trait-row__bar"
-                  style={{
-                    backgroundColor: activeConfig.accent,
-                    boxShadow: `0 0 10px ${activeConfig.accent}`
-                  }}
-                />
-              </div>
+              <h2 className="persona-info-panel__title">{activeConfig.name}</h2>
+              <p className="persona-info-panel__desc">{activeConfig.subtitle}</p>
             </div>
-          ))}
-        </div>
 
-        {/* Mouse direct confirmation button */}
-        <button
-          type="button"
-          onClick={handleConfirm}
-          disabled={confirming}
-          className="persona-confirm-btn"
-          style={{
-            borderColor: selectedConfig.accent,
-            color: '#fff'
-          }}
-        >
-          <span className="persona-confirm-btn__bg" style={{ backgroundColor: selectedConfig.accent }} />
-          <span className="persona-confirm-btn__text">CONFIRM {selectedConfig.name.toUpperCase()}</span>
-          <span className="persona-confirm-btn__key">↵ ENTER</span>
-        </button>
-      </aside>
+            <div className="persona-info-panel__list">
+              {activeConfig.items.map((item, idx) => (
+                <motion.div
+                  className="persona-trait-row"
+                  key={item}
+                  initial={{ opacity: 0, y: 5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.25,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
+                >
+                  <div className="persona-trait-row__info">
+                    <span className="persona-trait-row__index">0{idx + 1}</span>
+                    <span className="persona-trait-row__name">{item}</span>
+                  </div>
+                  <div className="persona-trait-row__meter" aria-hidden="true">
+                    <div
+                      className="persona-trait-row__bar"
+                      style={{
+                        backgroundColor: activeConfig.accent,
+                        boxShadow: `0 0 10px ${activeConfig.accent}`
+                      }}
+                    />
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+
+            <div
+              className="persona-confirm-btn"
+              style={{
+                borderColor: activeConfig.accent,
+                color: '#fff',
+                cursor: 'default'
+              }}
+            >
+              <span className="persona-confirm-btn__bg" style={{ backgroundColor: activeConfig.accent }} />
+              <span className="persona-confirm-btn__text">CONFIRM SELECTION</span>
+              <span className="persona-confirm-btn__key">CLICK</span>
+            </div>
+          </motion.aside>
+        )}
+      </AnimatePresence>
 
       {/* GTA V-style character selector radial pill HUD at the bottom */}
-      <div className="persona-wheel-pill">
+      <div className="persona-wheel-pill" onMouseLeave={() => setHovered(null)}>
         {ORDER.map((id) => {
           const config = PERSONA_CONFIGS[id];
           const isSelected = id === selected;
@@ -335,6 +304,9 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
               key={id}
               type="button"
               className={`persona-wheel-tab ${isSelected ? 'is-active' : ''}`}
+              onMouseEnter={() => {
+                if (!confirming) setHovered(id);
+              }}
               onClick={() => {
                 if (confirming) return;
                 setSelected(id);
@@ -357,10 +329,7 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
           <span className="persona-hint"><kbd>←</kbd><kbd>→</kbd> NAVIGATE</span>
           <span className="persona-hint"><kbd>HOVER</kbd> PREVIEW</span>
           <span className="persona-hint"><kbd>CLICK</kbd> SELECT</span>
-          <span className="persona-hint"><kbd>ENTER</kbd> CONFIRM</span>
-        </div>
-        <div className="persona-footer__progress">
-          PERSONA {String(ORDER.indexOf(selected) + 1).padStart(2, '0')} / 03
+          <span className="persona-hint"><kbd>ENTER</kbd> SYNCHRONIZE</span>
         </div>
       </footer>
 
@@ -386,7 +355,7 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
             >
               <div className="persona-confirm-modal__telemetry">
                 <span className="persona-confirm-modal__dot" style={{ backgroundColor: selectedConfig.accent }} />
-                <span>SYNCHRONIZING ANIMUS ARCHIVE</span>
+                <span>SYNCHRONIZING MEMORIES</span>
               </div>
               <h2 className="persona-confirm-modal__name" style={{ color: selectedConfig.accent }}>
                 {selectedConfig.name.toUpperCase()}
