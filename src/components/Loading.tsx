@@ -237,9 +237,14 @@ function SecretLoading({ onComplete }: LoadingProps) {
       className="animus-loading animus-loading--secret"
       initial={{ opacity: 1 }}
       animate={{ opacity: fading ? 0 : 1 }}
+      exit={{
+        opacity: 0,
+        scale: 1.12,
+        filter: 'blur(12px)'
+      }}
       transition={{
         duration: 0.75,
-        ease: 'easeInOut',
+        ease: [0.76, 0, 0.24, 1],
       }}
       aria-label="Secret Animus loading screen"
     >
@@ -359,6 +364,15 @@ export const Loading = ({ onComplete }: LoadingProps) => {
       className="animus-loading"
       initial={{ opacity: 1 }}
       animate={{ opacity: 1 }}
+      exit={{
+        opacity: 0,
+        scale: 1.16,
+        filter: 'blur(14px)'
+      }}
+      transition={{
+        duration: 0.25,
+        ease: [0.76, 0, 0.24, 1],
+      }}
       aria-label="Animus synchronization loading screen"
     >
       <div

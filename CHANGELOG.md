@@ -2,6 +2,17 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.3.2-gamma] - 2026-10-04
+
+### Changed
+
+- Added an explicit cinematic exit animation to the normal loading screen:
+  - zooms outward slightly
+  - fades out
+- Replaced SelectPersona’s simple opacity fade with a staged entrance:
+  - uses a subtle inset reveal
+  - sharpens and expands into the full screen
+
 ## [0.3.1-gamma] - 2026-10-04
 
 ### Changed

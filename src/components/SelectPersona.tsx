@@ -135,10 +135,24 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
         '--persona-soft': selectedConfig.accentSoft,
         '--persona-glow': selectedConfig.glow
       } as React.CSSProperties}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
+      initial={{
+        opacity: 0,
+        scale: 0.94,
+        filter: 'blur(12px)',
+        clipPath: 'inset(7% 5% 7% 5%)'
+      }}
+      animate={{
+        opacity: 1,
+        scale: 1,
+        filter: 'blur(0px)',
+        clipPath: 'inset(0% 0% 0% 0%)'
+      }}
       exit={{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }}
-      transition={{ duration: 0.55 }}
+      transition={{
+        duration: 0.9,
+        delay: 0.08,
+        ease: [0.16, 1, 0.3, 1]
+      }}
       aria-label="Select Persona"
     >
       {/* Cinematic GTA-style background atmosphere */}
