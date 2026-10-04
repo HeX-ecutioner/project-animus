@@ -1,0 +1,55 @@
+# Changelog
+
+All notable changes to Project Animus are documented here.
+
+## [0.3.1-gamma] - 2026-10-04
+
+### Changed
+
+- Enhanced the SelectPersona screen with the visual treatment and updated persona presentation.
+- Refined SelectPersona layout, styling, responsive behavior, and interaction details.
+
+## [0.3.0-gamma] - 2026-10-04
+
+### Added
+
+- Added three new archetype assets:
+  - Casual
+  - Professional
+  - Gamer
+- Added the Animus loading screen with synchronization progress, telemetry, animated effects, and reduced-motion handling.
+- Added a reusable FullscreenGate component for fullscreen initialization.
+- Added the SelectPersona experience with:
+  - Persona navigation and selection
+  - Keyboard controls
+  - Persona-specific characteristics and statistics
+  - Confirmation and synchronization flow
+  - Responsive Animus/GTA-inspired styling
+
+### Changed
+
+- Refactored the application flow to transition from loading into persona selection and then the main experience.
+- Replaced the initial character image set with the new archetype assets.
+- Removed outdated character images and unused SVG/image assets.
+- Simplified the global stylesheet after moving screen-specific styling into component styles.
+
+## [0.2.0-beta] - 2026-10-04
+
+### Added
+
+- Added the Animus loading screen with synchronization progress, telemetry, animated effects, and reduced-motion handling.
+- Added the initial Animus lifecycle and persona-selection application flow.
+
+### Changed
+
+- Refactored the application shell to use loading state and lifecycle context.
+- Simplified the global stylesheet by removing unused starter variables and styles.
+
+## [0.1.0-alpha] - 2026-10-04
+
+### Added
+
+- Initialized Project Animus using Vite, React TSX, Motion, and Tailwind.
+- Added the initial application shell, favicon, starter assets, and build configuration.
+- Added Animus lifecycle and persona types.
+- Added context providers for lifecycle state and persona management.
