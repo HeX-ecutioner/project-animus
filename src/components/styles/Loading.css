@@ -146,10 +146,6 @@
     );
 }
 
-/* --------------------------------------------------
-   Main content
--------------------------------------------------- */
-
 .animus-loading__content {
   position: relative;
 
@@ -171,10 +167,6 @@
     opacity,
     filter;
 }
-
-/* --------------------------------------------------
-   Top microtext
--------------------------------------------------- */
 
 .animus-loading__topline {
   display: grid;
@@ -206,10 +198,6 @@
 .animus-loading__topline span:nth-child(3) {
   text-align: right;
 }
-
-/* --------------------------------------------------
-   Central stage
--------------------------------------------------- */
 
 .animus-loading__stage {
   position: relative;
@@ -305,10 +293,6 @@
     animusRingThree 25s linear infinite;
 }
 
-/* --------------------------------------------------
-   Crosshair
--------------------------------------------------- */
-
 .animus-loading__crosshair {
   position: absolute;
 
@@ -341,10 +325,6 @@
   transform: translateX(-50%);
 }
 
-/* --------------------------------------------------
-   Side data
--------------------------------------------------- */
-
 .animus-loading__side-data {
   display: flex;
   flex-direction: column;
@@ -373,10 +353,6 @@
   justify-self: end;
   text-align: right;
 }
-
-/* --------------------------------------------------
-   Status copy
--------------------------------------------------- */
 
 .animus-loading__copy {
   display: flex;
@@ -414,10 +390,6 @@
   animation:
     animusBlink 0.9s steps(1, end) infinite;
 }
-
-/* --------------------------------------------------
-   Progress
--------------------------------------------------- */
 
 .animus-loading__progress {
   width: min(760px, 72vw);
@@ -474,12 +446,6 @@
   will-change: width;
 }
 
-/*
-   The old vertical "|" pointer is intentionally gone.
-   This is now a small glowing dot sitting directly
-   on the progress line.
-*/
-
 .animus-loading__progress-glow {
   position: absolute;
 
@@ -517,10 +483,6 @@
   text-transform: uppercase;
 }
 
-/* --------------------------------------------------
-   Bottom line
--------------------------------------------------- */
-
 .animus-loading__bottomline {
   display: flex;
   justify-content: space-between;
@@ -547,183 +509,6 @@
 .animus-loading__bottomline span:last-child {
   text-align: right;
 }
-
-/* --------------------------------------------------
-   Secret variant
--------------------------------------------------- */
-
-.animus-loading--secret {
-  display: grid;
-  place-items: center;
-
-  background:
-    radial-gradient(
-      circle at center,
-      rgba(24, 52, 63, 0.22),
-      transparent 48%
-    ),
-    #010508;
-}
-
-.secret-grid {
-  position: absolute;
-  inset: 0;
-
-  background-image:
-    linear-gradient(
-      rgba(130, 200, 218, 0.055) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(130, 200, 218, 0.055) 1px,
-      transparent 1px
-    );
-
-  background-size: 42px 42px;
-
-  opacity: 0.3;
-}
-
-.secret-noise {
-  position: absolute;
-  inset: 0;
-
-  opacity: 0.08;
-
-  background:
-    repeating-linear-gradient(
-      0deg,
-      transparent 0,
-      transparent 2px,
-      rgba(255, 255, 255, 0.12) 3px
-    );
-
-  pointer-events: none;
-}
-
-.secret-terminal {
-  position: relative;
-
-  display: flex;
-  flex-direction: column;
-
-  width: min(760px, 82vw);
-  min-height: min(480px, 64vh);
-
-  border:
-    1px solid rgba(130, 210, 232, 0.18);
-
-  background:
-    linear-gradient(
-      135deg,
-      rgba(8, 21, 29, 0.92),
-      rgba(2, 9, 14, 0.96)
-    );
-
-  box-shadow:
-    0 0 80px rgba(65, 172, 207, 0.06),
-    inset 0 0 60px rgba(60, 163, 191, 0.025);
-
-  color: rgba(196, 235, 245, 0.75);
-}
-
-.secret-terminal__header,
-.secret-terminal__footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-
-  padding: 14px 18px;
-
-  border-color: rgba(130, 210, 232, 0.12);
-
-  font-size: 10px;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-}
-
-.secret-terminal__header {
-  border-bottom: 1px solid rgba(130, 210, 232, 0.12);
-}
-
-.secret-terminal__footer {
-  margin-top: auto;
-
-  border-top: 1px solid rgba(130, 210, 232, 0.12);
-}
-
-.secret-terminal__body {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-
-  flex: 1;
-
-  padding: 48px;
-}
-
-.secret-glyph {
-  display: grid;
-  place-items: center;
-
-  width: 130px;
-  height: 130px;
-
-  margin-bottom: 40px;
-}
-
-.secret-glyph img {
-  width: 100%;
-  height: 100%;
-
-  object-fit: contain;
-
-  opacity: 0.72;
-
-  filter:
-    drop-shadow(
-      0 0 20px rgba(127, 219, 243, 0.3)
-    );
-}
-
-.secret-lines {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-
-  width: min(420px, 70%);
-
-  margin-bottom: 42px;
-}
-
-.secret-lines span {
-  display: block;
-
-  height: 1px;
-
-  background:
-    linear-gradient(
-      90deg,
-      transparent,
-      rgba(130, 210, 232, 0.3),
-      transparent
-    );
-}
-
-.secret-prompt {
-  color: rgba(179, 226, 239, 0.58);
-
-  font-size: 10px;
-  letter-spacing: 0.2em;
-
-  text-transform: uppercase;
-}
-
-/* --------------------------------------------------
-   Responsive
--------------------------------------------------- */
 
 @media (max-width: 900px) {
   .animus-loading__topline {
@@ -806,24 +591,7 @@
     font-size: 8px;
   }
 
-  .secret-terminal {
-    width: 88vw;
-    min-height: 58vh;
-  }
-
-  .secret-terminal__body {
-    padding: 30px 20px;
-  }
-
-  .secret-glyph {
-    width: 100px;
-    height: 100px;
-  }
 }
-
-/* --------------------------------------------------
-   Reduced motion
--------------------------------------------------- */
 
 @media (prefers-reduced-motion: reduce) {
   .animus-loading__atmosphere,
@@ -836,10 +604,6 @@
     transition: none;
   }
 }
-
-/* --------------------------------------------------
-   Keyframes
--------------------------------------------------- */
 
 @keyframes animusAtmosphere {
   0%,

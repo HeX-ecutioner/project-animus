@@ -1,5 +1,3 @@
-// SECRET LOADING SCREEN NOT CONFIGURED YET
-
 import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import packageJson from '../../package.json';
@@ -15,9 +13,9 @@ const PROJECT_VERSION = packageJson.version,
   NORMAL_MESSAGES = [
     'INITIALIZING ANIMUS...',
     'LOADING MEMORY BLOCK...',
-    'SYNCHRONIZING DNA...',
-    'ACCESSING GENETIC MEMORY...',
-  ];
+    'ACCESSING GENETIC MEMORIES...',
+    'ESTABLISHING MEMORY LINK...'
+  ];  
 
 type Particle = {
   x: number;
@@ -194,110 +192,7 @@ function MemoryField({ active }: { active: boolean }) {
   );
 }
 
-function SecretLoading({ onComplete }: LoadingProps) {
-  const [progress, setProgress] = useState(0);
-  const [fading, setFading] = useState(false);
-
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      setProgress((value) => {
-        if (value >= 100) {
-          window.clearInterval(timer);
-          return 100;
-        }
-
-        return value + 2;
-      });
-    }, 42);
-
-    return () => window.clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (progress < 100) return;
-
-    const timer = window.setTimeout(
-      () => setFading(true),
-      450,
-    );
-
-    return () => window.clearTimeout(timer);
-  }, [progress]);
-
-  useEffect(() => {
-    if (!fading) return;
-
-    const timer = window.setTimeout(onComplete, 900);
-
-    return () => window.clearTimeout(timer);
-  }, [fading, onComplete]);
-
-  return (
-    <motion.main
-      className="animus-loading animus-loading--secret"
-      initial={{ opacity: 1 }}
-      animate={{ opacity: fading ? 0 : 1 }}
-      exit={{
-        opacity: 0,
-        scale: 1.12,
-        filter: 'blur(12px)'
-      }}
-      transition={{
-        duration: 0.75,
-        ease: [0.76, 0, 0.24, 1],
-      }}
-      aria-label="Secret Animus loading screen"
-    >
-      <div className="secret-grid" aria-hidden="true" />
-      <div className="secret-noise" aria-hidden="true" />
-
-      <section className="secret-terminal">
-        <header className="secret-terminal__header">
-          <span>PROJECT ANIMUS</span>
-          <span>UNKNOWN MEMORY</span>
-        </header>
-
-        <div className="secret-terminal__body">
-          <div className="secret-glyph" aria-hidden="true">
-            <img src={acLogo} alt="" />
-          </div>
-
-          <div className="secret-lines" aria-hidden="true">
-            {Array.from({ length: 8 }).map((_, index) => (
-              <span
-                key={index}
-                style={{
-                  width: `${28 + ((index * 17) % 57)}%`,
-                }}
-              />
-            ))}
-          </div>
-
-          <div className="secret-prompt">
-            PRESS ENTER TO CONTINUE_
-          </div>
-        </div>
-
-        <footer className="secret-terminal__footer">
-          <span>MEMORY INTEGRITY</span>
-          <span>{progress}%</span>
-        </footer>
-      </section>
-    </motion.main>
-  );
-}
-
 export const Loading = ({ onComplete }: LoadingProps) => {
-  const [isSecret] = useState(() => {
-    const params = new URLSearchParams(window.location.search);
-
-    if (params.get('animusSecret') === '1') {
-      return true;
-    }
-
-    return Math.random() < 0.02; // 2% chance to trigger secret loading screen
-  });
-
   const [progress, setProgress] = useState(0);
   const [messageIndex, setMessageIndex] = useState(0);
   const [zooming, setZooming] = useState(false);
@@ -308,8 +203,6 @@ export const Loading = ({ onComplete }: LoadingProps) => {
   );
 
   useEffect(() => {
-    if (isSecret) return;
-
     const timer = window.setInterval(() => {
       setProgress((value) => {
         if (value >= 100) {
@@ -322,11 +215,9 @@ export const Loading = ({ onComplete }: LoadingProps) => {
     }, 34);
 
     return () => window.clearInterval(timer);
-  }, [isSecret]);
+  }, []);
 
   useEffect(() => {
-    if (isSecret) return;
-
     const timer = window.setInterval(() => {
       setMessageIndex(
         (index) => (index + 1) % NORMAL_MESSAGES.length,
@@ -334,10 +225,10 @@ export const Loading = ({ onComplete }: LoadingProps) => {
     }, 1050);
 
     return () => window.clearInterval(timer);
-  }, [isSecret]);
+  }, []);
 
   useEffect(() => {
-    if (isSecret || progress < 100) return;
+    if (progress < 100) return;
 
     const zoomTimer = window.setTimeout(
       () => setZooming(true),
@@ -353,11 +244,7 @@ export const Loading = ({ onComplete }: LoadingProps) => {
       window.clearTimeout(zoomTimer);
       window.clearTimeout(completeTimer);
     };
-  }, [isSecret, progress, onComplete]);
-
-  if (isSecret) {
-    return <SecretLoading onComplete={onComplete} />;
-  }
+  }, [progress, onComplete]);
 
   return (
     <motion.main
@@ -419,7 +306,7 @@ export const Loading = ({ onComplete }: LoadingProps) => {
         <header className="animus-loading__topline">
           <span>VERSION {PROJECT_VERSION}</span>
           <span>PROJECT ANIMUS</span>
-          <span>MEMORY INITIALIZATION</span>
+          <span>CODENAME {PROJECT_CODENAME}</span>
         </header>
 
         <div className="animus-loading__stage">
@@ -509,7 +396,7 @@ export const Loading = ({ onComplete }: LoadingProps) => {
           aria-valuenow={progress}
         >
           <div className="animus-loading__progress-labels">
-            <span>MEMORY SYNCHRONIZATION</span>
+            <span>SYNCHRONIZING</span>
             <span>
               {String(progress).padStart(3, '0')}%
             </span>
@@ -542,7 +429,7 @@ export const Loading = ({ onComplete }: LoadingProps) => {
         </div>
 
         <footer className="animus-loading__bottomline">
-          <span>ANIMUS {PROJECT_CODENAME}</span>
+          <span>ANIMUS {PROJECT_VERSION}-{PROJECT_CODENAME}</span>
           <span>© HIDDEN_ONE_2012</span>
         </footer>
       </motion.div>

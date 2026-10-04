@@ -2,6 +2,13 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.3.4-gamma] - 2026-10-05
+
+### Changed
+
+- Removed the secret 2% loading screen and its mechanics.
+  - The secret loading experience will be added in a future update.
+
 ## [0.3.3-gamma] - 2026-10-05
 
 ### Changed
