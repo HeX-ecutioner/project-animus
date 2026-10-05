@@ -2,6 +2,16 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.3.5-gamma] - 2026-10-05
+
+### Refactored
+
+- Refactored `SelectPersona.tsx` and purged bloat from `SelectPersona.css`.
+  - Removed over 100 lines of dead CSS rules (`.persona-card` legacy styles, unused badge classes, and obsolete layout rules).
+  - Replaced the `imageFor()` switch function with a static `PERSONA_IMAGES` lookup object for archetype image assets.
+  - Removed empty DOM elements and redundant inline styles from the telemetry header.
+  - Consolidated responsive media queries and removed unused animation rules.
+
 ## [0.3.4-gamma] - 2026-10-05
 
 ### Changed

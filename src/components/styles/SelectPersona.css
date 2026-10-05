@@ -12,7 +12,7 @@
   user-select: none;
 }
 
-/* Atmospheric GTA / Animus background */
+/* Background Atmosphere */
 .persona-screen__backdrop {
   position: absolute;
   inset: 0;
@@ -52,18 +52,15 @@
 .persona-screen__scanlines {
   position: absolute;
   inset: 0;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(0, 0, 0, 0.15) 0px,
-    rgba(0, 0, 0, 0.15) 1px,
-    transparent 1px,
-    transparent 3px
-  );
+  background: repeating-linear-gradient(0deg,
+      rgba(0, 0, 0, 0.15) 0px,
+      rgba(0, 0, 0, 0.15) 1px,
+      transparent 1px,
+      transparent 3px);
   opacity: 0.6;
-  pointer-events: none;
 }
 
-/* Top Telemetry Header */
+/* Header Telemetry */
 .persona-header {
   position: absolute;
   top: clamp(20px, 4vh, 48px);
@@ -73,7 +70,6 @@
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  pointer-events: auto;
 }
 
 .persona-header__branding {
@@ -94,7 +90,6 @@
 
 .persona-header__pulse {
   flex: 0 0 7px;
-  margin: 0 4px 0 0;
   height: 7px;
   border-radius: 50%;
   background: var(--persona-accent);
@@ -103,12 +98,20 @@
 }
 
 @keyframes persona-pulse {
-  0%, 100% { opacity: 0.4; transform: scale(0.9); }
-  50% { opacity: 1; transform: scale(1.2); }
+
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scale(0.9);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.2);
+  }
 }
 
 .persona-header__code {
-  margin: 1.1px 0 0 0;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
   font-size: 10px;
   letter-spacing: 0.22em;
@@ -116,7 +119,7 @@
 }
 
 .persona-header__tagline {
-  margin: 5px 0;
+  margin: 5px 0 0;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
   font-size: 11px;
   letter-spacing: 0.16em;
@@ -126,7 +129,6 @@
 
 .persona-header__telemetry {
   display: flex;
-  gap: 20px;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
 }
 
@@ -150,6 +152,7 @@
   transition: color 0.3s ease;
 }
 
+/* Character Roster Stage */
 .persona-stage {
   position: absolute;
   inset: 0;
@@ -169,165 +172,12 @@
 .persona-background-image {
   position: absolute;
   inset: 0;
-  z-index: 0;
-
   width: 100%;
   height: 100%;
-
   object-fit: cover;
   object-position: center;
-
   pointer-events: none;
-
   will-change: opacity, transform, filter;
-}
-
-/* Character Card */
-.persona-card {
-  --card-accent: #3b82f6;
-  --card-glow: rgba(59, 130, 246, 0.45);
-  position: relative;
-  flex: 1 1 0;
-  height: 92%;
-  max-width: 360px;
-  min-width: 0;
-  padding: 0;
-  background: #0d1015;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  overflow: hidden;
-  cursor: pointer;
-  text-align: left;
-  outline: none;
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.65);
-  transform-origin: center bottom;
-  will-change: transform, opacity, filter;
-}
-
-.persona-card.is-selected {
-  z-index: 8;
-  height: 100%;
-  border-color: var(--card-accent);
-  box-shadow:
-    0 0 0 1px var(--card-accent),
-    0 0 45px var(--card-glow),
-    0 35px 80px rgba(0, 0, 0, 0.85);
-}
-
-.persona-card.is-hovered:not(.is-selected) {
-  z-index: 7;
-  border-color: rgba(255, 255, 255, 0.35);
-  box-shadow: 0 0 25px rgba(255, 255, 255, 0.15), 0 25px 60px rgba(0, 0, 0, 0.7);
-}
-
-.persona-card__gradient {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(0, 0, 0, 0.1) 0%,
-    rgba(0, 0, 0, 0.15) 35%,
-    rgba(6, 8, 12, 0.75) 70%,
-    rgba(6, 8, 12, 0.98) 100%
-  );
-  pointer-events: none;
-}
-
-.persona-card__border {
-  position: absolute;
-  inset: 0;
-  border: 1px solid transparent;
-  pointer-events: none;
-  transition: border-color 0.3s ease;
-}
-
-.persona-card.is-selected .persona-card__border {
-  border-color: rgba(255, 255, 255, 0.2);
-}
-
-/* Card Top Badges */
-.persona-card__top-badge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  z-index: 3;
-}
-
-.persona-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  padding: 4px 8px;
-  border-radius: 2px;
-}
-
-.persona-badge.is-active {
-  background: var(--card-accent);
-  color: #07090d;
-}
-
-.persona-badge__dot {
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: #07090d;
-}
-
-.persona-badge.is-preview {
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(8px);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.25);
-}
-
-.persona-badge.is-idle {
-  background: rgba(0, 0, 0, 0.55);
-  backdrop-filter: blur(8px);
-  color: rgba(255, 255, 255, 0.6);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* Card Bottom Details */
-.persona-card__details {
-  position: absolute;
-  left: 20px;
-  right: 20px;
-  bottom: 22px;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.persona-card__index-tag {
-  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-  font-size: 9px;
-  letter-spacing: 0.2em;
-  color: var(--card-accent);
-  font-weight: 700;
-}
-
-.persona-card__name {
-  font-size: clamp(26px, 3.2vw, 44px);
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: -0.04em;
-  line-height: 0.92;
-  color: #fff;
-  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.9);
-}
-
-.persona-card__subtitle {
-  font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  color: rgba(255, 255, 255, 0.7);
-  line-height: 1.4;
-  margin-top: 2px;
 }
 
 /* Nav Arrows */
@@ -377,6 +227,7 @@
   right: clamp(24px, 5vw, 64px);
 }
 
+/* Information Panel */
 .persona-info-panel {
   position: absolute;
   right: clamp(24px, 5vw, 64px);
@@ -411,7 +262,6 @@
 
 .persona-info-panel__id {
   font-weight: 800;
-  transition: color 0.3s ease;
 }
 
 .persona-info-panel__title {
@@ -447,7 +297,6 @@
 .persona-trait-row__info {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   font-family: 'SF Mono', Monaco, Consolas, 'Courier New', monospace;
 }
 
@@ -477,7 +326,6 @@
   height: 100%;
   width: 100%;
   border-radius: 1px;
-  transition: background-color 0.4s ease, box-shadow 0.4s ease;
 }
 
 .persona-confirm-btn {
@@ -490,26 +338,14 @@
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--persona-accent);
   border-radius: 2px;
-  cursor: pointer;
   overflow: hidden;
-  outline: none;
-  transition: all 0.25s ease;
+  color: #fff;
 }
 
 .persona-confirm-btn__bg {
   position: absolute;
   inset: 0;
   opacity: 0.15;
-  transition: opacity 0.25s ease;
-}
-
-.persona-confirm-btn:hover:not(:disabled) .persona-confirm-btn__bg {
-  opacity: 0.35;
-}
-
-.persona-confirm-btn:hover:not(:disabled) {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 20px var(--persona-glow);
 }
 
 .persona-confirm-btn__text {
@@ -532,7 +368,7 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* GTA V-style character selector radial pill HUD */
+/* Wheel Pill Selector HUD */
 .persona-wheel-pill {
   position: absolute;
   bottom: clamp(68px, 10vh, 92px);
@@ -634,7 +470,7 @@ kbd {
   font-size: 8px;
 }
 
-/* Confirmation Overlay Animation */
+/* Confirmation Overlay */
 .persona-confirm-overlay {
   position: fixed;
   inset: 0;
@@ -655,8 +491,13 @@ kbd {
 }
 
 @keyframes confirm-flash {
-  0% { opacity: 0.6; }
-  100% { opacity: 0.08; }
+  0% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0.08;
+  }
 }
 
 .persona-confirm-modal {
@@ -727,15 +568,10 @@ kbd {
   transform-origin: left center;
 }
 
-/* Responsive Adaptations */
+/* Responsive Rules */
 @media (max-width: 1024px) {
   .persona-info-panel {
     width: min(360px, calc(100vw - 48px));
-  }
-  .persona-roster {
-    width: 92vw;
-    height: 56vh;
-    gap: 16px;
   }
 }
 
@@ -743,37 +579,19 @@ kbd {
   .persona-header__telemetry {
     display: none;
   }
-  .persona-roster {
-    width: 96vw;
-    height: 54vh;
-    gap: 8px;
-  }
-  .persona-card {
-    height: 85%;
-  }
-  .persona-card.is-selected {
-    height: 98%;
-  }
-  .persona-card__name {
-    font-size: 24px;
-  }
-  .persona-card__subtitle {
-    display: none;
-  }
+
   .persona-footer__hints {
     gap: 10px;
     font-size: 8px;
   }
+
   .persona-wheel-pill {
     bottom: 58px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .persona-card {
-    transition: none !important;
-  }
-  .persona-screen__pulse {
+  .persona-header__pulse {
     animation: none;
   }
 }
