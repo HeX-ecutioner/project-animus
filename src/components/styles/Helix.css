@@ -1,0 +1,157 @@
+.memory-helix {
+  --helix-accent: #fff;
+  position: fixed;
+  right: clamp(12px, 3vw, 36px);
+  bottom: clamp(12px, 3vw, 30px);
+  width: min(240px, calc(100vw - 24px));
+  padding: 14px;
+  color: #fff;
+  background: rgba(24, 27, 30, .68);
+  border: 1px solid rgba(220, 226, 230, .45);
+  font: 9px/1.4 'SF Mono', Monaco, Consolas, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.memory-helix::before,
+.memory-helix::after {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  content: '';
+  border: 2px solid var(--helix-accent);
+  pointer-events: none;
+}
+
+.memory-helix::before {
+  top: 14px;
+  left: 14px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.memory-helix::after {
+  right: 14px;
+  bottom: 14px;
+  border-top: 0;
+  border-left: 0;
+}
+
+.memory-helix__title {
+  min-height: 14px;
+  color: var(--helix-accent);
+  text-align: right;
+  font-size: 10px;
+}
+
+.memory-helix__visual {
+  position: relative;
+  height: 104px;
+  margin-top: 2px;
+}
+
+.memory-helix svg {
+  width: 100%;
+  height: 100%;
+}
+
+.memory-helix__strand line {
+  stroke: #fff;
+  stroke-width: 6.7;
+}
+
+.memory-helix__strand circle {
+  fill: #fff;
+  stroke: #fff;
+  stroke-width: 5;
+}
+
+.memory-helix__strand--selected line,
+.memory-helix__strand--selected circle {
+  stroke: var(--helix-accent);
+}
+
+.memory-helix__strand--selected circle {
+  fill: var(--helix-accent);
+}
+
+.memory-helix__strand--unavailable {
+  opacity: 0.28;
+}
+
+.memory-helix__strand--highlighted line,
+.memory-helix__strand--highlighted circle {
+  filter: drop-shadow(0 0 2px rgba(255, 255, 255, .7));
+}
+
+.memory-helix__strand--selected.memory-helix__strand--highlighted line,
+.memory-helix__strand--selected.memory-helix__strand--highlighted circle {
+  filter: drop-shadow(0 0 3px var(--helix-accent));
+}
+
+.memory-helix__buttons {
+  position: absolute;
+  inset: 0;
+}
+
+.memory-helix__buttons button {
+  position: absolute;
+  top: 0;
+  width: 30px;
+  height: 100%;
+  padding: 0;
+  transform: translateX(-50%);
+  cursor: pointer;
+  background: transparent;
+  border: 1px solid transparent;
+}
+
+.memory-helix__buttons button:hover,
+.memory-helix__buttons button:focus-visible {
+  border-color: transparent;
+  outline: 0;
+}
+
+.memory-helix__buttons button:disabled {
+  cursor: not-allowed;
+}
+
+.memory-helix__label {
+  min-height: 14px;
+  padding-top: 7px;
+  overflow: hidden;
+  color: var(--helix-accent);
+  border-top: 1px solid rgba(255, 255, 255, .35);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.memory-content {
+  min-height: 100vh;
+  padding: clamp(32px, 8vw, 120px);
+  color: #fff;
+  font-family: 'SF Mono', Monaco, Consolas, monospace;
+}
+
+.memory-content__empty {
+  display: grid;
+  gap: 14px;
+  max-width: 420px;
+  margin: 12vh auto 0;
+  padding: 28px;
+  border: 1px solid rgba(255, 255, 255, .12);
+  color: rgba(255, 255, 255, .5);
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.memory-content__empty strong {
+  color: #fff;
+  font-size: 1.15rem;
+  letter-spacing: .08em;
+}
+
+.memory-content__empty p {
+  margin: 0;
+  font-size: .7rem;
+  letter-spacing: .12em;
+}
