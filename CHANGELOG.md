@@ -2,6 +2,19 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.5.0-epsilon] - 2026-10-10
+
+### Added
+- Introduced Helix, the primary navigation interface for the main Animus experience.
+- Added persona-aware navigation with interactive selection, hover, and keyboard-focus feedback.
+- Added availability detection for dynamically registered modules and a fallback state for unavailable modules.
+
+### Changed
+- Integrated Helix into the main Animus lifecycle following persona selection.
+
+### Refactored
+- Simplified `App.tsx` by removing the previous placeholder screen and legacy memory navigation logic.
+
 ## [0.4.1-delta] - 2026-10-10
 
 ### Added
@@ -27,7 +40,6 @@ All notable changes to Project Animus are documented here.
 ## [0.3.5-gamma] - 2026-10-05
 
 ### Refactored
-
 - Refactored `SelectPersona.tsx` and purged bloat from `SelectPersona.css`.
   - Removed over 100 lines of dead CSS rules (`.persona-card` legacy styles, unused badge classes, and obsolete layout rules).
   - Replaced the `imageFor()` switch function with a static `PERSONA_IMAGES` lookup object for archetype image assets.
@@ -37,20 +49,17 @@ All notable changes to Project Animus are documented here.
 ## [0.3.4-gamma] - 2026-10-05
 
 ### Changed
-
 - Removed the secret 2% loading screen and its mechanics.
   - The secret loading experience will be added in a future update.
 
 ## [0.3.3-gamma] - 2026-10-05
 
 ### Added
-
 - Added a GTA V + Assassin's Creed inspired favicon.
 
 ## [0.3.2-gamma] - 2026-10-04
 
 ### Changed
-
 - Added an explicit cinematic exit animation to the normal loading screen:
   - zooms outward slightly
   - fades out
@@ -61,14 +70,12 @@ All notable changes to Project Animus are documented here.
 ## [0.3.1-gamma] - 2026-10-04
 
 ### Changed
-
 - Enhanced the SelectPersona screen with the visual treatment and updated persona presentation.
 - Refined SelectPersona layout, styling, responsive behavior, and interaction details.
 
 ## [0.3.0-gamma] - 2026-10-04
 
 ### Added
-
 - Added three new archetype assets:
   - Casual
   - Professional
@@ -83,7 +90,6 @@ All notable changes to Project Animus are documented here.
   - Responsive Animus/GTA-inspired styling
 
 ### Changed
-
 - Refactored the application flow to transition from loading into persona selection and then the main experience.
 - Replaced the initial character image set with the new archetype assets.
 - Removed outdated character images and unused SVG/image assets.
@@ -92,19 +98,16 @@ All notable changes to Project Animus are documented here.
 ## [0.2.0-beta] - 2026-10-04
 
 ### Added
-
 - Added the Animus loading screen with synchronization progress, telemetry, animated effects, and reduced-motion handling.
 - Added the initial Animus lifecycle and persona-selection application flow.
 
 ### Changed
-
 - Refactored the application shell to use loading state and lifecycle context.
 - Simplified the global stylesheet by removing unused starter variables and styles.
 
 ## [0.1.0-alpha] - 2026-10-04
 
 ### Added
-
 - Initialized Project Animus using Vite, React TSX, Motion, and Tailwind.
 - Added the initial application shell, favicon, starter assets, and build configuration.
 - Added Animus lifecycle and persona types.
