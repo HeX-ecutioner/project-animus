@@ -1,68 +1,31 @@
+import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { useCallback, useEffect, useState } from 'react';
-import type { PersonaId } from '../types';
+import type { PersonaID } from '../types';
+import personaData from '../data/personas.json';
 import './styles/SelectPersona.css';
 
 type PersonaProps = {
-  onSelect: (persona: PersonaId) => void;
+  onSelect: (persona: PersonaID) => void;
 };
 
-const ORDER: readonly PersonaId[] = ['casual', 'professional', 'gamer'];
+const ORDER = personaData.order as readonly PersonaID[],
+  PERSONA_CONFIGS = personaData.personas;
 
-interface PersonaConfig {
-  id: PersonaId;
-  name: string;
-  accent: string;
-  accentSoft: string;
-  glow: string;
-  subtitle: string;
-  items: readonly string[];
-}
-
-const PERSONA_CONFIGS: Record<PersonaId, PersonaConfig> = {
-  casual: {
-    id: 'casual',
-    name: 'Casual',
-    accent: '#f97316',
-    accentSoft: 'rgba(249, 115, 22, 0.22)',
-    glow: 'rgba(249, 115, 22, 0.45)',
-    subtitle: 'The person behind the code.',
-    items: ['The Person Behind the Code', 'Music', 'Movies', 'Hobbies', 'Exploration']
-  },
-  professional: {
-    id: 'professional',
-    name: 'Professional',
-    accent: '#3b82f6',
-    accentSoft: 'rgba(59, 130, 246, 0.22)',
-    glow: 'rgba(59, 130, 246, 0.45)',
-    subtitle: 'Building things that work.',
-    items: ['Software Developer', 'Code', 'Systems', 'AI', 'Debugging']
-  },
-  gamer: {
-    id: 'gamer',
-    name: 'Gamer',
-    accent: '#22c55e',
-    accentSoft: 'rgba(34, 197, 94, 0.22)',
-    glow: 'rgba(34, 197, 94, 0.45)',
-    subtitle: 'Ready Player One.',
-    items: ['Player 01', 'Games', 'Setup', 'Projects', 'Achievements']
-  }
-};
-
-const PERSONA_IMAGES: Record<PersonaId, string> = {
-  casual: new URL('../assets/archetypes/casual.png', import.meta.url).href,
-  professional: new URL('../assets/archetypes/professional.png', import.meta.url).href,
-  gamer: new URL('../assets/archetypes/gamer.png', import.meta.url).href
-};
+const personaImage = (id: PersonaID) => new URL(PERSONA_CONFIGS[id].image, import.meta.url).href;
 
 export const SelectPersona = ({ onSelect }: PersonaProps) => {
-  const [selected, setSelected] = useState<PersonaId>('professional');
-  const [hovered, setHovered] = useState<PersonaId | null>(null);
-  const [confirming, setConfirming] = useState<boolean>(false);
+  const [selected, setSelected] = useState<PersonaID>('professional'),
+    [hovered, setHovered] = useState<PersonaID | null>(null),
+    [confirming, setConfirming] = useState(false);
 
-  const activePersonaId = hovered ?? selected;
-  const activeConfig = PERSONA_CONFIGS[activePersonaId];
+  const activePersonaID = hovered ?? selected;
+  const activeConfig = PERSONA_CONFIGS[activePersonaID];
   const selectedConfig = PERSONA_CONFIGS[selected];
+  const screenStyle = {
+    '--persona-accent': selectedConfig.accent,
+    '--persona-soft': selectedConfig.accentSoft,
+    '--persona-glow': selectedConfig.glow
+  } as CSSProperties;
 
   const navigate = useCallback((direction: 1 | -1) => {
     if (confirming) return;
@@ -102,11 +65,7 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
   return (
     <motion.main
       className="persona-screen"
-      style={{
-        '--persona-accent': selectedConfig.accent,
-        '--persona-soft': selectedConfig.accentSoft,
-        '--persona-glow': selectedConfig.glow
-      } as React.CSSProperties}
+      style={screenStyle}
       initial={{ opacity: 0, scale: 0.94, filter: 'blur(12px)', clipPath: 'inset(7% 5% 7% 5%)' }}
       animate={{ opacity: 1, scale: 1, filter: 'blur(0px)', clipPath: 'inset(0% 0% 0% 0%)' }}
       exit={{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }}
@@ -155,7 +114,7 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
             return (
               <motion.img
                 key={id}
-                src={PERSONA_IMAGES[id]}
+                src={personaImage(id)}
                 alt=""
                 className="persona-background-image"
                 animate={{
@@ -182,13 +141,13 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
       <AnimatePresence mode="wait">
         {hovered && (
           <motion.aside
-            key={activePersonaId}
+            key={activePersonaID}
             className="persona-info-panel"
             aria-label="Persona Characteristics"
             style={{
               '--persona-accent': activeConfig.accent,
               '--persona-glow': activeConfig.glow
-            } as React.CSSProperties}
+            } as CSSProperties}
             initial={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
             animate={{ opacity: 1, y: 0, scale: 1, filter: 'blur(0px)' }}
             exit={{ opacity: 0, y: 12, scale: 0.96, filter: 'blur(6px)' }}
@@ -255,7 +214,7 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
                 setSelected(id);
                 setHovered(null);
               }}
-              style={{ '--tab-accent': config.accent } as React.CSSProperties}
+              style={{ '--tab-accent': config.accent } as CSSProperties}
             >
               <span className="persona-wheel-tab__indicator" />
               <span className="persona-wheel-tab__label">{config.name}</span>

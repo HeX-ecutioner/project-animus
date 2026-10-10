@@ -1,0 +1,54 @@
+{
+  "order": [
+    "casual",
+    "professional",
+    "gamer"
+  ],
+  "personas": {
+    "casual": {
+      "name": "Casual",
+      "accent": "#f97316",
+      "accentSoft": "rgba(249, 115, 22, 0.22)",
+      "glow": "rgba(249, 115, 22, 0.45)",
+      "subtitle": "The person behind the code.",
+      "items": [
+        "The Person Behind the Code",
+        "Music",
+        "Movies",
+        "Hobbies",
+        "Exploration"
+      ],
+      "image": "../assets/archetypes/casual.png"
+    },
+    "professional": {
+      "name": "Professional",
+      "accent": "#3b82f6",
+      "accentSoft": "rgba(59, 130, 246, 0.22)",
+      "glow": "rgba(59, 130, 246, 0.45)",
+      "subtitle": "Building things that work.",
+      "items": [
+        "Software Developer",
+        "Code",
+        "Systems",
+        "AI",
+        "Debugging"
+      ],
+      "image": "../assets/archetypes/professional.png"
+    },
+    "gamer": {
+      "name": "Gamer",
+      "accent": "#22c55e",
+      "accentSoft": "rgba(34, 197, 94, 0.22)",
+      "glow": "rgba(34, 197, 94, 0.45)",
+      "subtitle": "Ready Player One.",
+      "items": [
+        "Player 01",
+        "Games",
+        "Setup",
+        "Projects",
+        "Achievements"
+      ],
+      "image": "../assets/archetypes/gamer.png"
+    }
+  }
+}
