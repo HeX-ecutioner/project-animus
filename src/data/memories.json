@@ -1,0 +1,80 @@
+{
+    "casual": [
+        {
+            "id": "mem-1",
+            "title": "Personal Interests"
+        },
+        {
+            "id": "mem-2",
+            "title": "Hobbies"
+        },
+        {
+            "id": "mem-3",
+            "title": "Music I Love"
+        },
+        {
+            "id": "mem-4",
+            "title": "Creative Projects"
+        },
+        {
+            "id": "mem-5",
+            "title": "Photos & Memories"
+        },
+        {
+            "id": "mem-6",
+            "title": "How I See Myself"
+        }
+    ],
+    "professional": [
+        {
+            "id": "mem-1",
+            "title": "Bio"
+        },
+        {
+            "id": "mem-2",
+            "title": "Education"
+        },
+        {
+            "id": "mem-3",
+            "title": "Experience"
+        },
+        {
+            "id": "mem-4",
+            "title": "Projects"
+        },
+        {
+            "id": "mem-5",
+            "title": "Skills"
+        },
+        {
+            "id": "mem-6",
+            "title": "Achievements"
+        }
+    ],
+    "gamer": [
+        {
+            "id": "mem-1",
+            "title": "Gamer Profile & Setup"
+        },
+        {
+            "id": "mem-2",
+            "title": "Favourite Games"
+        },
+        {
+            "id": "mem-3",
+            "title": "Genres & Platforms"
+        },
+        {
+            "id": "mem-4",
+            "title": "Assassin's Creed & GTA V"
+        },
+        {
+            "id": "mem-5",
+            "title": "Beyond the Game"
+        },
+        {
+            "id": "mem-6",
+            "title": "Achievements & Trophies"
+        }
+    ]
+}
