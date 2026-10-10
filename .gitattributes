@@ -1,0 +1,7 @@
+* text=auto eol=lf
+
+src/data/*.json linguist-documentation=false
+src/data/*.json linguist-detectable
+
+*.svg linguist-documentation=false
+*.svg linguist-detectable
