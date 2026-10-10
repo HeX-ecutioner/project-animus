@@ -2,6 +2,19 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.4.0-delta] - 2026-10-10
+
+### Added
+- Added memory types for six memory identifiers.
+- Added JSON-based configuration support for persona data.
+- Enabled `resolveJsonModule` in the TypeScript configuration to support importing JSON files.
+
+### Changed
+- Updated the persona configuration structure to centralize shared persona data and simplify future maintenance.
+
+### Refactored
+- Extracted persona configuration from `SelectPersona.tsx` into `src/data/personas.json`.
+
 ## [0.3.5-gamma] - 2026-10-05
 
 ### Refactored
@@ -21,7 +34,7 @@ All notable changes to Project Animus are documented here.
 
 ## [0.3.3-gamma] - 2026-10-05
 
-### Changed
+### Added
 
 - Added a GTA V + Assassin's Creed inspired favicon.
 

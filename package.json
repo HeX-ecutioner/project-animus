@@ -3,8 +3,8 @@
   "name": "project-animus",
   "author": "Sagnik Maitra",
   "private": true,
-  "version": "0.3.5",
-  "codename": "Gamma",
+  "version": "0.4.0",
+  "codename": "Delta",
   "type": "module",
   "scripts": {
     "dev": "vite",
