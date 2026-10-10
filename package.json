@@ -3,7 +3,7 @@
   "name": "project-animus",
   "author": "Sagnik Maitra",
   "private": true,
-  "version": "0.5.1",
+  "version": "0.5.2",
   "codename": "Epsilon",
   "type": "module",
   "scripts": {

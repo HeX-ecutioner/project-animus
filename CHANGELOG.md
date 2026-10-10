@@ -2,6 +2,13 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.5.2-epsilon] - 2026-10-11
+
+### Changed
+- Replaced flat CSS 3D transforms (`rotateY`) with math-driven sine/cosine calculations to render volumetric, depth-layered SVG strands without paper-thin rendering artifacts.
+- Added a progressive phase offset to create a domino propagation wave that initiates spin from the leftmost strand.
+- Updated container background from solid grey to a frosted glass translucent style with a backdrop blur.
+
 ## [0.5.1-epsilon] - 2026-10-11
 
 ### Changed
