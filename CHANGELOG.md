@@ -2,6 +2,15 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.4.1-delta] - 2026-10-10
+
+### Added
+- Created `src/data/memories.json` to centralize memory metadata for each persona.
+
+### Changed
+- Removed memory placeholder entries from `src/data/personas.json`.
+- Updated `SelectPersona.tsx` to work with the revised persona configuration structure.
+
 ## [0.4.0-delta] - 2026-10-10
 
 ### Added

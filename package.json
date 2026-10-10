@@ -3,7 +3,7 @@
   "name": "project-animus",
   "author": "Sagnik Maitra",
   "private": true,
-  "version": "0.4.0",
+  "version": "0.4.1",
   "codename": "Delta",
   "type": "module",
   "scripts": {

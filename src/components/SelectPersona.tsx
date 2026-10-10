@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState, type CSSProperties } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import type { PersonaID } from '../types';
 import personaData from '../data/personas.json';
+import memoriesData from '../data/memories.json';
 import './styles/SelectPersona.css';
 
 type PersonaProps = {
@@ -9,7 +10,8 @@ type PersonaProps = {
 };
 
 const ORDER = personaData.order as readonly PersonaID[],
-  PERSONA_CONFIGS = personaData.personas;
+  PERSONA_CONFIGS = personaData.personas,
+  MEMORY_SEQUENCES = memoriesData;
 
 const personaImage = (id: PersonaID) => new URL(PERSONA_CONFIGS[id].image, import.meta.url).href;
 
@@ -21,6 +23,7 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
   const activePersonaID = hovered ?? selected;
   const activeConfig = PERSONA_CONFIGS[activePersonaID];
   const selectedConfig = PERSONA_CONFIGS[selected];
+  const activeMemories = MEMORY_SEQUENCES[activePersonaID];
   const screenStyle = {
     '--persona-accent': selectedConfig.accent,
     '--persona-soft': selectedConfig.accentSoft,
@@ -155,7 +158,7 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
           >
             <div className="persona-info-panel__header">
               <div className="persona-info-panel__tag">
-                <span>SPECIFICATION</span>
+                <span>SEQUENCE</span>
                 <span className="persona-info-panel__id" style={{ color: activeConfig.accent }}>
                   [PREVIEW]
                 </span>
@@ -165,18 +168,27 @@ export const SelectPersona = ({ onSelect }: PersonaProps) => {
             </div>
 
             <div className="persona-info-panel__list">
-              {activeConfig.items.map((item, idx) => (
+              {activeMemories.map((memory, idx) => (
                 <motion.div
                   className="persona-trait-row"
-                  key={item}
+                  key={memory.id}
                   initial={{ opacity: 0, y: 5 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
+                  transition={{
+                    duration: 0.25,
+                    delay: idx * 0.06,
+                    ease: [0.22, 1, 0.36, 1]
+                  }}
                 >
                   <div className="persona-trait-row__info">
-                    <span className="persona-trait-row__index">0{idx + 1}</span>
-                    <span className="persona-trait-row__name">{item}</span>
+                    <span className="persona-trait-row__index">
+                      0{idx + 1}
+                    </span>
+                    <span className="persona-trait-row__name">
+                      {memory.title}
+                    </span>
                   </div>
+
                   <div className="persona-trait-row__meter" aria-hidden="true">
                     <div
                       className="persona-trait-row__bar"
