@@ -2,6 +2,15 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.5.1-epsilon] - 2026-10-11
+
+### Changed
+- Updated Helix to allow navigation to all configured memory strands, regardless of implementation status.
+  - Added availability indicators to distinguish implemented memories from unavailable ones.
+  - Updated selection and hover feedback to reflect memory availability.
+- Removed availability-based restrictions on selecting memory strands.
+- Corrected Helix navigation behavior for memories that have not yet been implemented.
+
 ## [0.5.0-epsilon] - 2026-10-10
 
 ### Added

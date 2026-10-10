@@ -1,73 +1,60 @@
-import { useState, type CSSProperties, type ComponentType } from 'react';
+import { useState, type CSSProperties } from 'react';
 import { usePersona } from '../context';
-import type { MemoryID, PersonaID } from '../types';
+import type { MemoryID } from '../types';
 import personaData from '../data/personas.json';
 import memoriesData from '../data/memories.json';
 import './styles/Helix.css';
 
-const WIDTH = 360;
-const HEIGHT = 120;
-const TOP = 18;
-const BOTTOM = HEIGHT - TOP;
-const LEFT = 28;
-const RIGHT = WIDTH - LEFT;
-
 const sequenceFiles = import.meta.glob('./sequences/**/*.tsx', { eager: true });
 
-type SequenceModule = { default: ComponentType };
+const WIDTH = 360,
+  HEIGHT = 120,
+  TOP = 18,
+  BOTTOM = HEIGHT - TOP,
+  LEFT = 28,
+  RIGHT = WIDTH - LEFT;
 
-function sequencePath(persona: PersonaID, memoryId: MemoryID): string {
-  const folder = persona[0].toUpperCase() + persona.slice(1);
-  return `./sequences/${folder}/Memory${memoryId.slice(4)}.tsx`;
-}
+type HelixProps = {
+  onSelectMemory: (memoryId: MemoryID) => void;
+};
 
-export function Helix() {
-  const { activePersona, selectedMemoryID, setSelectedMemoryID } = usePersona();
+export function Helix({ onSelectMemory }: HelixProps) {
+  const { activePersona, selectedMemoryID } = usePersona();
   const [hoveredMemoryId, setHoveredMemoryId] = useState<string | null>(null);
   if (!activePersona) return null;
 
   const memories = memoriesData[activePersona] as { id: MemoryID; title: string }[];
   const available = new Set(Object.keys(sequenceFiles));
-  const selectedMemory = memories.find((memory) => memory.id === selectedMemoryID);
-  const selectedAvailable = selectedMemory
-    ? available.has(sequencePath(activePersona, selectedMemory.id))
-    : false;
-  const activeMemoryID = selectedAvailable ? selectedMemoryID : null;
-  const shown = memories.find((memory) => memory.id === (hoveredMemoryId ?? activeMemoryID));
-  const selectedPath = activeMemoryID
-    ? sequencePath(activePersona, activeMemoryID)
-    : null;
-  const SelectedMemory = selectedPath
-    ? (sequenceFiles[selectedPath] as SequenceModule | undefined)?.default
-    : undefined;
+  const sequencePath = (memoryId: MemoryID) => {
+    const folder = activePersona[0].toUpperCase() + activePersona.slice(1);
+    return `./sequences/${folder}/Memory${memoryId.slice(4)}.tsx`;
+  };
+  const shown = memories.find((memory) => memory.id === (hoveredMemoryId ?? selectedMemoryID));
+  const shownAvailable = shown ? available.has(sequencePath(shown.id)) : false;
   const style = {
     '--helix-accent': personaData.personas[activePersona].accent,
   } as CSSProperties;
 
   return (
-    <>
-      <main className="memory-content">
-        {SelectedMemory ? (
-          <SelectedMemory />
-        ) : (
-          <div className="memory-content__empty">
-            <span>MEMORY LINK // STANDBY</span>
-            <strong>{selectedMemory?.title ?? 'NO MEMORY SELECTED'}</strong>
-            <p>Select an available strand to synchronize this memory.</p>
-          </div>
-        )}
-      </main>
-      <aside className="memory-helix" style={style} aria-label="Genetic memory navigation">
-        <div className="memory-helix__title">HELIX // {shown?.id ?? '--'}</div>
-        <div className="memory-helix__visual">
+    <aside className="memory-helix" style={style} aria-label="Genetic memory navigation">
+      <div className={`memory-helix__title${shownAvailable ? '' : ' is-unavailable'}`}>
+        HELIX // {shown?.id ?? '--'}
+      </div>
+      <div className="memory-helix__visual">
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="Six selectable memory strands">
           {memories.map((memory, index) => {
             const x = LEFT + (index / Math.max(memories.length - 1, 1)) * (RIGHT - LEFT);
-            const isAvailable = available.has(sequencePath(activePersona, memory.id));
-            const isSelected = memory.id === activeMemoryID;
+            const isAvailable = available.has(sequencePath(memory.id));
+            const isSelected = memory.id === selectedMemoryID && isAvailable;
             const isHighlighted = isSelected || memory.id === hoveredMemoryId;
+            const className = [
+              'memory-helix__strand',
+              isAvailable ? '' : 'memory-helix__strand--unavailable',
+              isSelected ? 'memory-helix__strand--selected' : '',
+              isHighlighted ? 'memory-helix__strand--highlighted' : '',
+            ].filter(Boolean).join(' ');
             return (
-              <g className={`memory-helix__strand${isSelected ? ' memory-helix__strand--selected' : ''}${isHighlighted ? ' memory-helix__strand--highlighted' : ''}${!isAvailable ? ' memory-helix__strand--unavailable' : ''}`} key={memory.id}>
+              <g className={className} key={memory.id}>
                 <line x1={x} y1={TOP} x2={x} y2={BOTTOM} />
                 <circle cx={x} cy={TOP} r="5" />
                 <circle cx={x} cy={BOTTOM} r="5" />
@@ -77,17 +64,15 @@ export function Helix() {
         </svg>
         <div className="memory-helix__buttons">
           {memories.map((memory, index) => {
-            const isAvailable = available.has(sequencePath(activePersona, memory.id));
             return (
               <button
                 key={memory.id}
                 type="button"
-                disabled={!isAvailable}
-                className={memory.id === activeMemoryID ? 'is-selected' : ''}
+                className={memory.id === selectedMemoryID && available.has(sequencePath(memory.id)) ? 'is-selected' : ''}
                 style={{ left: `${((LEFT + (index / Math.max(memories.length - 1, 1)) * (RIGHT - LEFT)) / WIDTH) * 100}%` }}
-                aria-label={`${isAvailable ? 'Select' : 'Unavailable'} memory: ${memory.title}`}
-                aria-pressed={memory.id === activeMemoryID}
-                onClick={() => setSelectedMemoryID(memory.id)}
+                aria-label={`Select memory: ${memory.title}`}
+                aria-pressed={memory.id === selectedMemoryID}
+                onClick={() => onSelectMemory(memory.id)}
                 onFocus={() => setHoveredMemoryId(memory.id)}
                 onBlur={() => setHoveredMemoryId(null)}
                 onMouseEnter={() => setHoveredMemoryId(memory.id)}
@@ -96,11 +81,10 @@ export function Helix() {
             );
           })}
         </div>
-        </div>
-        <div className="memory-helix__label" aria-live="polite">
-          {shown ? shown.title : 'Select an available memory'}
-        </div>
-      </aside>
-    </>
+      </div>
+      <div className={`memory-helix__label${shownAvailable ? '' : ' is-unavailable'}`} aria-live="polite">
+        {shown ? shown.title : 'Select a memory'}
+      </div>
+    </aside>
   );
 }
