@@ -38,16 +38,4 @@ coverage/
 .eslintcache
 *.tsbuildinfo
 
-# Agent, Browser & Recording Artifacts
-.agents/
-.gemini/
-.system_generated/
-scratch/
-recordings/
-screenshots/
-*.webm
-*.webp
-*.mp4
-*.mkv
-
 TODO.md
