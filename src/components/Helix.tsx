@@ -1,18 +1,17 @@
-import { useState, useEffect, type ComponentType, type CSSProperties } from 'react';
+import { useState, useEffect, useCallback, type ComponentType, type CSSProperties } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { usePersona } from '../context';
 import type { MemoryID, PersonaID } from '../types';
 import personaData from '../data/personas.json';
 import memoriesData from '../data/memories.json';
+import icon from '../assets/icons/Helix.svg';
 import './styles/Helix.css';
-
-const sequenceFiles = import.meta.glob('./sequences/**/*.tsx', { eager: true });
 
 type SequenceModule = { default: ComponentType };
 
-function sequencePath(persona: PersonaID, memoryId: MemoryID): string {
-  const folder = persona[0].toUpperCase() + persona.slice(1);
-  return `./sequences/${folder}/Memory${memoryId.slice(4)}.tsx`;
-}
+const sequenceFiles = import.meta.glob('./sequences/**/*.tsx', { eager: true });
+const getSeqPath = (persona: PersonaID, memoryId: MemoryID) =>
+  `./sequences/${persona[0].toUpperCase()}${persona.slice(1)}/Memory${memoryId.slice(4)}.tsx`;
 
 export function MemoryView() {
   const { activePersona, selectedMemoryID } = usePersona();
@@ -20,10 +19,7 @@ export function MemoryView() {
   const memory = memoriesData[activePersona].find(({ id }) => id === selectedMemoryID);
   if (!memory) return null;
 
-  const SelectedMemory = (
-    sequenceFiles[sequencePath(activePersona, selectedMemoryID)] as SequenceModule | undefined
-  )?.default;
-
+  const SelectedMemory = (sequenceFiles[getSeqPath(activePersona, selectedMemoryID)] as SequenceModule)?.default;
   return (
     <main className="memory-view" aria-label={`${memory.title} memory`}>
       {SelectedMemory ? (
@@ -32,80 +28,74 @@ export function MemoryView() {
         <section className="memory-view__placeholder">
           <span>MEMORY UNAVAILABLE</span>
           <h1>{memory.title}</h1>
-          <p>This genetic memory has not been implemented yet.</p>
+          <p>This memory has not been implemented yet.</p>
         </section>
       )}
     </main>
   );
 }
 
-const WIDTH = 380,
-  HEIGHT = 150,
-  CY = HEIGHT / 2,
-  RADIUS_Y = 46,
-  LEFT = 32,
-  RIGHT = WIDTH - LEFT;
+const WIDTH = 380, HEIGHT = 150, CY = 75, RADIUS_Y = 46, LEFT = 32, RIGHT = 348;
 
-type HelixProps = {
-  onSelectMemory: (memoryId: MemoryID) => void;
-};
-
-export function HelixNav({ onSelectMemory }: HelixProps) {
+export function HelixNav({ onSelectMemory }: { onSelectMemory: (id: MemoryID) => void }) {
   const { activePersona, selectedMemoryID } = usePersona(),
-    [hoveredMemoryId, setHoveredMemoryId] = useState<string | null>(null),
+    [hoveredId, setHoveredId] = useState<string | null>(null),
     [phase, setPhase] = useState(0);
 
   useEffect(() => {
-    let animFrameId: number;
+    let id: number;
     const animate = () => {
-      setPhase((prev) => (prev + 0.01) % (Math.PI * 2)); // The decimal value controls the rotationspeed
-      animFrameId = requestAnimationFrame(animate);
+      setPhase((prev) => (prev + 0.01) % (Math.PI * 2));
+      id = requestAnimationFrame(animate);
     };
-    animFrameId = requestAnimationFrame(animate);
-    return () => cancelAnimationFrame(animFrameId);
+    id = requestAnimationFrame(animate);
+    return () => cancelAnimationFrame(id);
   }, []);
 
   if (!activePersona) return null;
 
   const memories = memoriesData[activePersona] as { id: MemoryID; title: string }[];
   const available = new Set(Object.keys(sequenceFiles));
-  const shown = memories.find((memory) => memory.id === (hoveredMemoryId ?? selectedMemoryID)),
-    shownAvailable = shown ? available.has(sequencePath(activePersona, shown.id)) : false;
-  const style = {
-    '--helix-accent': personaData.personas[activePersona].accent,
-  } as CSSProperties;
+  const shown = memories.find((m) => m.id === (hoveredId ?? selectedMemoryID)),
+    shownAvailable = shown ? available.has(getSeqPath(activePersona, shown.id)) : false;
 
   return (
-    <aside className="memory-helix" style={style} aria-label="Genetic memory navigation">
+    <motion.aside
+      className="memory-helix"
+      style={{ '--helix-accent': personaData.personas[activePersona].accent } as CSSProperties}
+      aria-label="Genetic memory navigation"
+      initial={{ opacity: 0, y: 12 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: 12 }}
+      transition={{ duration: 0.2 }}
+    >
       <div className={`memory-helix__title${shownAvailable ? '' : ' is-unavailable'}`}>
         HELIX // {shown?.id ?? '--'}
       </div>
+
       <div className="memory-helix__visual">
-        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img" aria-label="Six selectable memory strands">
-          {memories.map((memory, index) => {
-            const waveOffset = index * 0.75; // Left-to-Right propagation wave phase delay
-            const angle = phase - waveOffset; // Subtraction causes the wave rotation to initiate on the left and flow rightwards
-           
-            const x = LEFT + (index / Math.max(memories.length - 1, 1)) * (RIGHT - LEFT);
-            const y1 = CY - Math.cos(angle) * RADIUS_Y, y2 = CY + Math.cos(angle) * RADIUS_Y,
-              z1 = Math.sin(angle), z2 = -Math.sin(angle); // Compute 3D positions
-
+        <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img">
+          {memories.map((memory, i) => {
+            const angle = phase - i * 0.75;
+            const x = LEFT + (i / Math.max(memories.length - 1, 1)) * (RIGHT - LEFT);
+            const z1 = Math.sin(angle), z2 = -z1;
+            const y1 = CY - Math.cos(angle) * RADIUS_Y, y2 = CY + Math.cos(angle) * RADIUS_Y;
             const r1 = 6.5 + z1 * 2.5, r2 = 6.5 + z2 * 2.5;
-            const op1 = 0.4 + (z1 + 1) * 0.3, op2 = 0.4 + (z2 + 1) * 0.3; // 3D depth perspective attributes
+            const op1 = 0.4 + (z1 + 1) * 0.3, op2 = 0.4 + (z2 + 1) * 0.3;
 
-            const isAvailable = available.has(sequencePath(activePersona, memory.id)),
-              isSelected = memory.id === selectedMemoryID && isAvailable,
-              isHighlighted = isSelected || memory.id === hoveredMemoryId;
+            const isAvail = available.has(getSeqPath(activePersona, memory.id)),
+              isSel = memory.id === selectedMemoryID && isAvail,
+              isHigh = isSel || memory.id === hoveredId;
 
-            const className = [
+            const cls = [
               'memory-helix__strand',
-              isAvailable ? '' : 'memory-helix__strand--unavailable',
-              isSelected ? 'memory-helix__strand--selected' : '',
-              isHighlighted ? 'memory-helix__strand--highlighted' : '',
+              !isAvail && 'memory-helix__strand--unavailable',
+              isSel && 'memory-helix__strand--selected',
+              isHigh && 'memory-helix__strand--highlighted',
             ].filter(Boolean).join(' ');
 
             return (
-              <g className={className} key={memory.id}>
+              <g className={cls} key={memory.id}>
                 <line x1={x} y1={y1} x2={x} y2={y2} opacity={(op1 + op2) / 2} />
                 {z1 < z2 ? (
                   <>
@@ -122,44 +112,77 @@ export function HelixNav({ onSelectMemory }: HelixProps) {
             );
           })}
         </svg>
+
         <div className="memory-helix__buttons">
-          {memories.map((memory, index) => {
-            return (
-              <button
-                key={memory.id}
-                type="button"
-                className={memory.id === selectedMemoryID && available.has(sequencePath(activePersona, memory.id)) ? 'is-selected' : ''}
-                style={{ left: `${((LEFT + (index / Math.max(memories.length - 1, 1)) * (RIGHT - LEFT)) / WIDTH) * 100}%` }}
-                aria-label={`Select memory: ${memory.title}`}
-                aria-pressed={memory.id === selectedMemoryID}
-                onClick={() => onSelectMemory(memory.id)}
-                onFocus={() => setHoveredMemoryId(memory.id)}
-                onBlur={() => setHoveredMemoryId(null)}
-                onMouseEnter={() => setHoveredMemoryId(memory.id)}
-                onMouseLeave={() => setHoveredMemoryId(null)}
-              />
-            );
-          })}
+          {memories.map((memory, i) => (
+            <button
+              key={memory.id}
+              type="button"
+              className={memory.id === selectedMemoryID && available.has(getSeqPath(activePersona, memory.id)) ? 'is-selected' : ''}
+              style={{ left: `${((LEFT + (i / Math.max(memories.length - 1, 1)) * (RIGHT - LEFT)) / WIDTH) * 100}%` }}
+              aria-label={`Select memory: ${memory.title}`}
+              aria-pressed={memory.id === selectedMemoryID}
+              onClick={() => onSelectMemory(memory.id)}
+              onFocus={() => setHoveredId(memory.id)}
+              onBlur={() => setHoveredId(null)}
+              onMouseEnter={() => setHoveredId(memory.id)}
+              onMouseLeave={() => setHoveredId(null)}
+            />
+          ))}
         </div>
       </div>
+
       <div className={`memory-helix__label${shownAvailable ? '' : ' is-unavailable'}`} aria-live="polite">
         {shown ? shown.title : 'Select a memory'}
       </div>
-    </aside>
+    </motion.aside>
+  );
+}
+
+export function HelixToggle({ isVisible, onToggle, style }: { isVisible: boolean; onToggle: () => void; style?: CSSProperties }) {
+  return (
+    <button
+      type="button"
+      className={`helix-toggle${isVisible ? ' is-active' : ''}`}
+      style={style}
+      onClick={onToggle}
+      aria-label="Toggle Helix"
+    >
+      <img className="h-4 w-4 invert" src={icon} alt="" aria-hidden="true" />
+      <kbd className="helix-toggle__kbd">H</kbd>
+    </button>
   );
 }
 
 export function Helix() {
-  const { setSelectedMemoryID } = usePersona();
+  const { activePersona, setSelectedMemoryID } = usePersona(),
+    [isNavVisible, setIsNavVisible] = useState(true);
 
-  const selectMemory = (memoryId: MemoryID) => {
-    setSelectedMemoryID(memoryId);
-  };
+  const toggleNav = useCallback(() => setIsNavVisible((prev) => !prev), []);
 
+  useEffect(() => {
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.repeat || e.ctrlKey || e.altKey || e.metaKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || t.closest?.('[contenteditable="true"]'))) return;
+
+      if (e.key === 'h' || e.key === 'H') {
+        e.preventDefault();
+        toggleNav();
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [toggleNav]);
+
+  const accent = activePersona ? personaData.personas[activePersona].accent : '#fff';
   return (
     <>
       <MemoryView />
-      <HelixNav onSelectMemory={selectMemory} />
+      <AnimatePresence>
+        {isNavVisible && <HelixNav onSelectMemory={setSelectedMemoryID} />}
+      </AnimatePresence>
+      <HelixToggle isVisible={isNavVisible} onToggle={toggleNav} style={{ '--helix-accent': accent } as CSSProperties} />
     </>
   );
 }

@@ -2,6 +2,13 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.5.3-epsilon] - 2026-10-11
+
+### Added
+- Added a dedicated Helix control with a custom icon.
+- Added the `H` keyboard shortcut to toggle Helix navigation visibility.
+- Added click-based visibility toggling as an alternative to keyboard input.
+
 ## [0.5.2-epsilon] - 2026-10-11
 
 ### Changed
