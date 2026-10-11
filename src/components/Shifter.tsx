@@ -3,102 +3,78 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { usePersona } from '../context';
 import type { PersonaID } from '../types';
 import personaData from '../data/personas.json';
+import icon from '../assets/icons/Shifter.svg';
 import './styles/Shifter.css';
 
-const PERSONAS = personaData.order as readonly PersonaID[];
-const SWITCH_DELAY = 300;
+const PERSONAS = personaData.order as readonly PersonaID[], SWITCH_DELAY = 300;
+const personaImage = (id: PersonaID) => new URL(personaData.personas[id].image, import.meta.url).href;
 
 type ShifterState = 'closed' | 'open' | 'switching';
 
-const personaImage = (id: PersonaID) =>
-  new URL(personaData.personas[id].image, import.meta.url).href;
+function ShifterToggle({ active, accent, }: { active: boolean; accent: string; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      className={`shifter-toggle${active ? ' is-active' : ''}`}
+      style={{ '--shifter-accent': accent } as CSSProperties}
+      aria-label="Hold SHIFT key to shift persona"
+    >
+      <img src={icon} alt="" aria-hidden="true" />
+      <kbd>⇧ SHIFT</kbd>
+    </button>
+  );
+}
 
 export function Shifter() {
-  const { activePersona, selectPersona, setShifterActive } = usePersona();
-  const [state, setState] = useState<ShifterState>('closed');
-  const [focusedPersona, setFocusedPersona] = useState<PersonaID | null>(null);
-  const [targetPersona, setTargetPersona] = useState<PersonaID | null>(null);
-  const [warningText, setWarningText] = useState<string | null>(null);
-  const switchTimer = useRef<number | null>(null);
+  const { activePersona, selectPersona, setShifterActive } = usePersona(),
+    [state, setState] = useState<ShifterState>('closed'),
+    [focusedPersona, setFocusedPersona] = useState<PersonaID | null>(null),
+    [warningText, setWarningText] = useState<string | null>(null),
+    switchTimer = useRef<number | null>(null);
+
+  const close = useCallback(() => {
+    setState('closed');
+    setFocusedPersona(null);
+    setWarningText(null);
+  }, []);
+
+  const commitSwitch = useCallback(
+    (persona: PersonaID) => {
+      if (state === 'switching') return;
+      if (persona === activePersona) return close();
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        selectPersona(persona);
+        return close();
+      }
+
+      setFocusedPersona(persona);
+      setState('switching');
+      switchTimer.current = window.setTimeout(() => {
+        selectPersona(persona);
+        close();
+        switchTimer.current = null;
+      }, SWITCH_DELAY);
+    },
+    [activePersona, close, selectPersona, state]
+  );
 
   useEffect(() => {
     setShifterActive(state !== 'closed');
     return () => setShifterActive(false);
   }, [setShifterActive, state]);
 
-  useEffect(() => {
-    return () => {
-      if (switchTimer.current !== null) {
-        window.clearTimeout(switchTimer.current);
-      }
-    };
+  useEffect(() => () => {
+    if (switchTimer.current !== null) clearTimeout(switchTimer.current);
   }, []);
 
-  const moveFocus = useCallback(
-    (direction: 1 | -1) => {
-      const current = focusedPersona ?? activePersona;
-      if (!current) return;
-      const index = PERSONAS.indexOf(current);
-      setFocusedPersona(PERSONAS[(index + direction + PERSONAS.length) % PERSONAS.length]);
-      setWarningText(null);
-    },
-    [activePersona, focusedPersona]
-  );
-
-  const commitSwitch = useCallback(
-    (persona: PersonaID) => {
-      if (state === 'switching') return;
-
-      if (persona === activePersona) {
-        setState('closed');
-        setFocusedPersona(null);
-        setTargetPersona(null);
-        setWarningText(null);
-        return;
-      }
-
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      if (reducedMotion) {
-        selectPersona(persona);
-        setState('closed');
-        setFocusedPersona(null);
-        setTargetPersona(null);
-        setWarningText(null);
-        return;
-      }
-
-      setFocusedPersona(persona);
-      setTargetPersona(persona);
-      setState('switching');
-
-      switchTimer.current = window.setTimeout(() => {
-        selectPersona(persona);
-        setState('closed');
-        setFocusedPersona(null);
-        setTargetPersona(null);
-        setWarningText(null);
-        switchTimer.current = null;
-      }, SWITCH_DELAY);
-    },
-    [activePersona, selectPersona, state]
-  );
-
   useEffect(() => {
-    const isTyping = (target: HTMLElement | null) => {
-      if (!target) return false;
-      const tag = target.tagName;
-      return (
-        tag === 'INPUT' ||
-        tag === 'TEXTAREA' ||
-        tag === 'SELECT' ||
-        target.isContentEditable ||
-        Boolean(target.closest?.('[contenteditable="true"]'))
-      );
+    const isTyping = (target: EventTarget | null) => {
+      const el = target as HTMLElement | null;
+      return Boolean(el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable || el.closest?.('[contenteditable="true"]')));
     };
 
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (isTyping(e.target as HTMLElement | null)) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (isTyping(e.target)) return;
 
       if (e.key === 'Shift') {
         if (state === 'closed') {
@@ -106,187 +82,98 @@ export function Shifter() {
           setFocusedPersona(activePersona);
           setWarningText(null);
         }
-        return;
-      }
-
-      if (state === 'open') {
+      } else if (state === 'open') {
         if (e.key === 'Escape') {
           e.preventDefault();
-          setState('closed');
-          setFocusedPersona(null);
-          setTargetPersona(null);
-          setWarningText(null);
-          return;
-        }
-
-        if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
-          e.preventDefault();
-          moveFocus(-1);
-          return;
-        }
-
-        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
-          e.preventDefault();
-          moveFocus(1);
-          return;
-        }
-
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          const target = focusedPersona ?? activePersona;
-          if (target) commitSwitch(target);
-          return;
-        }
-
-        if (e.key === 'h' || e.key === 'H') {
+          close();
+        } else if (e.key.toLowerCase() === 'h') {
           e.preventDefault();
           setWarningText('RELEASE SHIFTER FIRST');
-          return;
         }
       }
     };
 
-    const handleKeyUp = (e: KeyboardEvent) => {
-      if (e.key === 'Shift' && state === 'open') {
-        const target = focusedPersona ?? activePersona;
-        if (target) {
-          commitSwitch(target);
-        } else {
-          setState('closed');
-          setFocusedPersona(null);
-          setTargetPersona(null);
-          setWarningText(null);
-        }
-      }
+    const onKeyUp = (e: KeyboardEvent) => {
+      if (e.key === 'Shift' && state === 'open') commitSwitch(focusedPersona ?? activePersona!);
     };
 
-    const handleBlur = () => {
-      if (state !== 'closed') {
-        setState('closed');
-        setFocusedPersona(null);
-        setTargetPersona(null);
-        setWarningText(null);
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-    window.addEventListener('keyup', handleKeyUp);
-    window.addEventListener('blur', handleBlur);
+    window.addEventListener('keydown', onKeyDown);
+    window.addEventListener('keyup', onKeyUp);
+    window.addEventListener('blur', close);
     return () => {
-      window.removeEventListener('keydown', handleKeyDown);
-      window.removeEventListener('keyup', handleKeyUp);
-      window.removeEventListener('blur', handleBlur);
+      window.removeEventListener('keydown', onKeyDown);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', close);
     };
-  }, [activePersona, commitSwitch, focusedPersona, moveFocus, state]);
+  }, [activePersona, close, commitSwitch, focusedPersona, state]);
 
   if (!activePersona) return null;
 
-  const activeConfig = personaData.personas[activePersona],
-    displayedPersona = focusedPersona ?? activePersona,
-    displayedConfig = personaData.personas[displayedPersona];
-
-  const accentStyle = {
-    '--shifter-accent': displayedConfig.accent,
-    '--shifter-active-accent': activeConfig.accent,
-  } as CSSProperties;
-
+  const displayedPersona = focusedPersona ?? activePersona;
+  const displayedConfig = personaData.personas[displayedPersona];
+  const accent = displayedConfig.accent;
+  const toggle = () => (state === 'closed' ? (setFocusedPersona(activePersona), setState('open')) : close());
   return (
-    <AnimatePresence>
-      {state !== 'closed' && (
-        <motion.aside
-          className={`shifter-hud${state === 'switching' ? ' is-switching' : ''}`}
-          style={accentStyle}
-          role="dialog"
-          aria-label="Persona Shifter"
-          initial={{ opacity: 0, scale: 0.94, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.96, y: 8 }}
-          transition={{
-            duration: typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 0.12,
-            ease: 'easeOut',
-          }}
-        >
-          {/* Header Telemetry */}
-          <header className="shifter-hud__header">
-            <div className="shifter-hud__title">
-              <span className="shifter-hud__pulse" />
-              <span>ANIMUS // SHIFTER</span>
+    <>
+      <AnimatePresence>
+        {state !== 'closed' && (
+          <motion.aside
+            className={`shifter-hud${state === 'switching' ? ' is-switching' : ''}`}
+            style={{ '--shifter-accent': accent } as CSSProperties}
+            role="dialog"
+            aria-label="Persona Shifter"
+            initial={{ opacity: 0, scale: 0.94, y: 10 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.96, y: 8 }}
+            transition={{ duration: 0.12, ease: 'easeOut' }}
+          >
+            <div className="shifter-hud__title">SHIFTER // SWITCH ARCHETYPE</div>
+            <div className="shifter-wheel" aria-live="polite">
+              {PERSONAS.map((persona) => {
+                const config = personaData.personas[persona];
+                return (
+                  <button
+                    key={persona}
+                    type="button"
+                    className={`shifter-sector shifter-sector--${persona}${persona === displayedPersona ? ' is-selected' : ''}`}
+                    style={{ '--node-accent': config.accent } as CSSProperties}
+                    aria-label={`Select ${config.name} persona`}
+                    aria-pressed={persona === activePersona}
+                    disabled={state === 'switching'}
+                    onMouseEnter={() => state === 'open' && (setFocusedPersona(persona), setWarningText(null))}
+                    onClick={() => state === 'open' && commitSwitch(persona)}
+                  >
+                    <img src={personaImage(persona)} alt="" draggable={false} />
+                  </button>
+                );
+              })}
+              <div className="shifter-sector shifter-sector--info" aria-hidden="true">
+                <span>SELECTED ARCHETYPE</span>
+                <strong>{displayedConfig.name}</strong>
+              </div>
+              <svg className="shifter-wheel__dividers" viewBox="0 0 100 100" aria-hidden="true">
+                <line x1="0" y1="0" x2="100" y2="100" />
+                <line x1="100" y1="0" x2="0" y2="100" />
+              </svg>
             </div>
-            <span className="shifter-hud__tagline">SUBJECT ARCHETYPE TRANSFER</span>
-          </header>
-
-          {/* Radial Nodes Stage */}
-          <div className="shifter-hud__radial" aria-live="polite">
-            <div className="shifter-hud__orbit" aria-hidden="true" />
-
-            {PERSONAS.map((persona, index) => {
-              const config = personaData.personas[persona];
-              const isActive = persona === activePersona;
-              const isFocused = persona === displayedPersona;
-              const isTarget = persona === targetPersona;
-              const angle = index * 120 - 90;
-
-              return (
-                <button
-                  key={persona}
-                  type="button"
-                  className={`shifter-node${isActive ? ' is-active' : ''}${isFocused ? ' is-focused' : ''}${isTarget ? ' is-target' : ''}`}
-                  style={
-                    {
-                      '--node-accent': config.accent,
-                      '--node-angle': `${angle}deg`,
-                    } as CSSProperties
+            <footer className="shifter-hud__footer">
+              {warningText ? (
+                <div className="shifter-hud__warning" role="alert">
+                  <span className="shifter-hud__warning-icon">!</span>
+                  <span>{warningText}</span>
+                </div>
+              ) : (
+                <div className="shifter-hud__hint">
+                  {state === 'switching' ? <span className="text-[11px]">SWITCHING ARCHETYPE...</span>
+                    : <span className="text-[8.5px]"><kbd>HOVER</kbd> SELECT <kbd>⇧ SHIFT</kbd> RELEASE TO SWITCH</span>
                   }
-                  aria-label={`${isActive ? 'Active ' : 'Select '}${config.name} persona`}
-                  aria-pressed={isActive}
-                  disabled={state === 'switching'}
-                  onMouseEnter={() => {
-                    if (state === 'open') {
-                      setFocusedPersona(persona);
-                      setWarningText(null);
-                    }
-                  }}
-                  onClick={() => {
-                    if (state === 'open') {
-                      setFocusedPersona(persona);
-                    }
-                  }}
-                >
-                  <span className="shifter-node__portrait">
-                    <img src={personaImage(persona)} alt="" />
-                  </span>
-                  <span className="shifter-node__name">{config.name}</span>
-                </button>
-              );
-            })}
-
-            {/* Central Core */}
-            <div className="shifter-core" aria-hidden="true">
-              <span className="shifter-core__code">ZETA / 06</span>
-              <span className="shifter-core__phase">
-                {state === 'switching' ? 'PERSONA SYNCHRONIZATION' : 'SELECT ARCHETYPE'}
-              </span>
-              <span className="shifter-core__name">{displayedConfig.name.toUpperCase()}</span>
-            </div>
-          </div>
-
-          {/* Footer Telemetry & Guidance */}
-          <footer className="shifter-hud__footer">
-            {warningText ? (
-              <div className="shifter-hud__warning" role="alert">
-                <span className="shifter-hud__warning-icon">!</span>
-                <span>{warningText}</span>
-              </div>
-            ) : (
-              <div className="shifter-hud__hint">
-                <span>HOLD <kbd>SHIFT</kbd> TO SELECT</span>
-                <span className="shifter-hud__hint-sep">//</span>
-                <span>RELEASE TO COMMIT</span>
-              </div>
-            )}
-          </footer>
-        </motion.aside>
-      )}
-    </AnimatePresence>
+                </div>
+              )}
+            </footer>
+          </motion.aside>
+        )}
+      </AnimatePresence>
+      <ShifterToggle active={state !== 'closed'} accent={accent} onToggle={toggle} />
+    </>
   );
 }
