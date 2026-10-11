@@ -2,6 +2,16 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.6.0-zeta] - 2026-10-11
+
+### Added
+- Introduced Shifter, a GTA V-inspired hold-to-select radial HUD selector for switching personas.
+- Added hold `Shift` to invoke the radial selector with live archetype focus and synchronization telemetry.
+- Added release `Shift` to commit archetype synchronization.
+- Added automatic HUD coordination between Shifter and Helix, temporarily suppressing Helix navigation while Shifter is active and restoring previous visibility upon close.
+- Added `RELEASE SHIFTER FIRST` feedback when attempting to toggle Helix (`H`) while holding Shift.
+- Added reduced-motion support for instant archetype switching without synchronization delay.
+
 ## [0.5.3-epsilon] - 2026-10-11
 
 ### Added

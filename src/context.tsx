@@ -14,6 +14,8 @@ interface PersonaValue {
     selectPersona: (p: PersonaID) => void;
     selectedMemoryID: MemoryID;
     setSelectedMemoryID: (id: MemoryID) => void;
+    isShifterActive: boolean;
+    setShifterActive: (active: boolean) => void;
 }
 
 const PersonaCtx = createContext<PersonaValue | null>(null);
@@ -21,7 +23,8 @@ const PersonaCtx = createContext<PersonaValue | null>(null);
 export function AppProviders({ children }: { children: ReactNode }) {
     const [lifecycle, setLifecycleState] = useState<AnimusLifecycleState>('loading'),
         [activePersona, setActivePersona] = useState<PersonaID | null>(null),
-        [selectedMemoryID, setSelectedMemoryID] = useState<MemoryID>('mem-1');
+        [selectedMemoryID, setSelectedMemoryID] = useState<MemoryID>('mem-1'),
+        [isShifterActive, setShifterActive] = useState(false);
 
     const animus: AnimusValue = {
         lifecycle, setLifecycle: setLifecycleState,
@@ -35,6 +38,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
         },
         selectedMemoryID,
         setSelectedMemoryID,
+        isShifterActive,
+        setShifterActive,
     };
 
     return (
