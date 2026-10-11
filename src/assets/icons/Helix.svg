@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Helix subsystem icon</title>
+  <g stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 28V100M96 28V100M32 64H96"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="32" cy="20" r="12"/>
+    <circle cx="96" cy="20" r="12"/>
+    <circle cx="32" cy="108" r="12"/>
+    <circle cx="96" cy="108" r="12"/>
+  </g>
+</svg>
