@@ -2,6 +2,14 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.6.1-zeta] - 2026-10-11
+
+### Changed
+- Refactored `Shifter` radial layout from discrete orbit nodes to a 4-quadrant diagonal `clip-path` wheel.
+- Added a dedicated Shifter control with a custom icon.
+- Calibrated persona portrait transforms via CSS custom properties to cleanly frame character heads within individual sector wedges.
+- Debloated React component logic and CSS stylesheet by removing dead selectors, redundant state handlers, and unneeded DOM nodes.
+
 ## [0.6.0-zeta] - 2026-10-11
 
 ### Added

@@ -9,6 +9,7 @@ import './styles/Helix.css';
 
 type SequenceModule = { default: ComponentType };
 
+const WIDTH = 380, HEIGHT = 150, CY = 75, RADIUS_Y = 46, LEFT = 32, RIGHT = 348;
 const sequenceFiles = import.meta.glob('./sequences/**/*.tsx', { eager: true });
 const getSeqPath = (persona: PersonaID, memoryId: MemoryID) =>
   `./sequences/${persona[0].toUpperCase()}${persona.slice(1)}/Memory${memoryId.slice(4)}.tsx`;
@@ -34,8 +35,6 @@ export function MemoryView() {
     </main>
   );
 }
-
-const WIDTH = 380, HEIGHT = 150, CY = 75, RADIUS_Y = 46, LEFT = 32, RIGHT = 348;
 
 export function HelixNav({ onSelectMemory }: { onSelectMemory: (id: MemoryID) => void }) {
   const { activePersona, selectedMemoryID } = usePersona(),
@@ -155,10 +154,9 @@ export function HelixToggle({ isVisible, onToggle, style }: { isVisible: boolean
 }
 
 export function Helix() {
-  const { activePersona, setSelectedMemoryID } = usePersona(),
-    [isNavVisible, setIsNavVisible] = useState(true);
-
-  const toggleNav = useCallback(() => setIsNavVisible((prev) => !prev), []);
+  const { activePersona, setSelectedMemoryID, isShifterActive } = usePersona(),
+    [isNavVisible, setIsNavVisible] = useState(true),
+    toggleNav = useCallback(() => setIsNavVisible((prev) => !prev), []);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
@@ -167,20 +165,23 @@ export function Helix() {
       if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable || t.closest?.('[contenteditable="true"]'))) return;
 
       if (e.key === 'h' || e.key === 'H') {
+        if (isShifterActive) return;
         e.preventDefault();
         toggleNav();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [toggleNav]);
+  }, [toggleNav, isShifterActive]);
 
-  const accent = activePersona ? personaData.personas[activePersona].accent : '#fff';
+  const accent = activePersona ? personaData.personas[activePersona].accent : '#fff',
+    shouldShowNav = isNavVisible && !isShifterActive;
+
   return (
     <>
       <MemoryView />
       <AnimatePresence>
-        {isNavVisible && <HelixNav onSelectMemory={setSelectedMemoryID} />}
+        {shouldShowNav && <HelixNav onSelectMemory={setSelectedMemoryID} />}
       </AnimatePresence>
       <HelixToggle isVisible={isNavVisible} onToggle={toggleNav} style={{ '--helix-accent': accent } as CSSProperties} />
     </>
