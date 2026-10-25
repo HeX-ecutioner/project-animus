@@ -18,7 +18,7 @@ const labels: Record<FieldName, [string, string, string]> = {
     name: ['NAME', 'OPERATOR IDENTIFIER', 'ENTER YOUR NAME'],
     email: ['EMAIL', 'RETURN ADDRESS', 'YOUR EMAIL FOR REPLY'],
     subject: ['SUBJECT', 'TRANSMISSION OBJECTIVE', 'PURPOSE OF MESSAGE'],
-    message: ['MESSAGE', 'TRANSMISSION PAYLOAD', 'WRITE YOUR LETTER TO SAGNIK...'],
+    message: ['MESSAGE', 'TRANSMISSION PAYLOAD', 'WRITE YOUR MESSAGE...'],
 };
 
 export function Pigeon() {
@@ -47,8 +47,7 @@ export function Pigeon() {
     }, [reset]);
 
     const openContact = useCallback(() => {
-        if (open) return close();
-        if (tracing) return;
+        if (open || tracing) return;
         if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
             setOpen(true);
             return;
@@ -59,7 +58,7 @@ export function Pigeon() {
             setOpen(true);
             timer.current = null;
         }, TRACE_MS);
-    }, [close, open, tracing]);
+    }, [open, tracing]);
 
     useEffect(() => {
         const typing = (target: EventTarget | null) => {
@@ -68,9 +67,7 @@ export function Pigeon() {
                 element.isContentEditable || element.closest?.('[contenteditable="true"]')));
         };
         const keydown = (event: KeyboardEvent) => {
-            if (event.key === 'Escape' && open) return void close();
-            if (event.repeat || event.ctrlKey || event.altKey || event.metaKey ||
-                typing(event.target) || isShifterActive) return;
+            if (event.repeat || event.ctrlKey || event.altKey || event.metaKey || typing(event.target) || isShifterActive) return;
             if (event.key.toLowerCase() === 'p') {
                 event.preventDefault();
                 openContact();
@@ -160,32 +157,51 @@ export function Pigeon() {
             return;
         }
         abort.current?.abort();
-        abort.current = new AbortController();
-        const timeout = window.setTimeout(() => abort.current?.abort(), 15000);
+        const controller = new AbortController();
+        abort.current = controller;
+
+        const timeout = window.setTimeout(() => {
+            controller.abort();
+        }, 15000);
+
         try {
-            const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                signal: abort.current.signal,
-                body: JSON.stringify({
-                    service_id: service, template_id: template, user_id: key,
-                    template_params: {
-                        from_name: data.name.trim(), reply_to: data.email.trim(),
-                        subject: data.subject.trim(), message: data.message,
-                        timestamp: new Date().toISOString(),
-                    },
-                }),
-            });
-            window.clearTimeout(timeout);
-            if (!response.ok) throw new Error((await response.text()).slice(0, 80));
+            const response = await fetch(
+                'https://api.emailjs.com/api/v1.0/email/send',
+                {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    body: JSON.stringify({
+                        service_id: service,
+                        template_id: template,
+                        user_id: key,
+                        template_params: {
+                            from_name: data.name.trim(),
+                            reply_to: data.email.trim(),
+                            subject: data.subject.trim(),
+                            message: data.message,
+                            timestamp: new Date().toISOString(),
+                        },
+                    }),
+                },
+            );
+
+            if (!response.ok) {
+                throw new Error(`EmailJS request failed (${response.status})`);
+            }
             setState('accepted');
-            setStatus('TRANSMISSION ACCEPTED // Your message has been received.');
+            setStatus('MESSAGE DELIVERED // PIGEON HAS RETURNED.');
         } catch (error) {
+            if (error instanceof Error && error.name === 'AbortError') {
+                setState('unknown');
+                setStatus('DELIVERY UNCONFIRMED // The relay timed out. Check before retrying.');
+            } else {
+                setState('failed');
+                setStatus('DELIVERY FAILED // The message could not be confirmed. Please retry.');
+            }
+        } finally {
             window.clearTimeout(timeout);
-            setState(error instanceof Error && error.name === 'AbortError' ? 'unknown' : 'failed');
-            setStatus(error instanceof Error && error.name === 'AbortError'
-                ? 'TRANSMISSION UNCONFIRMED // Relay timed out. Letter preserved — please retry.'
-                : 'TRANSMISSION FAILED // Network disrupted. Letter preserved for retry.');
+            if (abort.current === controller) abort.current = null;
         }
     };
 
@@ -232,17 +248,16 @@ export function Pigeon() {
             </button>
             <AnimatePresence>
                 {open && (
-                    <div className="pigeon-overlay" role="presentation" onClick={event => {
-                        if (event.target === event.currentTarget) close();
-                    }}>
+                    <div className="pigeon-overlay" role="presentation">
                         <motion.section id="pigeon-dialog" className="pigeon-dialog" style={css} role="dialog"
                             aria-modal="true" aria-labelledby="pigeon-title"
-                            initial={{ opacity: 0, scale: .96, y: 12 }} animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: .96, y: 8 }}>
+                            initial={{ opacity: 0, scale: 1.3, y: 0 }}
+                            animate={{ opacity: 1, scale: 1.3, y: 0 }}
+                            exit={{ opacity: 0, scale: 1.25, y: 0 }}>
                             <header>
-                                <span>ANIMUS COMMUNICATION MODULE</span>
-                                <h2 id="pigeon-title">PIGEON DELIVERY</h2>
-                                <button type="button" onClick={close}>BACK <kbd>ESC</kbd></button>
+                                <span>ANIMUS // COMMUNICATION MODULE</span>
+                                <h2 id="pigeon-title">SEND A MESSAGE VIA PIGEON</h2>
+                                <button type="button" onClick={close}>BACK</button>
                             </header>
                             <form onSubmit={submit} noValidate>
                                 <input className="honeypot" tabIndex={-1} autoComplete="off" value={data.animus_hp}

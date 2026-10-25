@@ -2,6 +2,20 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.7.1-eta] - 2026-10-25
+
+### Fixed
+- Corrected Pigeon HUD border-trace alignment.
+- Fixed the `P` keyboard shortcut so it no longer closes the Pigeon window.
+- Improved EmailJS submission timeout handling.
+
+### Changed
+- Updated the Pigeon email template to present incoming messages as letters delivered through the Animus communication system.
+- Adjusted Pigeon window scaling to match the intended visual size.
+
+### Notes
+- Pigeon remains under active refinement. Further fixes may follow as additional issues are identified.
+
 ## [0.7.0-eta] - 2026-10-25
 
 ### Added

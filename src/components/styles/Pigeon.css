@@ -1,6 +1,7 @@
 .pigeon-toggle {
     --pigeon-accent: #3b82f6;
     position: fixed;
+    isolation: isolate;
     left: clamp(176px, 18vw, 216px);
     bottom: clamp(12px, 3vw, 30px);
     z-index: 20;
@@ -15,6 +16,11 @@
     cursor: pointer;
     user-select: none;
     transition: background .2s, box-shadow .2s;
+}
+
+.pigeon-toggle {
+    position: fixed;
+    isolation: isolate;
 }
 
 .pigeon-toggle:hover {
@@ -62,6 +68,15 @@
     box-shadow: 0 0 8px color-mix(in srgb, var(--pigeon-accent) 70%, transparent);
 }
 
+.pigeon-toggle .pigeon-trace {
+    position: absolute;
+    inset: -1px;
+    width: auto;
+    height: auto;
+    pointer-events: none;
+    opacity: 0;
+}
+
 .pigeon-trace {
     position: absolute;
     inset: -1px;
@@ -80,6 +95,8 @@
     stroke-linecap: butt;
     stroke-width: 1;
     stroke-dashoffset: 100;
+    stroke-linejoin: miter;
+    vector-effect: non-scaling-stroke;
 }
 
 .pigeon-trace .trace-fill {
@@ -91,6 +108,10 @@
     stroke-dasharray: 1.5 98.5;
 }
 
+.pigeon-toggle.tracing .pigeon-trace {
+    opacity: 1;
+}
+
 .pigeon-toggle.tracing .pigeon-trace rect {
     animation: pigeon-trace .38s linear forwards;
 }
@@ -99,6 +120,16 @@
     to {
         stroke-dashoffset: 0;
     }
+}
+
+.pigeon-toggle .pigeon-trace {
+    position: absolute;
+    inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
+    overflow: visible;
+    pointer-events: none;
+    opacity: 0;
 }
 
 .pigeon-overlay {
@@ -116,8 +147,8 @@
 .pigeon-dialog {
     --pigeon-accent: #3b82f6;
     position: relative;
-    width: min(760px, 100%);
-    max-height: calc(100vh - 40px);
+    width: min(768px, calc(100vw - 48px));
+    max-height: calc(100dvh - 40px);
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -167,10 +198,9 @@
 }
 
 .pigeon-dialog h2 {
-    margin: 3px 0 0;
+    margin-top: 3px;
     color: var(--pigeon-accent);
     font-size: 13px;
-    letter-spacing: .2em;
 }
 
 .pigeon-dialog header>button {
