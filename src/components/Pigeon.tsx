@@ -10,7 +10,7 @@ type FormData = { name: string; email: string; subject: string; message: string;
 type FormErrors = Partial<Record<keyof Omit<FormData, 'animus_hp'>, string>>;
 type FieldName = keyof Omit<FormData, 'animus_hp'>;
 
-const TRACE_MS = 380;
+const TRACE_MS = 600;
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const EMPTY: FormData = { name: '', email: '', subject: '', message: '', animus_hp: '' };
 
@@ -68,9 +68,11 @@ export function Pigeon() {
         };
         const keydown = (event: KeyboardEvent) => {
             if (event.repeat || event.ctrlKey || event.altKey || event.metaKey || typing(event.target) || isShifterActive) return;
+            if (event.key === 'Escape' && open) {
+                event.preventDefault(); close(); return;
+            }
             if (event.key.toLowerCase() === 'p') {
-                event.preventDefault();
-                openContact();
+                event.preventDefault(); openContact();
             }
         };
         const blur = () => {
@@ -84,8 +86,7 @@ export function Pigeon() {
             const url = new URL(window.location.href);
             if (url.searchParams.has('contact') || url.searchParams.has('pigeon') ||
                 ['#contact', '#pigeon'].includes(url.hash)) {
-                reset();
-                setOpen(true);
+                reset(); setOpen(true);
             }
         };
         const customOpen = () => { reset(); setOpen(true); };
@@ -127,10 +128,10 @@ export function Pigeon() {
 
     const validate = () => {
         const next: FormErrors = {};
-        if (!data.name.trim()) next.name = 'OPERATOR NAME REQUIRED';
+        if (!data.name.trim()) next.name = 'OPERATOR IDENTIFIER REQUIRED';
         if (!data.email.trim()) next.email = 'RETURN ADDRESS REQUIRED';
         else if (!EMAIL.test(data.email.trim())) next.email = 'INVALID RETURN ADDRESS FORMAT';
-        if (!data.subject.trim()) next.subject = 'TRANSMISSION SUBJECT REQUIRED';
+        if (!data.subject.trim()) next.subject = 'TRANSMISSION OBJECTIVE REQUIRED';
         if (!data.message.trim()) next.message = 'TRANSMISSION PAYLOAD REQUIRED';
         setErrors(next);
         return !Object.keys(next).length;
@@ -139,6 +140,11 @@ export function Pigeon() {
     const submit = async (event: SyntheticEvent<HTMLFormElement>) => {
         event.preventDefault();
         if (state === 'transmitting') return;
+        if (state === 'accepted') {
+            reset();
+            window.setTimeout(() => nameInput.current?.focus(), 0);
+            return;
+        }
         if (data.animus_hp) {
             setState('failed');
             setStatus('SECURITY PROTOCOL // AUTOMATED CLIENT DETECTED.');
@@ -148,9 +154,9 @@ export function Pigeon() {
         if (!validate()) return setState('ready');
         setState('transmitting');
         setStatus('PIGEON DISPATCHED // SYNCHRONIZING WITH RELAY...');
-        const service = import.meta.env.VITE_EMAILJS_SERVICE_ID;
-        const template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
-        const key = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+        const service = import.meta.env.VITE_EMAILJS_SERVICE_ID,
+            template = import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
+            key = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
         if (!service || !template || !key) {
             setState('failed');
             setStatus('TRANSMISSION STANDBY // EmailJS credentials are not configured. Form preserved for retry.');
@@ -160,32 +166,27 @@ export function Pigeon() {
         const controller = new AbortController();
         abort.current = controller;
 
-        const timeout = window.setTimeout(() => {
-            controller.abort();
-        }, 15000);
+        const timeout = window.setTimeout(() => { controller.abort(); }, 15000);
 
         try {
-            const response = await fetch(
-                'https://api.emailjs.com/api/v1.0/email/send',
-                {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    signal: controller.signal,
-                    body: JSON.stringify({
-                        service_id: service,
-                        template_id: template,
-                        user_id: key,
-                        template_params: {
-                            from_name: data.name.trim(),
-                            reply_to: data.email.trim(),
-                            subject: data.subject.trim(),
-                            message: data.message,
-                            timestamp: new Date().toISOString(),
-                        },
-                    }),
-                },
+            const response = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                signal: controller.signal,
+                body: JSON.stringify({
+                    service_id: service,
+                    template_id: template,
+                    user_id: key,
+                    template_params: {
+                        from_name: data.name.trim(),
+                        reply_to: data.email.trim(),
+                        subject: data.subject.trim(),
+                        message: data.message,
+                        timestamp: new Date().toISOString(),
+                    },
+                }),
+            },
             );
-
             if (!response.ok) {
                 throw new Error(`EmailJS request failed (${response.status})`);
             }
@@ -206,9 +207,9 @@ export function Pigeon() {
     };
 
     const field = (name: FieldName) => {
-        const [title, detail, placeholder] = labels[name];
-        const invalid = Boolean(errors[name]);
-        const multiline = name === 'message';
+        const [title, detail, placeholder] = labels[name],
+            invalid = Boolean(errors[name]),
+            multiline = name === 'message';
         return (
             <label className="pigeon-field" htmlFor={`pigeon-${name}`}>
                 <span className="pigeon-label">
@@ -257,7 +258,7 @@ export function Pigeon() {
                             <header>
                                 <span>ANIMUS // COMMUNICATION MODULE</span>
                                 <h2 id="pigeon-title">SEND A MESSAGE VIA PIGEON</h2>
-                                <button type="button" onClick={close}>BACK</button>
+                                <button type="button"><kbd>Esc</kbd>BACK</button>
                             </header>
                             <form onSubmit={submit} noValidate>
                                 <input className="honeypot" tabIndex={-1} autoComplete="off" value={data.animus_hp}

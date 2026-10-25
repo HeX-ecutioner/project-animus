@@ -1,5 +1,6 @@
 .pigeon-toggle {
     --pigeon-accent: #3b82f6;
+    --pigeon-trace-duration: 1000ms;
     position: fixed;
     isolation: isolate;
     left: clamp(176px, 18vw, 216px);
@@ -16,11 +17,6 @@
     cursor: pointer;
     user-select: none;
     transition: background .2s, box-shadow .2s;
-}
-
-.pigeon-toggle {
-    position: fixed;
-    isolation: isolate;
 }
 
 .pigeon-toggle:hover {
@@ -45,11 +41,10 @@
 }
 
 .pigeon-toggle kbd {
-    display: grid;
+    display: inline-grid;
     place-items: center;
     min-width: 17px;
     height: 16px;
-    padding: 0 4px;
     border: 1px solid rgba(255, 255, 255, .25);
     border-radius: 2px;
     background: rgba(255, 255, 255, .08);
@@ -68,18 +63,11 @@
     box-shadow: 0 0 8px color-mix(in srgb, var(--pigeon-accent) 70%, transparent);
 }
 
-.pigeon-toggle .pigeon-trace {
-    position: absolute;
-    inset: -1px;
-    width: auto;
-    height: auto;
-    pointer-events: none;
-    opacity: 0;
-}
-
 .pigeon-trace {
     position: absolute;
     inset: -1px;
+    width: calc(100% + 2px);
+    height: calc(100% + 2px);
     overflow: visible;
     pointer-events: none;
     opacity: 0;
@@ -99,37 +87,23 @@
     vector-effect: non-scaling-stroke;
 }
 
-.pigeon-trace .trace-fill {
+.trace-fill {
     stroke-dasharray: 100 100;
 }
 
-.pigeon-trace .trace-dot {
+.trace-dot {
     stroke-width: 2;
     stroke-dasharray: 1.5 98.5;
 }
 
-.pigeon-toggle.tracing .pigeon-trace {
-    opacity: 1;
-}
-
 .pigeon-toggle.tracing .pigeon-trace rect {
-    animation: pigeon-trace .38s linear forwards;
+    animation: pigeon-trace var(--pigeon-trace-duration) linear forwards;
 }
 
 @keyframes pigeon-trace {
     to {
         stroke-dashoffset: 0;
     }
-}
-
-.pigeon-toggle .pigeon-trace {
-    position: absolute;
-    inset: -1px;
-    width: calc(100% + 2px);
-    height: calc(100% + 2px);
-    overflow: visible;
-    pointer-events: none;
-    opacity: 0;
 }
 
 .pigeon-overlay {
@@ -212,17 +186,9 @@
     background: rgba(255, 255, 255, .04);
     border: 1px solid rgba(255, 255, 255, .18);
     font: inherit;
-    cursor: pointer;
-}
-
-.pigeon-dialog header>button:hover {
-    color: #fff;
-    border-color: var(--pigeon-accent);
-}
-
-.pigeon-dialog header kbd {
-    padding: 2px 4px;
-    border: 1px solid currentColor;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
 }
 
 .pigeon-dialog form {

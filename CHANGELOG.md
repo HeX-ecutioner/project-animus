@@ -2,6 +2,13 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.7.2-eta] - 2026-10-25
+
+### Fixed
+- Fixed Pigeon form reset behavior when selecting `DISPATCH ANOTHER`.
+- Restored the `Esc` keyboard shortcut to close the Pigeon dialog.
+- Consolidated duplicate CSS rules and simplified repeated form-field rendering.
+
 ## [0.7.1-eta] - 2026-10-25
 
 ### Fixed
