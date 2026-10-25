@@ -3,8 +3,8 @@
   "name": "project-animus",
   "author": "Sagnik Maitra",
   "private": true,
-  "version": "0.6.1",
-  "codename": "Zeta",
+  "version": "0.7.0",
+  "codename": "Eta",
   "type": "module",
   "scripts": {
     "dev": "vite",

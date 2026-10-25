@@ -2,6 +2,15 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.7.0-eta] - 2026-10-25
+
+### Added
+- Introduced Pigeon, a contact form with name, email, subject, and message fields, with a custom icon.
+- Added EmailJS-based message delivery with validation, status feedback, timeout handling, and honeypot protection.
+
+### Notes
+- The component is heavily bugged, fixes will be released soon.
+
 ## [0.6.1-zeta] - 2026-10-11
 
 ### Changed
