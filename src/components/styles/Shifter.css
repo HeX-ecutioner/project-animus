@@ -15,6 +15,7 @@
   user-select: none;
   box-shadow: 0 18px 50px rgba(0, 0, 0, .6);
   transition: border-color .2s, box-shadow .2s;
+  pointer-events: auto;
 }
 
 .shifter-hud::before,

@@ -13,11 +13,8 @@ type ShifterState = 'closed' | 'open' | 'switching';
 
 function ShifterToggle({ active, accent, }: { active: boolean; accent: string; onToggle: () => void }) {
   return (
-    <button
-      type="button"
-      className={`shifter-toggle${active ? ' is-active' : ''}`}
-      style={{ '--shifter-accent': accent } as CSSProperties}
-      aria-label="Hold SHIFT key to shift persona"
+    <button type="button" className={`shifter-toggle${active ? ' is-active' : ''}`}
+      style={{ '--shifter-accent': accent } as CSSProperties} aria-label="Hold SHIFT key to shift persona"
     >
       <img src={icon} alt="" aria-hidden="true" />
       <kbd>⇧ SHIFT</kbd>
@@ -33,9 +30,7 @@ export function Shifter() {
     switchTimer = useRef<number | null>(null);
 
   const close = useCallback(() => {
-    setState('closed');
-    setFocusedPersona(null);
-    setWarningText(null);
+    setState('closed'); setFocusedPersona(null); setWarningText(null);
   }, []);
 
   const commitSwitch = useCallback(
@@ -43,16 +38,13 @@ export function Shifter() {
       if (state === 'switching') return;
       if (persona === activePersona) return close();
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        selectPersona(persona);
-        return close();
+        selectPersona(persona); return close();
       }
 
       setFocusedPersona(persona);
       setState('switching');
       switchTimer.current = window.setTimeout(() => {
-        selectPersona(persona);
-        close();
-        switchTimer.current = null;
+        selectPersona(persona); close(); switchTimer.current = null;
       }, SWITCH_DELAY);
     },
     [activePersona, close, selectPersona, state]
@@ -63,14 +55,19 @@ export function Shifter() {
     return () => setShifterActive(false);
   }, [setShifterActive, state]);
 
+  useEffect(() => {
+    document.body.style.pointerEvents = (state !== 'closed') ? 'none' : '';
+    return () => { document.body.style.pointerEvents = '' };
+  }, [state]);
+
   useEffect(() => () => {
     if (switchTimer.current !== null) clearTimeout(switchTimer.current);
   }, []);
 
   useEffect(() => {
     const isTyping = (target: EventTarget | null) => {
-      const el = target as HTMLElement | null;
-      return Boolean(el && (['INPUT', 'TEXTAREA', 'SELECT'].includes(el.tagName) || el.isContentEditable || el.closest?.('[contenteditable="true"]')));
+      const e = target as HTMLElement | null;
+      return Boolean(e && (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.tagName) || e.isContentEditable || e.closest?.('[contenteditable="true"]')));
     };
 
     const onKeyDown = (e: KeyboardEvent) => {
@@ -86,16 +83,14 @@ export function Shifter() {
         if (e.key === 'Escape') {
           e.preventDefault();
           close();
-        } else if (e.key.toLowerCase() === 'h') {
+        } else if (e.key.toLowerCase() === 'h' || e.key.toLowerCase() === 'p') {
           e.preventDefault();
           setWarningText('RELEASE SHIFTER FIRST');
         }
       }
     };
 
-    const onKeyUp = (e: KeyboardEvent) => {
-      if (e.key === 'Shift' && state === 'open') commitSwitch(focusedPersona ?? activePersona!);
-    };
+    const onKeyUp = (e: KeyboardEvent) => { if (e.key === 'Shift' && state === 'open') commitSwitch(focusedPersona ?? activePersona!) };
 
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
@@ -117,11 +112,9 @@ export function Shifter() {
     <>
       <AnimatePresence>
         {state !== 'closed' && (
-          <motion.aside
-            className={`shifter-hud${state === 'switching' ? ' is-switching' : ''}`}
+          <motion.aside className={`shifter-hud${state === 'switching' ? ' is-switching' : ''}`}
             style={{ '--shifter-accent': accent } as CSSProperties}
-            role="dialog"
-            aria-label="Persona Shifter"
+            role="dialog" aria-label="Persona Shifter"
             initial={{ opacity: 0, scale: 0.94, y: 10 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 8 }}
@@ -132,16 +125,11 @@ export function Shifter() {
               {PERSONAS.map((persona) => {
                 const config = personaData.personas[persona];
                 return (
-                  <button
-                    key={persona}
-                    type="button"
+                  <button key={persona} type="button" style={{ '--node-accent': config.accent } as CSSProperties}
                     className={`shifter-sector shifter-sector--${persona}${persona === displayedPersona ? ' is-selected' : ''}`}
-                    style={{ '--node-accent': config.accent } as CSSProperties}
-                    aria-label={`Select ${config.name} persona`}
-                    aria-pressed={persona === activePersona}
-                    disabled={state === 'switching'}
+                    aria-label={`Select ${config.name} persona`} aria-pressed={persona === activePersona}
+                    disabled={state === 'switching'} onClick={() => state === 'open' && commitSwitch(persona)}
                     onMouseEnter={() => state === 'open' && (setFocusedPersona(persona), setWarningText(null))}
-                    onClick={() => state === 'open' && commitSwitch(persona)}
                   >
                     <img src={personaImage(persona)} alt="" draggable={false} />
                   </button>

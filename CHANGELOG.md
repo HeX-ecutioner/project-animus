@@ -2,6 +2,13 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.7.3-eta] - 2026-10-25
+
+### Fixed
+
+- Adjusted button spacing along the perimeter and added active Shifter state detection to prevent shortcut conflicts.
+- Disabled automatic focus capture on the Name input field when opening the delivery window.
+
 ## [0.7.2-eta] - 2026-10-25
 
 ### Fixed

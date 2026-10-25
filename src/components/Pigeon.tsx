@@ -114,11 +114,7 @@ export function Pigeon() {
             return;
         }
         document.body.style.overflow = 'hidden';
-        const focusTimer = window.setTimeout(() => nameInput.current?.focus(), 80);
-        return () => {
-            window.clearTimeout(focusTimer);
-            document.body.style.overflow = '';
-        };
+        return () => { document.body.style.overflow = '' };
     }, [open]);
 
     const setField = (field: keyof FormData, value: string) => {

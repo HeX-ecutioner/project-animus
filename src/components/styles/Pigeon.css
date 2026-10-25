@@ -3,7 +3,7 @@
     --pigeon-trace-duration: 1000ms;
     position: fixed;
     isolation: isolate;
-    left: clamp(176px, 18vw, 216px);
+    left: clamp(150px, 18vw, 208px);
     bottom: clamp(12px, 3vw, 30px);
     z-index: 20;
     display: inline-flex;
