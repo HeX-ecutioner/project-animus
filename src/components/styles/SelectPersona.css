@@ -210,6 +210,10 @@
   transform: translateY(-50%) scale(1.08);
 }
 
+.persona-nav-arrow:focus-visible {
+  outline: none;
+}
+
 .persona-nav-arrow:disabled {
   opacity: 0.3;
   cursor: not-allowed;

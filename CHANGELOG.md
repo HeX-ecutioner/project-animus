@@ -2,6 +2,11 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.9.2-iota] - 2026-10-27
+
+### Changed
+- Removed the unnecessary outline for focus-visible state on button components.
+
 ## [0.9.1-iota] - 2026-10-27
 
 ### Changed

@@ -258,6 +258,10 @@ kbd {
   transition: border-color .2s ease, color .2s ease;
 }
 
+.shifter-toggle:focus-visible {
+  outline: none;
+}
+
 .shifter-toggle img {
   width: 20px;
   height: 20px;
