@@ -2,6 +2,12 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.9.1-iota] - 2026-10-27
+
+### Changed
+- Streamlined component structure and improved readability in multiple files.
+- Improved the button tracing animation of `Pigeon`. Now it sits exactly on the button border.
+
 ## [0.9.0-iota] - 2026-10-27
 
 ### Added

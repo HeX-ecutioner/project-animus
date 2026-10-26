@@ -12,7 +12,6 @@
   user-select: none;
 }
 
-/* Background Atmosphere */
 .persona-screen__backdrop {
   position: absolute;
   inset: 0;
@@ -60,7 +59,6 @@
   opacity: 0.6;
 }
 
-/* Header Telemetry */
 .persona-header {
   position: absolute;
   top: clamp(20px, 4vh, 48px);
@@ -152,7 +150,6 @@
   transition: color 0.3s ease;
 }
 
-/* Character Roster Stage */
 .persona-stage {
   position: absolute;
   inset: 0;
@@ -180,7 +177,6 @@
   will-change: opacity, transform, filter;
 }
 
-/* Nav Arrows */
 .persona-nav-arrow {
   position: absolute;
   top: 50%;
@@ -227,7 +223,6 @@
   right: clamp(24px, 5vw, 64px);
 }
 
-/* Information Panel */
 .persona-info-panel {
   position: absolute;
   right: clamp(24px, 5vw, 64px);
@@ -368,7 +363,6 @@
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* Wheel Pill Selector HUD */
 .persona-wheel-pill {
   position: absolute;
   bottom: clamp(68px, 10vh, 92px);
@@ -428,7 +422,6 @@
   background: rgba(255, 255, 255, 0.04);
 }
 
-/* Footer Hints */
 .persona-footer {
   position: absolute;
   bottom: clamp(18px, 3vh, 32px);
@@ -470,7 +463,6 @@ kbd {
   font-size: 8px;
 }
 
-/* Confirmation Overlay */
 .persona-confirm-overlay {
   position: fixed;
   inset: 0;
@@ -568,7 +560,6 @@ kbd {
   transform-origin: left center;
 }
 
-/* Responsive Rules */
 @media (max-width: 1024px) {
   .persona-info-panel {
     width: min(360px, calc(100vw - 48px));

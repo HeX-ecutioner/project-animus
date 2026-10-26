@@ -23,9 +23,7 @@ export function MemoryView() {
   const SelectedMemory = (sequenceFiles[getSeqPath(activePersona, selectedMemoryID)] as SequenceModule)?.default;
   return (
     <main className="memory-view" aria-label={`${memory.title} memory`}>
-      {SelectedMemory ? (
-        <SelectedMemory />
-      ) : (
+      {SelectedMemory ? <SelectedMemory /> : (
         <section className="memory-view__placeholder">
           <span>MEMORY UNAVAILABLE</span>
           <h1>{memory.title}</h1>
@@ -59,19 +57,11 @@ export function HelixNav({ onSelectMemory }: { onSelectMemory: (id: MemoryID) =>
     shownAvailable = shown ? available.has(getSeqPath(activePersona, shown.id)) : false;
 
   return (
-    <motion.aside
-      className="memory-helix"
+    <motion.aside className="memory-helix" aria-label="Genetic memory navigation"
       style={{ '--helix-accent': personaData.personas[activePersona].accent } as CSSProperties}
-      aria-label="Genetic memory navigation"
-      initial={{ opacity: 0, y: 12 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={{ opacity: 0, y: 12 }}
-      transition={{ duration: 0.2 }}
+      initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: 12 }} transition={{ duration: 0.2 }}
     >
-      <div className={`memory-helix__title${shownAvailable ? '' : ' is-unavailable'}`}>
-        HELIX // {shown?.id ?? '--'}
-      </div>
-
+      <div className={`memory-helix__title${shownAvailable ? '' : ' is-unavailable'}`}>HELIX // {shown?.id ?? '--'}</div>
       <div className="memory-helix__visual">
         <svg viewBox={`0 0 ${WIDTH} ${HEIGHT}`} role="img">
           {memories.map((memory, i) => {
@@ -114,18 +104,12 @@ export function HelixNav({ onSelectMemory }: { onSelectMemory: (id: MemoryID) =>
 
         <div className="memory-helix__buttons">
           {memories.map((memory, i) => (
-            <button
-              key={memory.id}
-              type="button"
-              className={memory.id === selectedMemoryID && available.has(getSeqPath(activePersona, memory.id)) ? 'is-selected' : ''}
+            <button className={memory.id === selectedMemoryID && available.has(getSeqPath(activePersona, memory.id)) ? 'is-selected' : ''}
               style={{ left: `${((LEFT + (i / Math.max(memories.length - 1, 1)) * (RIGHT - LEFT)) / WIDTH) * 100}%` }}
-              aria-label={`Select memory: ${memory.title}`}
-              aria-pressed={memory.id === selectedMemoryID}
-              onClick={() => onSelectMemory(memory.id)}
-              onFocus={() => setHoveredId(memory.id)}
-              onBlur={() => setHoveredId(null)}
-              onMouseEnter={() => setHoveredId(memory.id)}
-              onMouseLeave={() => setHoveredId(null)}
+              aria-label={`Select memory: ${memory.title}`} aria-pressed={memory.id === selectedMemoryID}
+              key={memory.id} type="button" onClick={() => onSelectMemory(memory.id)}
+              onFocus={() => setHoveredId(memory.id)} onBlur={() => setHoveredId(null)}
+              onMouseEnter={() => setHoveredId(memory.id)} onMouseLeave={() => setHoveredId(null)}
             />
           ))}
         </div>
@@ -140,13 +124,7 @@ export function HelixNav({ onSelectMemory }: { onSelectMemory: (id: MemoryID) =>
 
 export function HelixToggle({ isVisible, onToggle, style }: { isVisible: boolean; onToggle: () => void; style?: CSSProperties }) {
   return (
-    <button
-      type="button"
-      className={`helix-toggle${isVisible ? ' is-active' : ''}`}
-      style={style}
-      onClick={onToggle}
-      aria-label="Toggle Helix"
-    >
+    <button className={`helix-toggle${isVisible ? ' is-active' : ''}`} aria-label="Toggle Helix" type="button" style={style} onClick={onToggle}>
       <img className="h-4 w-4 invert" src={icon} alt="" aria-hidden="true" />
       <kbd className="helix-toggle__kbd">H</kbd>
     </button>
@@ -166,8 +144,7 @@ export function Helix() {
 
       if (e.key === 'h' || e.key === 'H') {
         if (isShifterActive) return;
-        e.preventDefault();
-        toggleNav();
+        e.preventDefault(); toggleNav();
       }
     };
     window.addEventListener('keydown', handleKeyDown);

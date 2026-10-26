@@ -3,7 +3,7 @@
   "name": "project-animus",
   "author": "Sagnik Maitra",
   "private": true,
-  "version": "0.9.0",
+  "version": "0.9.1",
   "codename": "Iota",
   "type": "module",
   "scripts": {

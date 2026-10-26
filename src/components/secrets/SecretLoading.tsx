@@ -3,11 +3,8 @@ import { useEffect, useState } from 'react';
 import dancerAsset from './assets/dancer.png';
 import './styles/SecretLoading.css';
 
-type SecretLoadingProps = {
-  onComplete: () => void;
-};
+type SecretLoadingProps = { onComplete: () => void };
 type Phase = 'memory' | 'collapse' | 'repair';
-
 const SIGNAL_BARS = Array.from({ length: 50 }); // No. of signal bars to render
 
 export function SecretLoading({ onComplete }: SecretLoadingProps) {
@@ -19,8 +16,7 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        setPhase('collapse');
+        event.preventDefault(); setPhase('collapse');
       }
     };
 
@@ -30,17 +26,12 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
 
   useEffect(() => {
     if (phase !== 'collapse') return;
-
-    const timer = window.setTimeout(() => {
-      setPhase('repair');
-    }, 950);
-
+    const timer = window.setTimeout(() => { setPhase('repair') }, 950);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
   useEffect(() => {
     if (phase !== 'repair') return;
-
     setRepairProgress(0);
 
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)',).matches;
@@ -63,11 +54,8 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
 
   const isCollapse = phase === 'collapse', isMemory = phase !== 'repair';
   return (
-    <motion.main
-      className={`animus-loading--secret secret-phase-${phase}`}
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+    <motion.main className={`animus-loading--secret secret-phase-${phase}`}
+      initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
       aria-label="Restricted Animus memory"
     >
       <div className="secret-atmosphere" aria-hidden="true" />
@@ -91,10 +79,7 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
 
               <span className="secret-memory__signal">
                 {SIGNAL_BARS.map((_, index) => (
-                  <i
-                    key={index}
-                    style={{ animationDelay: `${index * 0.10}s` }} // Stagger the animation of each bar
-                  />
+                  <i key={index} style={{ animationDelay: `${index * 0.10}s` }} /> // Stagger the animation of each bar
                 ))}
               </span>
             </div>
@@ -102,23 +87,8 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
 
           <motion.section
             className="secret-memory"
-            animate={
-              isCollapse
-                ? {
-                  opacity: 0,
-                  scale: 1.08,
-                  filter: 'blur(14px)',
-                }
-                : {
-                  opacity: 1,
-                  scale: 1,
-                  filter: 'blur(0px)',
-                }
-            }
-            transition={{
-              duration: 0.85,
-              ease: [0.76, 0, 0.24, 1],
-            }}
+            animate={isCollapse ? { opacity: 0, scale: 1.08, filter: 'blur(14px)' } : { opacity: 1, scale: 1, filter: 'blur(0px)' }}
+            transition={{ duration: 0.85, ease: [0.76, 0, 0.24, 1] }}
           >
             <div className="secret-dancer" aria-label="Dancer">
               <img src={dancerAsset} alt="" />
@@ -131,16 +101,8 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
               <span>When darkness falls, and the light grows dim, you won't escape what's meant to be.</span>
             </div>
 
-            <motion.div
-              className="secret-prompt"
-              animate={{
-                opacity: isCollapse ? 0 : [0.45, 1, 0.45],
-              }}
-              transition={{
-                duration: 2.4,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
+            <motion.div className="secret-prompt" animate={{ opacity: isCollapse ? 0 : [0.45, 1, 0.45] }}
+              transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
             >
               PRESS ENTER TO CONTINUE
             </motion.div>
@@ -149,31 +111,17 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
       ) : (
         <section className="secret-repair" aria-live="polite">
           <div className="secret-repair__eyebrow">SYNCHRONIZATION INTERRUPTED</div>
-
           <div className="secret-repair__line" aria-hidden="true" />
-
-          <div className="secret-repair__status">
-            MEMORY ACCESS RESTRICTED
-          </div>
-
-          <div className="secret-repair__status">
-            RESTORING ANIMUS LINK...
-          </div>
+          <div className="secret-repair__status">MEMORY ACCESS RESTRICTED</div>
+          <div className="secret-repair__status">RESTORING ANIMUS LINK...</div>
 
           <div className="secret-repair__integrity">
             <span>MEMORY INTEGRITY</span>
             <span>{repairProgress}%</span>
           </div>
-
           <div className="secret-repair__track" aria-hidden="true">
-            <motion.div
-              className="secret-repair__fill"
-              initial={{ width: '0%' }}
-              animate={{ width: `${repairProgress}%` }}
-              transition={{
-                duration: 0.1,
-                ease: 'linear',
-              }}
+            <motion.div className="secret-repair__fill" initial={{ width: '0%' }}
+              animate={{ width: `${repairProgress}%` }} transition={{ duration: 0.1, ease: 'linear' }}
             />
           </div>
         </section>
