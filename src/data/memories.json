@@ -2,27 +2,27 @@
     "casual": [
         {
             "id": "mem-1",
-            "title": "Personal Interests"
+            "title": "How I See Myself"
         },
         {
             "id": "mem-2",
-            "title": "Hobbies"
+            "title": "Personal Interests" 
         },
         {
             "id": "mem-3",
-            "title": "Music I Love"
+            "title": "Hobbies" 
         },
         {
             "id": "mem-4",
-            "title": "Creative Projects"
+            "title": "Creative Endeavors"
         },
         {
             "id": "mem-5",
-            "title": "Photos & Memories"
+            "title": "The Audiophile"
         },
         {
             "id": "mem-6",
-            "title": "How I See Myself"
+            "title": "Photo Gallery"
         }
     ],
     "professional": [
@@ -70,11 +70,11 @@
         },
         {
             "id": "mem-5",
-            "title": "Beyond the Game"
+            "title": "Beyond The Game"
         },
         {
             "id": "mem-6",
-            "title": "Achievements & Trophies"
+            "title": "What's Next"
         }
     ]
 }
