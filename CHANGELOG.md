@@ -2,22 +2,25 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.9.0-iota] - 2026-10-27
+
+### Added
+- Added a new `SecretLoading` component that has a 2% chance of being loaded in place of the normal loading screen.
+- Streamlined the `Loading` component and added logic to handle the `SecretLoading` component.
+
 ## [0.8.0-theta] - 2026-10-26
 
 ### Fixed
-
 - Replaced rigid window size checks in FullscreenGate with standard Fullscreen API and CSS media queries so the prompt automatically disappears as soon as full screen is active.
 - Converted the gate into a React wrapper component that automatically mounts portfolio content when full screen is detected.
 
 ### Added
-
 - Added high-DPI monitor scaling support, browser window resize listeners, and continuous polling after pressing F11.
 - Added a click handler fallback so users on Mac, mobile, or touch devices can click anywhere to enter full screen.
 
 ## [0.7.3-eta] - 2026-10-25
 
 ### Fixed
-
 - Adjusted button spacing along the perimeter and added active Shifter state detection to prevent shortcut conflicts.
 - Disabled automatic focus capture on the Name input field when opening the delivery window.
 
