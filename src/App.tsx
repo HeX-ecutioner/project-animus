@@ -1,6 +1,6 @@
 import { AnimatePresence } from 'framer-motion';
 import { AppProviders, useAnimus, usePersona } from './context';
-import FullscreenGate from './components/FullscreenGate';
+import FullscreenGate from './utils/FullscreenGate';
 import { Loading } from './components/Loading';
 import { SelectPersona } from './components/SelectPersona';
 import { Helix } from './components/Helix';
@@ -14,13 +14,7 @@ function AppContent() {
     <>
       <AnimatePresence mode="wait">
         {lifecycle === 'loading' && (<Loading key="loading" onComplete={completeBoot} />)}
-        {lifecycle === 'persona-selection' && (
-          <SelectPersona key="persona" onSelect={(persona) => {
-              selectPersona(persona);
-              setLifecycle('main');
-            }}
-          />
-        )}
+        {lifecycle === 'persona-selection' && <SelectPersona key="persona" onSelect={(persona) => { selectPersona(persona); setLifecycle('main') }} />}
       </AnimatePresence>
       {lifecycle === 'main' && activePersona && (<><Helix /> <Shifter /> <Pigeon /></>)}
     </>
@@ -28,11 +22,5 @@ function AppContent() {
 }
 
 export default function App() {
-  return (
-    <FullscreenGate>
-      <AppProviders>
-        <AppContent />
-      </AppProviders>
-    </FullscreenGate>
-  );
+  return <FullscreenGate> <AppProviders> <AppContent /> </AppProviders> </FullscreenGate>;
 }
