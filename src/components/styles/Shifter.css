@@ -78,10 +78,10 @@
 }
 
 .shifter-sector--casual {
-  clip-path: polygon(50% 50%, 0 0, 100% 0);
+  clip-path: polygon(50% 50%, 0 0, 0 100%);
 }
 .shifter-sector--professional {
-  clip-path: polygon(50% 50%, 0 0, 0 100%);
+  clip-path: polygon(50% 50%, 0 0, 100% 0);
 }
 .shifter-sector--gamer {
   clip-path: polygon(50% 50%, 100% 0, 100% 100%);
@@ -113,16 +113,16 @@
 }
 
 .shifter-sector--casual {
-  --ty: -14%;
-  --s: 0.85;
-  --s-hover: 0.92;
-}
-
-.shifter-sector--professional {
   --tx: -28%;
   --ty: 16%;
   --s: 0.88;
   --s-hover: 0.95;
+}
+
+.shifter-sector--professional {
+  --ty: -14%;
+  --s: 0.85;
+  --s-hover: 0.92;
 }
 
 .shifter-sector--gamer {
@@ -245,7 +245,6 @@ kbd {
   background: rgba(0, 0, 0, .36);
   border: 1px solid rgba(220, 226, 230, .25);
   font: 9px/1.4 'SF Mono', Monaco, Consolas, monospace;
-  cursor: pointer;
   user-select: none;
 }
 

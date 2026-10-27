@@ -2,12 +2,12 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties } from 're
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePersona } from '../context';
 import type { PersonaID } from '../types';
-import personaData from '../data/personas.json';
+import data from '../data/personas.json';
 import icon from '../assets/icons/Shifter.svg';
 import './styles/Shifter.css';
 
-const PERSONAS = personaData.order as readonly PersonaID[], SWITCH_DELAY = 300;
-const personaImage = (id: PersonaID) => new URL(personaData.personas[id].image, import.meta.url).href;
+const PERSONAS = data.order as readonly PersonaID[], SWITCH_DELAY = 300;
+const personaImage = (id: PersonaID) => new URL(data.personas[id].image, import.meta.url).href;
 
 type ShifterState = 'closed' | 'open' | 'switching';
 
@@ -105,7 +105,7 @@ export function Shifter() {
   if (!activePersona) return null;
 
   const displayedPersona = focusedPersona ?? activePersona;
-  const displayedConfig = personaData.personas[displayedPersona];
+  const displayedConfig = data.personas[displayedPersona];
   const accent = displayedConfig.accent;
   const toggle = () => (state === 'closed' ? (setFocusedPersona(activePersona), setState('open')) : close());
   return (
@@ -123,7 +123,7 @@ export function Shifter() {
             <div className="shifter-hud__title">SHIFTER // SWITCH ARCHETYPE</div>
             <div className="shifter-wheel" aria-live="polite">
               {PERSONAS.map((persona) => {
-                const config = personaData.personas[persona];
+                const config = data.personas[persona];
                 return (
                   <button key={persona} type="button" style={{ '--node-accent': config.accent } as CSSProperties}
                     className={`shifter-sector shifter-sector--${persona}${persona === displayedPersona ? ' is-selected' : ''}`}
