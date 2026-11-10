@@ -2,6 +2,13 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.9.4-iota] - 2026-11-11
+
+### Changed
+
+- Refactored `SelectPersona` and refined the synchronzing screen to make fit the aesthetic of the project theme.
+- Removed redundant temporary state and render variables from the component's code.
+
 ## [0.9.3-iota] - 2026-11-10
 
 ### Fixed
