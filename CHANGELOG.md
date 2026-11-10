@@ -2,6 +2,11 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.9.3-iota] - 2026-11-10
+
+### Fixed
+- Updated Helix styles to prevent scrollbars from appearing unnecessarily.
+
 ## [0.9.2-iota] - 2026-10-27
 
 ### Changed
