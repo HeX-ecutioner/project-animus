@@ -303,8 +303,8 @@
 .animus-loading__progress-glow {
   position: absolute;
   top: 50%;
-  width: 7px;
-  height: 7px;
+  width: 3px;
+  height: 3px;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   background: #e7fbff;
@@ -329,7 +329,7 @@
   align-items: center;
   margin-top: clamp(20px, 3vh, 36px);
   color: rgba(135, 201, 219, 0.65);
-  font-size: 9px;
+  font-size: 9.25px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
 }

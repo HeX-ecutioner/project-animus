@@ -45,6 +45,7 @@ function MemoryField({ active }: { active: boolean }) {
     };
 
     const render = () => {
+      if (!canvasRef.current) return;
       const width = window.innerWidth, height = window.innerHeight;
       context.clearRect(0, 0, width, height);
       const maxDistance = width < 768 ? 105 : 155;
@@ -166,9 +167,9 @@ function NormalLoading({ onComplete }: LoadingProps) {
         transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
       >
         <header className="animus-loading__topline">
-          <span>VERSION {VERSION}</span>
           <span>PROJECT ANIMUS</span>
-          <span>CODENAME {CODENAME}</span>
+          <span></span>
+          <span>{new Date().toUTCString()}</span>
         </header>
 
         <div className="animus-loading__stage">
@@ -210,7 +211,7 @@ function NormalLoading({ onComplete }: LoadingProps) {
               exit={{ opacity: 0, y: -8, filter: 'blur(4px)' }}
               transition={{ duration: 0.22 }}
             >
-              <span className="animus-loading__copy-prefix">&gt;&gt;</span>{' '}
+              <span className="animus-loading__copy-prefix">&gt;&#95;</span>{' '}
               {message}
               <span className="blink">_</span>
             </motion.p>

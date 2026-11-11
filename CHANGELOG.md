@@ -2,6 +2,13 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.9.5-iota] - 2026-11-12
+
+### Changed
+
+- Replaced the redundant topline in `Loading` to include the current date and time as a UTC string.
+- Changed the loading screen circle to be a more streamlined dot.
+
 ## [0.9.4-iota] - 2026-11-11
 
 ### Changed
