@@ -22,7 +22,7 @@ export default defineConfig([
   },
   {
     // Context modules co-locate Providers and custom hooks per architecture contract (ADR-001)
-    files: ['src/context/**/*.{ts,tsx}'],
+    files: ['src/context.tsx', 'src/context/**/*.{ts,tsx}'],
     rules: {
       'react-refresh/only-export-components': 'off',
     },

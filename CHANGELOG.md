@@ -2,6 +2,14 @@
 
 All notable changes to Project Animus are documented here.
 
+## [0.9.6-iota] - 2026-11-13
+
+### Changed
+
+- Updated the ESLint context-module override to cover the root `src/context.tsx` file.
+- Corrected `Helix` navigation callback dependencies for React Compiler compatibility.
+- Reset `SecretLoading` repair progress during the collapse-to-repair transition.
+
 ## [0.9.5-iota] - 2026-11-12
 
 ### Changed

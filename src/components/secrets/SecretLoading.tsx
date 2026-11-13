@@ -26,14 +26,12 @@ export function SecretLoading({ onComplete }: SecretLoadingProps) {
 
   useEffect(() => {
     if (phase !== 'collapse') return;
-    const timer = window.setTimeout(() => { setPhase('repair') }, 950);
+    const timer = window.setTimeout(() => { setPhase('repair'); setRepairProgress(0); }, 950);
     return () => window.clearTimeout(timer);
   }, [phase]);
 
   useEffect(() => {
     if (phase !== 'repair') return;
-    setRepairProgress(0);
-
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)',).matches;
     const timer = window.setInterval(() => {
       setRepairProgress((value) => {

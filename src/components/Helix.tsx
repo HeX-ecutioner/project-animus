@@ -134,7 +134,7 @@ export function HelixToggle({ isVisible, onToggle, style }: { isVisible: boolean
 export function Helix() {
   const { activePersona, setSelectedMemoryID, isShifterActive } = usePersona(),
     [isNavVisible, setIsNavVisible] = useState(true),
-    toggleNav = useCallback(() => setIsNavVisible((prev) => !prev), []);
+    toggleNav = useCallback(() => setIsNavVisible((prev) => !prev), [setIsNavVisible]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
