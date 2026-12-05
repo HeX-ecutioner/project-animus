@@ -1,4 +1,4 @@
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useState, type CSSProperties } from 'react';
 import data from '../../../data/personas.json';
 import linkedin from '../../../assets/logos/linkedin.svg';
@@ -28,26 +28,20 @@ const fadeItem = {
 };
 
 function useSequentialTypewriter(first: string, second: string, instant: boolean) {
-  const total = first.length + second.length;
-  const [step, setStep] = useState(instant ? total : -1);
+  const total = first.length + second.length, [step, setStep] = useState(-1);
 
   useEffect(() => {
-    if (instant) {
-      setStep(total);
-      return;
-    }
-    if (step >= total) return;
-
+    if (instant || step >= total) return;
     const delay = step === -1 ? 140 : step === first.length ? 160 : 48;
     const id = window.setTimeout(() => setStep((s) => s + 1), delay);
     return () => window.clearTimeout(id);
   }, [step, total, first.length, instant]);
 
-  const activeStep = Math.max(0, step);
+  const activeStep = instant ? total : Math.max(0, step);
   return {
     firstText: first.slice(0, Math.min(activeStep, first.length)),
     secondText: second.slice(0, Math.max(0, activeStep - first.length)),
-    cursorTarget: step >= 0 && step < first.length ? 'first' : step >= first.length && step < total ? 'second' : null,
+    cursorTarget: activeStep < first.length ? 'first' : activeStep < total ? 'second' : null,
   };
 }
 
