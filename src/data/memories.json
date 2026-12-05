@@ -6,7 +6,7 @@
         },
         {
             "id": "mem-2",
-            "title": "Personal Interests" 
+            "title": "Personal Blog" 
         },
         {
             "id": "mem-3",
@@ -14,7 +14,7 @@
         },
         {
             "id": "mem-4",
-            "title": "Creative Endeavors"
+            "title": "Side Quests"
         },
         {
             "id": "mem-5",
@@ -58,23 +58,23 @@
         },
         {
             "id": "mem-2",
-            "title": "Favourite Games"
+            "title": "Why I Became a Gamer"
         },
         {
             "id": "mem-3",
-            "title": "Genres & Platforms"
+            "title": "Assassin's Creed"
         },
         {
             "id": "mem-4",
-            "title": "Assassin's Creed & GTA V"
+            "title": "Assassin's Creed Lineage"
         },
         {
             "id": "mem-5",
-            "title": "Beyond The Game"
+            "title": "How Gaming Changed My Life"
         },
         {
             "id": "mem-6",
-            "title": "What's Next"
+            "title": "Beyond The Game"
         }
     ]
 }
