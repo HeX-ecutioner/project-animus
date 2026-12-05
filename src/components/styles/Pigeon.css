@@ -1,363 +1,370 @@
 .pigeon-toggle {
-    --pigeon-accent: #3b82f6;
-    --pigeon-trace-duration: 1000ms;
-    position: fixed;
-    isolation: isolate;
-    left: clamp(150px, 18vw, 208px);
-    bottom: clamp(12px, 3vw, 30px);
-    z-index: 20;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 8px;
-    color: rgba(255, 255, 255, .8);
-    background: rgba(0, 0, 0, .36);
-    border: 1px solid rgba(220, 226, 230, .25);
-    font: 9px/1.4 'SF Mono', Monaco, Consolas, monospace;
-    cursor: pointer;
-    user-select: none;
-    transition: background .2s, box-shadow .2s;
+  --accent: #3b82f6;
+  --trace-duration: 600ms;
+  position: fixed;
+  isolation: isolate;
+  left: clamp(150px, 18vw, 208px);
+  bottom: clamp(12px, 3vw, 30px);
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  color: rgba(255, 255, 255, .8);
+  background: rgba(0, 0, 0, .36);
+  border: 1px solid rgba(220, 226, 230, .25);
+  font: 9px/1.4 'SF Mono', Monaco, Consolas, monospace;
+  cursor: pointer;
+  user-select: none;
+  transition: background .2s, box-shadow .2s;
 }
 
 .pigeon-toggle:hover {
-    background: rgba(0, 0, 0, .55);
+  background: rgba(0, 0, 0, .55);
 }
 
 .pigeon-toggle:focus-visible {
-    outline: none;
+  outline: none;
 }
 
 .pigeon-toggle.active {
-    color: #fff;
-    border-color: var(--pigeon-accent);
-    box-shadow: 0 0 14px color-mix(in srgb, var(--pigeon-accent) 28%, transparent);
+  color: #fff;
+  border-color: var(--accent);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 .pigeon-toggle img {
-    width: 20px;
-    height: 20px;
-    filter: invert(1);
+  width: 20px;
+  height: 20px;
+  filter: invert(1);
 }
 
-.pigeon-toggle kbd {
-    display: inline-grid;
-    place-items: center;
-    min-width: 17px;
-    height: 16px;
-    border: 1px solid rgba(255, 255, 255, .25);
-    border-radius: 2px;
-    background: rgba(255, 255, 255, .08);
-    color: rgba(255, 255, 255, .85);
-    font: inherit;
-    font-size: 8px;
-    line-height: 1;
-    transition: .2s;
+.pigeon-toggle kbd,
+.pigeon-overlay kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 17px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, .25);
+  border-radius: 2px;
+  background: rgba(255, 255, 255, .08);
+  color: rgba(255, 255, 255, .85);
+  font: inherit;
+  font-size: 8px;
+  line-height: 1;
+  transition: .2s;
 }
 
 .pigeon-toggle:hover kbd,
 .pigeon-toggle.active kbd,
 .pigeon-toggle.tracing kbd {
-    border-color: var(--pigeon-accent);
-    color: #fff;
-    box-shadow: 0 0 8px color-mix(in srgb, var(--pigeon-accent) 70%, transparent);
+  border-color: var(--accent);
+  color: #fff;
+  box-shadow: 0 0 8px color-mix(in srgb, var(--accent) 70%, transparent);
 }
 
-.pigeon-trace {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-    pointer-events: none;
-    opacity: 0;
+.trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
 }
 
-.pigeon-toggle.tracing .pigeon-trace {
-    opacity: 1;
+.pigeon-toggle.tracing .trace {
+  opacity: 1;
 }
 
-.pigeon-trace rect {
-    fill: none;
-    stroke: var(--pigeon-accent);
-    stroke-width: 1;
-    stroke-linecap: square;
-    stroke-linejoin: miter;
-    stroke-dashoffset: 100;
-    vector-effect: non-scaling-stroke;
+.trace rect {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-dashoffset: 100;
+  vector-effect: non-scaling-stroke;
 }
 
 .trace-fill {
-    stroke-dasharray: 101 101;
+  stroke-dasharray: 101 101;
 }
 
 .trace-dot {
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    stroke-dasharray: 2 98;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 2 98;
 }
 
-.pigeon-toggle.tracing .pigeon-trace rect {
-    animation: pigeon-trace var(--pigeon-trace-duration) linear forwards;
+.pigeon-toggle.tracing .trace rect {
+  animation: trace var(--trace-duration) linear forwards;
 }
 
-@keyframes pigeon-trace {
-    to {
-        stroke-dashoffset: -1;
-    }
+@keyframes trace {
+  to {
+    stroke-dashoffset: -1;
+  }
 }
 
 .pigeon-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    display: grid;
-    place-items: center;
-    padding: clamp(20px, 5vw, 56px);
-    overflow-y: auto;
-    background: rgba(0, 0, 0, .92);
-    backdrop-filter: blur(10px);
+  --accent: #3b82f6;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: clamp(20px, 5vw, 56px);
+  overflow-y: auto;
+  background: rgba(0, 0, 0, .92);
+  backdrop-filter: blur(10px);
 }
 
-.pigeon-dialog {
-    --pigeon-accent: #3b82f6;
-    position: relative;
-    width: min(768px, calc(100vw - 48px));
-    max-height: calc(100dvh - 40px);
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-    color: #fff;
-    background: rgba(6, 8, 12, .97);
-    border: 1px solid color-mix(in srgb, var(--pigeon-accent) 55%, rgba(220, 226, 230, .22));
-    box-shadow: 0 24px 60px rgba(0, 0, 0, .85), 0 0 30px color-mix(in srgb, var(--pigeon-accent) 16%, transparent);
-    font: 9px/1.4 'SF Mono', Monaco, Consolas, monospace;
-    letter-spacing: .12em;
-    text-transform: uppercase;
+.dialog {
+  position: relative;
+  width: min(768px, calc(100vw - 48px));
+  max-height: calc(100dvh - 40px);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: #fff;
+  background: rgba(6, 8, 12, .97);
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, rgba(220, 226, 230, .22));
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .85), 0 0 30px color-mix(in srgb, var(--accent) 16%, transparent);
+  font: 9px/1.4 'SF Mono', Monaco, Consolas, monospace;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
-.pigeon-dialog::before,
-.pigeon-dialog::after {
-    position: absolute;
-    width: 10px;
-    height: 10px;
-    content: '';
-    border: 2px solid var(--pigeon-accent);
-    pointer-events: none;
+.dialog::before,
+.dialog::after {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  content: '';
+  border: 2px solid var(--accent);
+  pointer-events: none;
 }
 
-.pigeon-dialog::before {
-    top: 8px;
-    left: 8px;
-    border-right: 0;
-    border-bottom: 0;
+.dialog::before {
+  top: 8px;
+  left: 8px;
+  border-right: 0;
+  border-bottom: 0;
 }
 
-.pigeon-dialog::after {
-    right: 8px;
-    bottom: 8px;
-    border-left: 0;
-    border-top: 0;
+.dialog::after {
+  right: 8px;
+  bottom: 8px;
+  border-left: 0;
+  border-top: 0;
 }
 
-.pigeon-dialog header {
-    position: relative;
-    padding: 18px 22px 14px;
-    border-bottom: 1px solid rgba(255, 255, 255, .1);
-    background: rgba(10, 14, 20, .5);
+.dialog header {
+  position: relative;
+  padding: 18px 22px 14px;
+  border-bottom: 1px solid rgba(255, 255, 255, .1);
+  background: rgba(10, 14, 20, .5);
 }
 
-.pigeon-dialog header>span {
-    color: rgba(255, 255, 255, .45);
-    font-size: 7.5px;
+.dialog header > span {
+  color: rgba(255, 255, 255, .45);
+  font-size: 7.5px;
 }
 
-.pigeon-dialog h2 {
-    margin-top: 3px;
-    color: var(--pigeon-accent);
-    font-size: 13px;
+.dialog h2 {
+  margin-top: 3px;
+  color: var(--accent);
+  font-size: 13px;
 }
 
-.pigeon-dialog header>button {
-    position: absolute;
-    top: 18px;
-    right: 22px;
-    padding: 5px 9px;
-    color: rgba(255, 255, 255, .65);
-    background: rgba(255, 255, 255, .04);
-    border: 1px solid rgba(255, 255, 255, .18);
-    font: inherit;
-    display: inline-flex;
-    align-items: center;
-    gap: 7px;
+.dialog header > button {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  color: rgba(255, 255, 255, .65);
+  background: rgba(255, 255, 255, .04);
+  border: 1px solid rgba(255, 255, 255, .18);
+  font: inherit;
+  cursor: pointer;
 }
 
-.pigeon-dialog form {
-    display: grid;
-    gap: 14px;
-    padding: 18px 22px 20px;
-    overflow-y: auto;
+.dialog header > button:hover {
+  color: #fff;
+  border-color: var(--accent);
 }
 
-.pigeon-field {
-    display: grid;
-    gap: 5px;
+.dialog form {
+  display: grid;
+  gap: 14px;
+  padding: 18px 22px 20px;
+  overflow-y: auto;
 }
 
-.pigeon-label {
-    color: rgba(255, 255, 255, .6);
-    font-size: 8px;
-    font-weight: 600;
+.field {
+  display: grid;
+  gap: 5px;
 }
 
-.pigeon-label b {
-    color: var(--pigeon-accent);
+.label {
+  color: rgba(255, 255, 255, .6);
+  font-size: 8px;
+  font-weight: 600;
 }
 
-.pigeon-label small {
-    float: right;
-    color: rgba(255, 255, 255, .3);
-    font-size: 7.5px;
-    font-weight: 400;
+.label b {
+  color: var(--accent);
 }
 
-.pigeon-field input,
-.pigeon-field textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 8px 10px;
-    color: #fff;
-    background: rgba(14, 18, 24, .7);
-    border: 1px solid rgba(255, 255, 255, .14);
-    font: 12px 'SF Mono', Monaco, Consolas, monospace;
-    letter-spacing: .04em;
-    text-transform: none;
+.label small {
+  float: right;
+  color: rgba(255, 255, 255, .3);
+  font-size: 7.5px;
+  font-weight: 400;
 }
 
-.pigeon-field textarea {
-    min-height: 90px;
-    resize: vertical;
-    line-height: 1.5;
+.field input,
+.field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  color: #fff;
+  background: rgba(14, 18, 24, .7);
+  border: 1px solid rgba(255, 255, 255, .14);
+  font: 12px 'SF Mono', Monaco, Consolas, monospace;
+  letter-spacing: .04em;
+  text-transform: none;
 }
 
-.pigeon-field input::placeholder,
-.pigeon-field textarea::placeholder {
-    color: rgba(255, 255, 255, .22);
-    font-size: 9.5px;
-    text-transform: uppercase;
+.field textarea {
+  min-height: 90px;
+  resize: vertical;
+  line-height: 1.5;
 }
 
-.pigeon-field input:focus,
-.pigeon-field textarea:focus {
-    outline: none;
-    border-color: var(--pigeon-accent);
-    box-shadow: 0 0 12px color-mix(in srgb, var(--pigeon-accent) 22%, transparent);
+.field input::placeholder,
+.field textarea::placeholder {
+  color: rgba(255, 255, 255, .22);
+  font-size: 9.5px;
+  text-transform: uppercase;
 }
 
-.pigeon-field .invalid {
-    border-color: #ef4444;
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--accent) 22%, transparent);
 }
 
-.pigeon-field em {
-    color: #f87171;
-    font-size: 8px;
-    font-style: normal;
+.field .invalid {
+  border-color: #ef4444;
+}
+
+.field em {
+  color: #f87171;
+  font-size: 8px;
+  font-style: normal;
 }
 
 .honeypot {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    opacity: 0;
-    pointer-events: none;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .status {
-    padding: 10px 12px;
-    border: 1px solid var(--pigeon-accent);
-    color: var(--pigeon-accent);
-    line-height: 1.5;
+  padding: 10px 12px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  line-height: 1.5;
 }
 
 .status.accepted {
-    color: #4ade80;
-    border-color: #22c55e;
+  color: #4ade80;
+  border-color: #22c55e;
 }
 
 .status.failed {
-    color: #f87171;
-    border-color: #ef4444;
+  color: #f87171;
+  border-color: #ef4444;
 }
 
 .status.unknown {
-    color: #fde047;
-    border-color: #eab308;
+  color: #fde047;
+  border-color: #eab308;
 }
 
-.pigeon-dialog footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding-top: 10px;
-    border-top: 1px solid rgba(255, 255, 255, .08);
+.dialog footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, .08);
 }
 
-.pigeon-dialog footer img {
-    width: 38px;
-    height: 30px;
-    filter: invert(1) drop-shadow(0 0 6px var(--pigeon-accent));
+.dialog footer img {
+  width: 38px;
+  height: 30px;
+  filter: invert(1) drop-shadow(0 0 6px var(--accent));
 }
 
-.pigeon-dialog footer button {
-    padding: 11px 22px;
-    color: #fff;
-    background: color-mix(in srgb, var(--pigeon-accent) 14%, transparent);
-    border: 1px solid var(--pigeon-accent);
-    font: inherit;
-    font-weight: 800;
-    letter-spacing: .18em;
-    cursor: pointer;
+.dialog footer button {
+  padding: 11px 22px;
+  color: #fff;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid var(--accent);
+  font: inherit;
+  font-weight: 800;
+  letter-spacing: .18em;
+  cursor: pointer;
 }
 
-.pigeon-dialog footer button:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--pigeon-accent) 26%, transparent);
-    box-shadow: 0 0 18px color-mix(in srgb, var(--pigeon-accent) 40%, transparent);
+.dialog footer button:hover:not(:disabled) {
+  background: color-mix(in srgb, var(--accent) 26%, transparent);
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 40%, transparent);
 }
 
-.pigeon-dialog footer button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+.dialog footer button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
 }
 
 @media (max-width: 640px) {
-    .pigeon-toggle {
-        left: 172px;
-        bottom: 12px;
-    }
+  .pigeon-toggle {
+    left: 172px;
+    bottom: 12px;
+  }
 
-    .pigeon-dialog header,
-    .pigeon-dialog form {
-        padding-left: 16px;
-        padding-right: 16px;
-    }
+  .dialog header,
+  .dialog form {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
 
-    .pigeon-dialog header>button {
-        right: 16px;
-    }
+  .dialog header > button {
+    right: 16px;
+  }
 
-    .pigeon-dialog footer {
-        align-items: stretch;
-        flex-direction: column-reverse;
-        gap: 12px;
-    }
+  .dialog footer {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: 12px;
+  }
 
-    .pigeon-dialog footer button {
-        width: 100%;
-    }
+  .dialog footer button {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .pigeon-toggle.tracing .pigeon-trace rect {
-        animation: none;
-        stroke-dashoffset: 0;
-    }
+  .pigeon-toggle.tracing .trace rect {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
 }
