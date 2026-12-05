@@ -7,8 +7,12 @@ import './styles/SelectPersona.css';
 
 type PersonaProps = { onSelect: (persona: PersonaID) => void };
 
-const ORDER = personaData.order as readonly PersonaID[], CONFIGS = personaData.personas;
-const personaImg = (id: PersonaID) => new URL(CONFIGS[id].image, import.meta.url).href;
+const ORDER = personaData.order as readonly PersonaID[], CONFIGS = personaData.personas,
+  ASSET_URLS = import.meta.glob<string>('../assets/**/*', {
+    eager: true,
+    import: 'default',
+  });
+const personaIMG = (id: PersonaID) => ASSET_URLS[CONFIGS[id].image] ?? '';
 
 export function SelectPersona({ onSelect }: PersonaProps) {
   const [selected, setSelected] = useState<PersonaID>('professional'),
@@ -52,9 +56,6 @@ export function SelectPersona({ onSelect }: PersonaProps) {
       animate={{ opacity: 1, scale: 1, filter: 'blur(0px)', clipPath: 'inset(0% 0% 0% 0%)' }}
       exit={{ opacity: 0, scale: 1.05, filter: 'blur(10px)' }}
       transition={{ duration: 0.9, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}>
-      <div className="backdrop" aria-hidden="true">
-        <div className="ambient" /> <div className="grid" /> <div className="vignette" /> <div className="persona-scanlines" />
-      </div>
 
       <header className="header">
         <div className="branding">
@@ -70,7 +71,7 @@ export function SelectPersona({ onSelect }: PersonaProps) {
       <section className="persona-stage" aria-live="polite">
         <button type="button" className="nav-arrow left" aria-label="Previous persona" onClick={() => navigate(-1)} disabled={confirming}><span>‹</span></button>
         <div className="roster" aria-hidden="true">
-          {ORDER.map(id => (<motion.img key={id} className="bg-image" src={personaImg(id)} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          {ORDER.map(id => (<motion.img key={id} className="bg-image" src={personaIMG(id)} transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             animate={{ opacity: id === selected ? 1 : 0, scale: id === selected ? 1 : 1.02, filter: id === selected ? 'blur(0px) saturate(1)' : 'blur(2px) saturate(0.75)' }} />
           ))}
         </div>

@@ -8,8 +8,9 @@ import './styles/Shifter.css';
 
 type ShifterState = 'closed' | 'open' | 'switching';
 
-const PERSONAS = data.order as readonly PersonaID[], SWITCH_DELAY = 300;
-const personaImage = (id: PersonaID) => new URL(data.personas[id].image, import.meta.url).href;
+const PERSONAS = data.order as readonly PersonaID[], SWITCH_DELAY = 300,
+  ASSET_URLS = import.meta.glob<string>('../assets/**/*', { eager: true, import: 'default' });
+const personaIMG = (id: PersonaID) => ASSET_URLS[data.personas[id].image] ?? '';
 
 export function Shifter() {
   const { activePersona, selectPersona, setShifterActive } = usePersona(),
@@ -19,7 +20,6 @@ export function Shifter() {
     timerRef = useRef<number | null>(null);
 
   const close = useCallback(() => { setState('closed'); setFocused(null); setWarning(null); }, []);
-
   const commitSwitch = useCallback((persona: PersonaID) => {
     if (state === 'switching') return;
     if (persona === activePersona) return close();
@@ -104,11 +104,11 @@ export function Shifter() {
                     aria-label={`Select ${item.name} persona`} aria-pressed={persona === activePersona}
                     disabled={state === 'switching'} onClick={() => state === 'open' && commitSwitch(persona)}
                     onMouseEnter={() => state === 'open' && (setFocused(persona), setWarning(null))}>
-                    <img src={personaImage(persona)} alt="" draggable={false} />
+                    <img src={personaIMG(persona)} alt="" draggable={false} />
                   </button>
                 );
               })}
-              
+
               <div className="sector info" aria-hidden="true">
                 <span>SELECTED ARCHETYPE</span>
                 <strong>{config.name}</strong>
