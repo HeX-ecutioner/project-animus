@@ -116,17 +116,15 @@ function NormalLoading({ onComplete }: LoadingProps) {
 
   useEffect(() => {
     if (progress < 100) return;
-    const zoomTimer = window.setTimeout(() => setZooming(true), 350), completeTimer = window.setTimeout(onComplete, 1100);
+    const zoomTimer = window.setTimeout(() => setZooming(true), 160), completeTimer = window.setTimeout(onComplete, 700);
     return () => {
       window.clearTimeout(zoomTimer); window.clearTimeout(completeTimer);
     };
   }, [progress, onComplete]);
 
   return (
-    <motion.main className="loading-screen" initial={{ opacity: 1 }} animate={{ opacity: 1 }}
-      exit={{ opacity: 0, scale: 1.16, filter: 'blur(14px)' }}
-      transition={{ duration: 0.25, ease: [0.76, 0, 0.24, 1] }}
-      aria-label="Animus synchronization loading screen">
+    <motion.main className="loading-screen" initial={{ opacity: 1 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+      transition={{ duration: 0.25, ease: 'easeOut' }}>
       <div className="atmosphere" aria-hidden="true" />
       <div className="grid-overlay" aria-hidden="true" />
       <MemoryField active={!zooming} />
@@ -134,8 +132,8 @@ function NormalLoading({ onComplete }: LoadingProps) {
       <div className="vignette" aria-hidden="true" />
 
       <motion.div className="content"
-        animate={zooming ? { scale: 24, opacity: 0, filter: 'blur(7px)' } : { scale: 1, opacity: 1, filter: 'blur(0px)' }}
-        transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}>
+        animate={zooming ? { scale: 7, opacity: 0 } : { scale: 1, opacity: 1 }}
+        transition={{ duration: 0.43, ease: [0.55, 0, 1, 0.45] }}>
         <header className="topline"><span>PROJECT ANIMUS</span><span></span><span>{new Date().toUTCString()}</span></header>
 
         <div className="stage">
@@ -148,7 +146,7 @@ function NormalLoading({ onComplete }: LoadingProps) {
             <div className="crosshair crosshair-vertical" />
             <motion.img src={logo} alt="Assassin's Creed inspired Animus mark" className="logo"
               animate={zooming ? { scale: 1.28 } : { scale: [1, 1.018, 1] }}
-              transition={zooming ? { duration: 1.45, ease: 'easeIn' } : { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }} />
+              transition={zooming ? { duration: 1, ease: 'easeIn' } : { duration: 2.8, repeat: Infinity, ease: 'easeInOut' }} />
           </div>
 
           <div className="side-data side-data-right" aria-hidden="true">
