@@ -1,4 +1,4 @@
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence } from 'motion/react';
 import { AppProviders, useAnimus, usePersona } from './context';
 import FullscreenGate from './utils/FullscreenGate';
 import { Loading } from './components/Loading';

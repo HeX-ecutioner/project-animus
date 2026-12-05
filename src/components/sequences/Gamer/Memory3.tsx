@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import { motion, useReducedMotion } from 'motion/react';
 import data from '../../../data/assassins.json';
 import logo from '../../../assets/aclogo.webp';
 import './styles/Memory3.css';

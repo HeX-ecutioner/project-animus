@@ -1,4 +1,4 @@
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useMemo, useState, type CSSProperties } from 'react';
 import personaData from '../../../data/personas.json';
 import './styles/Memory2.css';

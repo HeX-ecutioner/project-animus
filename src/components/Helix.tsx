@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState, type ComponentType, type CSSProperties } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { usePersona } from '../context';
 import type { MemoryID, PersonaID } from '../types';
 import personaData from '../data/personas.json';
