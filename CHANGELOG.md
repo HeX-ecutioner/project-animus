@@ -1,11 +1,42 @@
 # Changelog
 
-All notable changes to Project Animus are documented here.
+All notable changes to **Project Animus** are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
+
+## [1.0.0-whiteroom] - 2026-12-05
+
+Initial public release of **Project Animus** (codename: Whiteroom), a GTA V and Assassin's Creed–inspired interactive portfolio built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
+
+#### Build & Deployment
+- GitHub Actions workflow configured to build and deploy prebuilt production artifacts to Vercel on Git tag pushes.
+
+### Added
+
+#### Implemented Memory Sequences (6 / 18)
+- **Professional — Bio (`mem-1`):** Sequential typewriter introduction, portrait scanline frame, social profile links, current roles/focus metadata grid, and operating principles.
+- **Professional — Education (`mem-2`):** Academic archive view with animated crest dial, interactive cards for B.Tech CSE (MAKAUT / BPPIMT), ISC (Class XII), and ICSE (Class X), Google Maps venue links, and coursework dossier.
+- **Professional — Projects (`mem-4`):** *"Project Legacy"* horizontal drag/wheel-scrollable repository vault powered by the GitHub REST API and `github-colors`, featuring `sessionStorage` caching, featured repo prioritization, geometric blueprints, live deployment badges, and language breakdown bars.
+- **Professional — Skills (`mem-5`):** Interactive pan-and-zoom *"Skills Bulletin Board"* displaying 20 technical categories as randomized pinned notes with multi-source icon resolution (Iconify, Dashboard Icons, LobeHub, Simple Icons) and `FIT` / `1:1` zoom controls.
+- **Casual — Personal Blog (`mem-2`):** Editorial essay index and reader view with tag filtering (`#design`, `#web`, `#thoughts`, `#workflow`).
+- **Gamer — Assassin's Creed (`mem-3`):** Interactive chronological lineage viewer covering 18 Assassin's Creed protagonists (`431 BCE`–`1918 CE`) with diagonal clip-path slice expansion, `OffscreenCanvas` WebP image optimization, keyboard scrubbing, and epoch timeline.
+
+### Changed
+- Streamlined persona definitions in `personas.json`, and standardized memory mappings in `memories.json`.
+- Batched `resize` and `fullscreenchange` listeners inside `requestAnimationFrame` (`{ passive: true }`).
+- Replaced interval polling with self-canceling recursive `setTimeout` checks for `F11` transitions, 
+- Scoped component stylesheets to prevent global CSS collisions.
+- Improved loading-screen status animation and alignment, and refined HUD styling and controls.
+
+### Fixed
+- Made the persona confirmation button interactive and kept its preview panel available while hovered.
+
+### Optimized
+- Improved `Pigeon` dialog close behavior, close controls and trace timing.
+- Updated `Helix` styling and reduced-motion behavior and capped animation updates to 60 FPS.
+- Simplified `SecretLoading` lifecycle and markup, added reduced-motion handling.
 
 ## [0.9.6-iota] - 2026-11-13
 
 ### Changed
-
 - Updated the ESLint context-module override to cover the root `src/context.tsx` file.
 - Corrected `Helix` navigation callback dependencies for React Compiler compatibility.
 - Reset `SecretLoading` repair progress during the collapse-to-repair transition.
@@ -13,14 +44,12 @@ All notable changes to Project Animus are documented here.
 ## [0.9.5-iota] - 2026-11-12
 
 ### Changed
-
 - Replaced the redundant topline in `Loading` to include the current date and time as a UTC string.
 - Changed the loading screen circle to be a more streamlined dot.
 
 ## [0.9.4-iota] - 2026-11-11
 
 ### Changed
-
 - Refactored `SelectPersona` and refined the synchronzing screen to make fit the aesthetic of the project theme.
 - Removed redundant temporary state and render variables from the component's code.
 
