@@ -70,14 +70,17 @@ export function Shifter() {
     const onKeyUp = (e: KeyboardEvent) => {
       if (e.key === 'Shift' && state === 'open' && activePersona) commitSwitch(focused ?? activePersona);
     };
+    const onClick = (e: MouseEvent) => state === 'open' && !(e.target as Element)?.closest('.shifter-hud') && close();
 
     window.addEventListener('keydown', onKeyDown);
     window.addEventListener('keyup', onKeyUp);
     window.addEventListener('blur', close);
+    window.addEventListener('click', onClick);
     return () => {
       window.removeEventListener('keydown', onKeyDown);
       window.removeEventListener('keyup', onKeyUp);
       window.removeEventListener('blur', close);
+      window.removeEventListener('click', onClick);
     };
   }, [activePersona, close, commitSwitch, focused, state]);
 
