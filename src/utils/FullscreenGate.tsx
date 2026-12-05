@@ -15,7 +15,8 @@ const checkIsFullscreen = (): boolean => {
 
 export default function FullscreenGate({ onContinue, children }: FullscreenGateProps) {
   const [continued, setContinued] = useState(checkIsFullscreen);
-  const onContinueRef = useRef(onContinue); onContinueRef.current = onContinue;
+  const onContinueRef = useRef(onContinue);
+  useEffect(() => { onContinueRef.current = onContinue }, [onContinue]);
 
   const verifyFullscreen = useCallback(() => {
     if (!checkIsFullscreen()) return false;
