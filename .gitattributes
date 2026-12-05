@@ -3,5 +3,8 @@
 src/data/*.json linguist-documentation=false
 src/data/*.json linguist-detectable
 
-*.svg linguist-documentation=false
-*.svg linguist-detectable
+Animus.svg linguist-documentation=false
+Animus.svg linguist-detectable
+
+*.yml linguist-documentation=false
+*.yml linguist-detectable

@@ -16,6 +16,7 @@ dist-ssr/
 
 # Environment variables
 .env
+.env*
 .env.*
 !.env.example
 
@@ -23,6 +24,7 @@ dist-ssr/
 *.local
 
 # Editor directories and files
+.vercel
 .vscode/*
 !.vscode/extensions.json
 .idea/
