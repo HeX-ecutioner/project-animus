@@ -3,8 +3,8 @@
   "name": "project-animus",
   "author": "Sagnik Maitra",
   "private": true,
-  "version": "0.9.6",
-  "codename": "Iota",
+  "version": "1.0.0",
+  "codename": "Whiteroom",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -14,9 +14,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@iconify/react": "^6.0.4",
+    "@types/three": "^0.187.0",
     "framer-motion": "^12.38.0",
     "react": "~19.2.4",
-    "react-dom": "~19.2.4"
+    "react-dom": "~19.2.4",
+    "three": "^0.187.0"
   },
   "devDependencies": {
     "@eslint/js": "^9.39.4",
