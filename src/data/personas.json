@@ -10,7 +10,6 @@
             "accent": "#f97316",
             "accentSoft": "rgba(249, 115, 22, 0.22)",
             "glow": "rgba(249, 115, 22, 0.45)",
-            "subtitle": "The person behind the code.",
             "image": "../assets/archetypes/casual.png"
         },
         "professional": {
@@ -18,7 +17,6 @@
             "accent": "#3b82f6",
             "accentSoft": "rgba(59, 130, 246, 0.22)",
             "glow": "rgba(59, 130, 246, 0.45)",
-            "subtitle": "Building things that work.",
             "image": "../assets/archetypes/professional.png"
         },
         "gamer": {
@@ -26,7 +24,6 @@
             "accent": "#22c55e",
             "accentSoft": "rgba(34, 197, 94, 0.22)",
             "glow": "rgba(34, 197, 94, 0.45)",
-            "subtitle": "Ready Player One.",
             "image": "../assets/archetypes/gamer.png"
         }
     }
