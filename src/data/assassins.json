@@ -1,0 +1,164 @@
+[
+    {
+        "id": "01-kassandra-alexios",
+        "fullName": "Kassandra / Alexios",
+        "epoch": "431 BCE",
+        "game": "Assassin's Creed Odyssey",
+        "quote": "Order, chaos… If either triumphs alone, the world dies.",
+        "weapon": "Spear of Leonidas & Kopis Sword",
+        "summary": "A Spartan mercenary (misthios) who fought against the Cult of Kosmos during the Peloponnesian War, centuries before the formal creation of the Hidden Ones."
+    },
+    {
+        "id": "02-bayek",
+        "fullName": "Bayek of Siwa",
+        "epoch": "49 BCE",
+        "game": "Assassin's Creed Origins",
+        "quote": "To seek justice and truth. To live with honor. To protect the weak and poor. And to love your mother.",
+        "weapon": "Medjay Khopesh, Bow & Hidden Blade",
+        "summary": "A Ptolemaic Egyptian Medjay who co-founded the Hidden Ones, the direct precursor to the Assassin Brotherhood."
+    },
+    {
+        "id": "03-aya",
+        "fullName": "Aya (Amunet)",
+        "epoch": "49 BCE",
+        "game": "Assassin's Creed Origins",
+        "quote": "I have renounced Aya. I have killed Aya. I am now the Hidden One known as Amunet.",
+        "weapon": "Dual Bronze Blades & Hidden Blade",
+        "summary": "Bayek's wife and co-founder of the Hidden Ones, who established the Roman bureau and assassinated Julius Caesar."
+    },
+    {
+        "id": "04-basim",
+        "fullName": "Basim ibn Ishaq",
+        "epoch": "861 CE",
+        "game": "Assassin's Creed Mirage",
+        "quote": "A man you trust with anything... can take everything.",
+        "weapon": "Hidden Blade, Alamut Sword & Throwing Knives",
+        "summary": "A street thief in Baghdad who joined the Hidden Ones and later traveled to England."
+    },
+    {
+        "id": "05-eivor",
+        "fullName": "Eivor Varinsdottir",
+        "epoch": "872 CE",
+        "game": "Assassin's Creed Valhalla",
+        "quote": "I will not be captive to another man's gaudy design. My destiny is mine to weave.",
+        "weapon": "Varin's Axe, Raven Clan Shield & Hidden Blade",
+        "summary": "A Norwegian Viking raider who settled in England and allied with the Hidden Ones against the Order of the Ancients."
+    },
+    {
+        "id": "06-altair",
+        "fullName": "Altaïr Ibn-La'Ahad",
+        "epoch": "1191 CE",
+        "game": "Assassin's Creed",
+        "quote": "Laa shay'a waqi'un moutlaq bale kouloun moumkine.",
+        "weapon": "Hidden Blade & Syrian Longsword",
+        "summary": "A Levantine Master Assassin during the Third Crusade who reformed the Brotherhood and wrote the foundational Codex."
+    },
+    {
+        "id": "07-ezio",
+        "fullName": "Ezio Auditore da Firenze",
+        "epoch": "1476 CE",
+        "game": "Assassin's Creed II ➔ Brotherhood ➔ Revelations",
+        "quote": "Requiescat in pace.",
+        "weapon": "Dual Hidden Blades, Hidden Gun, Crossbow & Hookblade",
+        "summary": "A Florentine nobleman who became Mentor of the Italian Brotherhood during the Renaissance."
+    },
+    {
+        "id": "08-shao",
+        "fullName": "Shao Jun",
+        "epoch": "1526 CE",
+        "game": "Assassin's Creed Chronicles: China",
+        "quote": "She who seeks revenge should remember to dig two graves.",
+        "weapon": "Foot Blade, Jian Sword & Rope Dart",
+        "summary": "The last surviving member of the Chinese Brotherhood, trained by an elderly Ezio Auditore to rebuild her Order."
+    },
+    {
+        "id": "09-naoe-yasuke",
+        "fullName": "Fujibayashi Naoe & Yasuke",
+        "epoch": "1579 CE",
+        "game": "Assassin's Creed Shadows",
+        "quote": "We work in the dark to serve the light.",
+        "weapon": "Kusarigama, Pivot Blade, Kanabo & Long Katana",
+        "summary": "A Shinobi Assassin and an African Samurai fighting together during Japan's Sengoku period."
+    },
+    {
+        "id": "10-edward",
+        "fullName": "Edward James Kenway",
+        "epoch": "1715 CE",
+        "game": "Assassin's Creed IV: Black Flag",
+        "quote": "I want food that don't make me sick. I want walls that hold back the wind. I want a decent life.",
+        "weapon": "Dual Cutlasses, Flintlock Pistols, Hidden Blades & Pistol Swords",
+        "summary": "A Welsh privateer and pirate during the Golden Age of Piracy who eventually joined the West Indies Brotherhood."
+    },
+    {
+        "id": "11-adewale",
+        "fullName": "Adéwalé",
+        "epoch": "1735 CE",
+        "game": "Assassin's Creed: Freedom Cry",
+        "quote": "I feel a tide changing within me. I am no longer young. I must devote my energy to those who struggle for freedom.",
+        "weapon": "Machete, Blunderbuss & Hidden Blade",
+        "summary": "A former enslaved man and Edward Kenway's quartermaster who became a Master Assassin fighting the slave trade in Saint-Domingue."
+    },
+    {
+        "id": "12-shay",
+        "fullName": "Shay Patrick Cormac",
+        "epoch": "1752 CE",
+        "game": "Assassin's Creed Rogue",
+        "quote": "I make my own luck.",
+        "weapon": "Air Rifle, Sword & Dagger, Templar Hidden Blade",
+        "summary": "A Colonial Assassin during the Seven Years' War who defected to the Templar Order."
+    },
+    {
+        "id": "13-connor",
+        "fullName": "Ratonhnhaké:ton / Connor Kenway",
+        "epoch": "1760 CE",
+        "game": "Assassin's Creed III",
+        "quote": "The greatest heroes stand because it is right to do so, not because they believe they will walk away with their lives.",
+        "weapon": "Assassin Tomahawk, Pivot Blade, Bow & Arrow",
+        "summary": "A half-Kanien’kehá:ka, half-British Assassin who rebuilt the Colonial Brotherhood during the American Revolutionary War."
+    },
+    {
+        "id": "14-aveline",
+        "fullName": "Aveline de Grandpré",
+        "epoch": "1765 CE",
+        "game": "Assassin's Creed III: Liberation",
+        "quote": "I stand with those who stand with me. I lure my prey through the guise of a lady.",
+        "weapon": "Cane Sword, Blowpipe, Whip & Hidden Blade",
+        "summary": "An Afro-French Assassin who used distinct social disguises to fight Templar influence in New Orleans."
+    },
+    {
+        "id": "15-arno",
+        "fullName": "Arno Victor Dorian",
+        "epoch": "1789 CE",
+        "game": "Assassin's Creed Unity",
+        "quote": "Not a grant of permission. The Creed is a warning.",
+        "weapon": "Phantom Blade & French Rapier",
+        "summary": "A French-Austrian Assassin navigating political conspiracies in Paris during the French Revolution."
+    },
+    {
+        "id": "16-arbaaz",
+        "fullName": "Arbaaz Mir",
+        "epoch": "1841 CE",
+        "game": "Assassin's Creed Chronicles: India",
+        "quote": "Trust is a dangerous trait, Hamid.",
+        "weapon": "Urumi Whip-Sword, Chakram & Trident Dagger",
+        "summary": "An Indian Master Assassin operating during the conflict between the Sikh Empire and the East India Company."
+    },
+    {
+        "id": "17-frye-twins",
+        "fullName": "Sir Jacob & Dame Evie Frye",
+        "epoch": "1868 CE",
+        "game": "Assassin's Creed Syndicate",
+        "quote": "Ladies and gentlemen! We are Jacob and Evie Frye! And as of this moment, you all work for us!",
+        "weapon": "Pistols, Kukri, Cane Sword & Brass Knuckles",
+        "summary": "Twin British Assassins who liberated Victorian London from Templar control during the Industrial Revolution."
+    },
+    {
+        "id": "18-nikolai",
+        "fullName": "Nikolai Orelov",
+        "epoch": "1918 CE",
+        "game": "Assassin's Creed Chronicles: Russia",
+        "quote": "Until you have been disgraced, you cannot know the fire that burns for redemption.",
+        "weapon": "Berdan Sniper Rifle with Bayonet & Mechanical Winch",
+        "summary": "A member of the Russian Brotherhood active during the aftermath of the October Revolution."
+    }
+]
