@@ -12,6 +12,20 @@ const VARIANTS = ['dossier', 'sticky', 'grid', 'lined'] as const;
 const CATEGORIES = skillsData.categories as Category[];
 const clamp = (s: number) => Math.max(0.5, Math.min(1.75, s));
 
+function hashString(value: string) {
+  let hash = 2166136261;
+  for (let i = 0; i < value.length; i++) hash = Math.imul(hash ^ value.charCodeAt(i), 16777619);
+  return hash >>> 0;
+}
+
+function seededRandom(seed: number) {
+  let state = seed;
+  return () => {
+    state = (Math.imul(1664525, state) + 1013904223) >>> 0;
+    return state / 0x100000000;
+  };
+}
+
 function SkillChip({ entry }: { entry: SkillEntry }) {
   const name = typeof entry === 'string' ? entry : entry.name;
   const [icon, setIcon] = useState<ResolvedIcon | null>(null);
@@ -44,15 +58,22 @@ export default function ProfessionalMemory5() {
     setModeState(next);
   }, []);
 
-  const notes = useMemo(() => [...CATEGORIES].sort(() => Math.random() - 0.5).map((cat, idx) => ({
-    ...cat,
-    key: cat.id ?? `${cat.title}-${idx}`,
-    variant: VARIANTS[Math.floor(Math.random() * VARIANTS.length)],
-    tilt: Number(((Math.random() * 2 - 1) * 3.6).toFixed(2)),
-    dualPin: Math.random() > 0.6,
-    jx: Math.round((Math.random() * 2 - 1) * 8),
-    jy: Math.round((Math.random() * 2 - 1) * 6),
-  })), []);
+  const notes = useMemo(() => {
+    const random = seededRandom(hashString(CATEGORIES.map((cat) => cat.id ?? cat.title).join('|')));
+    const shuffled = [...CATEGORIES];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+
+    return shuffled.map((cat, idx) => ({
+      ...cat,
+      key: cat.id ?? `${cat.title}-${idx}`,
+      variant: VARIANTS[Math.floor(random() * VARIANTS.length)],
+      tilt: Number(((random() * 2 - 1) * 3.6).toFixed(2)),
+      dualPin: random() > 0.6, jx: Math.round((random() * 2 - 1) * 8), jy: Math.round((random() * 2 - 1) * 6)
+    }));
+  }, []);
 
   const totalSkills = useMemo(() => new Set(CATEGORIES.flatMap((c) => c.skills.map((s) => (typeof s === 'string' ? s : s.name)))).size, []);
 
@@ -143,7 +164,9 @@ export default function ProfessionalMemory5() {
           onPointerDown={onPointerDown}
           onDoubleClick={(e) => {
             const r = vpRef.current?.getBoundingClientRect();
-            if (r) modeRef.current === 'fit' ? zoomTo(1, e.clientX - r.left, e.clientY - r.top) : fitBoard();
+            if (!r) return;
+            if (modeRef.current === 'fit') zoomTo(1, e.clientX - r.left, e.clientY - r.top);
+            else fitBoard();
           }}
         >
           <div ref={worldRef} className="board-world">
