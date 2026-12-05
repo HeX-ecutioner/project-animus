@@ -2,6 +2,24 @@
 
 All notable changes to **Project Animus** are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.1-whiteroom] - 2026-12-06
+
+### Fixed
+- Added visibility control to `Gamer/Memory3.css` for metadata elements, now the bottom left buttons and Helix don't obstruct the view.
+
+### Changed
+- Updated file imports to replace `.png` with `.webp` wherever necessary.
+- Limited quote width in `Gamer/Memory3`.
+- Updated image handling in `SelectPersona` and `Shifter` to use dynamic asset globbing.
+
+### Removed
+- Removed `@types/three` and `three` from dependencies.
+- Removed unused styles from `SelectPersona.css`.
+
+### Optimized
+- Compressed most files in the `assassins` folder and reduced total size by ~60%.
+- Adjusted loading screen zoom animation duration and completion timeout to refine exit pacing.
+
 ## [1.0.0-whiteroom] - 2026-12-05
 
 Initial public release of **Project Animus** (codename: Whiteroom), a GTA V and Assassin's Creed–inspired interactive portfolio built with React, TypeScript, Vite, Tailwind CSS, and Framer Motion.
