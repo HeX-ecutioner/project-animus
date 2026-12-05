@@ -3,7 +3,7 @@ import { useEffect, useState, type CSSProperties } from 'react';
 import data from '../../../data/personas.json';
 import linkedin from '../../../assets/logos/linkedin.svg';
 import github from '../../../assets/logos/github.svg';
-import portrait from '../../../assets/pics/Portrait.png';
+import portrait from '../../../assets/pics/Portrait.webp';
 import './styles/Memory1.css';
 
 const METADATA = [

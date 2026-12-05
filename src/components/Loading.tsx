@@ -2,7 +2,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 import { SecretLoading } from './secrets/SecretLoading';
 import data from '../../package.json';
-import logo from '../assets/aclogo.png';
+import logo from '../assets/aclogo.webp';
 import './styles/Loading.css';
 
 type LoadingProps = { onComplete: () => void };

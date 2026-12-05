@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="./public/logo.png" width="160" alt="Project Animus logo" />
+  <img src="./public/logo.webp" width="160" alt="Project Animus logo" />
 
   <h1>PROJECT ANIMUS</h1>
   <p><strong>A personal portfolio, reimagined as an interactive genetic-memory system. <br> Choose an archetype. Explore its memories. Follow the Helix.</strong></p>

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import data from '../../../data/assassins.json';
-import logo from '../../../assets/aclogo.png';
+import logo from '../../../assets/aclogo.webp';
 import './styles/Memory3.css';
 
 interface Assassin { id: string; fullName: string; epoch: string; game: string; quote: string; weapon: string; summary: string; }
