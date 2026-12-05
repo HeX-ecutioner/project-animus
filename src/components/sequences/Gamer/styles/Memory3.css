@@ -1,5 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@1,500&family=Rajdhani:wght@500;600;700&display=swap');
 
+#root:has(.ac-metadata) :is(.ac-root, :has(.ac-root)) ~ * {
+    display: none !important;
+}
+
 .ac-root {
     --ac-display: 'Trajan Pro', 'Cinzel', 'Times New Roman', serif;
     --ac-serif: 'Cormorant Garamond', 'Trajan Pro', 'Cinzel', Georgia, serif;
@@ -207,6 +211,7 @@
 }
 
 .ac-metadata-quote {
+    max-width: 50ch;
     margin: .45rem 0 0;
     color: rgba(248, 246, 239, .96);
     font-size: clamp(1.1rem, 1.6vw, 1.4rem);
