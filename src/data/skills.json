@@ -1,0 +1,218 @@
+{
+    "categories": [
+        {
+            "title": "Programming & Scripting Languages",
+            "skills": [
+                "C",
+                "C++",
+                "Java",
+                "Python",
+                "GNU Bash",
+                "PowerShell"
+            ]
+        },
+        {
+            "title": "Web Development",
+            "skills": [
+                "HTML5",
+                "CSS3",
+                "Sass",
+                "JavaScript",
+                "TypeScript",
+                "JSON",
+                "Markdown"
+            ]
+        },
+        {
+            "title": "Frontend Frameworks & Libraries",
+            "skills": [
+                "React",
+                "Next.js",
+                "Vue.js",
+                "Angular"
+            ]
+        },
+        {
+            "title": "Cross-Platform Development",
+            "skills": [
+                "React Native",
+                "Flutter",
+                "Electron"
+            ]
+        },
+        {
+            "title": "UI Systems, 3D & Motion",
+            "skills": [
+                "Tailwind CSS",
+                "Bootstrap",
+                "Material UI",
+                "Motion",
+                "Three.js",
+                "WebGL"
+            ]
+        },
+        {
+            "title": "Backend Runtimes & Frameworks",
+            "skills": [
+                "Node.js",
+                "Express",
+                "FastAPI",
+                "Flask",
+                "Django",
+                "Spring Boot"
+            ]
+        },
+        {
+            "title": "Databases, BaaS & ODMs",
+            "skills": [
+                "PostgreSQL",
+                "MySQL",
+                "SQLite",
+                "Redis",
+                "MongoDB",
+                "Firestore",
+                "Firebase",
+                "Supabase",
+                "Mongoose",
+                "Cassandra"
+            ]
+        },
+        {
+            "title": "Data Science & Machine Learning",
+            "skills": [
+                "NumPy",
+                "Pandas",
+                "Matplotlib",
+                "scikit-learn",
+                "Jupyter",
+                "Google Colab"
+            ]
+        },
+        {
+            "title": "Deep Learning & Computer Vision",
+            "skills": [
+                "PyTorch",
+                "TensorFlow",
+                "OpenCV",
+                "YOLO"
+            ]
+        },
+        {
+            "title": "AI Models & Assistants",
+            "skills": [
+                "ChatGPT",
+                "Gemini",
+                "Copilot",
+                "Claude",
+                "Grok",
+                "Deepseek"
+            ]
+        },
+        {
+            "title": "AI-Enabled IDEs & Coding Agents",
+            "skills": [
+                "Cursor",
+                "Windsurf",
+                "Antigravity",
+                "Claude Code",
+                "GitHub Copilot"
+            ]
+        },
+        {
+            "title": "Cloud Platforms & Containerization",
+            "skills": [
+                "Google Cloud Platform",
+                "Vercel",
+                "Netlify",
+                "Cloudflare",
+                "Docker",
+                "Kubernetes",
+                "Nginx"
+            ]
+        },
+        {
+            "title": "DevOps",
+            "skills": [
+                "Git",
+                "GitHub",
+                "GitHub Actions",
+                "GitLab"
+            ]
+        },
+        {
+            "title": "Operating Systems",
+            "skills": [
+                "Linux",
+                "Ubuntu",
+                "Linuxmint",
+                "Windows 11"
+            ]
+        },
+        {
+            "title": "Text Editors & IDEs",
+            "skills": [
+                "Visual Studio Code",
+                "IntelliJ IDEA",
+                "PyCharm",
+                "Nano",
+                "Vim"
+            ]
+        },
+        {
+            "title": "Build, Lint & Package Tooling",
+            "skills": [
+                "Vite",
+                "Webpack",
+                "esbuild",
+                "Babel",
+                "ESLint",
+                "npm",
+                "pnpm",
+                "CMake",
+                "Gradle",
+                "Maven"
+            ]
+        },
+        {
+            "title": "Testing & Authentication",
+            "skills": [
+                "Jest",
+                "Vitest",
+                "Pytest"
+            ]
+        },
+        {
+            "title": "Microsoft Office Suite",
+            "skills": [
+                "Microsoft Word",
+                "Microsoft Excel",
+                "Microsoft PowerPoint",
+                "Microsoft Outlook",
+                "Microsoft OneNote",
+                "Microsoft Teams",
+                "Microsoft Access"
+            ]
+        },
+        {
+            "title": "Google Workspace Suite",
+            "skills": [
+                "Docs",
+                "Google Slides",
+                "Sheets",
+                "Meet",
+                "Drive",
+                "Gmail",
+                "Calendar"
+            ]
+        },
+        {
+            "title": "Other Tools & Platforms",
+            "skills": [
+                "Canva",
+                "Notion",
+                "Slack",
+                "Zoom"
+            ]
+        }
+    ]
+}
