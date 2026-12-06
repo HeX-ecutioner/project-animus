@@ -2,6 +2,45 @@
 
 All notable changes to **Project Animus** are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.2-whiteroom] - 2026-12-07
+
+### Added
+- Centralized Tailwind CSS v4 `@theme` design tokens (custom fonts, `@keyframes` animations, and `@utility` helpers including `mask-grid-radial` and `no-scrollbar`) in `src/index.css`.
+- Consolidated Google Fonts loading into a single `<link>` in `index.html`.
+
+### Changed
+- Replaced `framer-motion` with `motion` 15.0.1 and migrated animation imports to `motion/react`.
+- Migrated all components and memory sequences to Tailwind CSS v4 utilities.
+- Updated `iconify` to version 6.0.5.
+- Refreshed `Architecture`'s styling and animation details for Tailwind, Motion, and current Canvas 2D usage.
+- Simplified the Skills Bulletin Board to a single `dossier` note design with a centered pin.
+- Replaced the asset count fraction in `Gamer/Memory3` with a rounded percentage (0%–100%).
+
+### Removed
+- Deleted all 12 legacy component `.css` stylesheets (4,427 lines of Vanilla CSS).
+- Removed several skills from `skills.json` that were unnecessary.
+- Stripped `FullscreenGate` off of several unused utility classes.
+
+### Fixed
+- Added a click event handler to `Shifter`, now mouse clicks don't toggle the HUD.
+- Resolved ESLint errors:
+  - By avoiding state/ref writes during render and render-time randomness.
+  - By clarifying intentionally ignored storage exceptions.
+- Narrowed `import.meta.glob` in `SelectPersona` and `Shifter`, resolving Vite build warnings and keeping Assassin assets lazy-loaded.
+
+### Optimized
+
+#### Professional/Memory1
+- Updated the typewriter animation to honor reduced-motion preferences without effect-driven state updates.
+
+#### Professional/Memory5
+- Made the note ordering and styling deterministic with seeded randomization.
+- Eliminated pan/zoom lag by replacing the idle `requestAnimationFrame` loop with on-demand scheduling.
+- Rendered `SkillChip` tooltips only on hover, and isolated note paint with `contain-[layout_style_paint]`.
+
+#### Assets
+- Compressed the files in the `archetypes` folder and `15-arno.jpg` without sacrificing quality.
+
 ## [1.0.1-whiteroom] - 2026-12-06
 
 ### Fixed
