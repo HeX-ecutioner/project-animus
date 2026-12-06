@@ -21,9 +21,61 @@ The following boundaries are intentional and should remain explicit when the app
 
 - **The shell owns lifecycle.** Feature components may report completion or request a transition, but they do not independently replace the top-level lifecycle state.
 - **Contexts coordinate; components own details.** Shared state belongs in the two application contexts only when multiple mounted subsystems need it. Hover, dialog, animation, and sequence state stays local.
-- **Memory identity is a contract.** Persona IDs, memory IDs, metadata, and sequence file paths must agree exactly, including case.
+- **Memory identity is a contract.** Persona IDs, Memory IDs, metadata, and sequence file paths must agree exactly, including case.
 - **External integrations are optional enhancements.** A failed GitHub, language-color, or icon lookup must leave the relevant view usable through its local fallback.
 - **The browser is the trust boundary.** There is no private application server. Anything compiled into `VITE_*` values or shipped to the browser must be treated as public.
+
+## Project Map
+
+```text
+├── .github/workflows/
+│   └── deploy.yml              # Tag-triggered Vercel production deployment
+├── docs/
+│   └── ARCHITECTURE.md         # You are here
+├── public/
+│   ├── favicon.ico
+│   └── logo.webp
+├── screenshots/                
+├── index.html                  # Vite HTML entry
+├── src/
+│   ├── main.tsx                # React entry point and global stylesheet import
+│   ├── App.tsx                 # Fullscreen-gated lifecycle and top-level screen selection
+│   ├── context.tsx             # Shared lifecycle, persona, and memory state
+│   ├── types.ts                # Lifecycle, persona, and memory ID contracts
+│   ├── vite-env.d.ts           # Vite client type declarations
+│   ├── index.css               # Global styles and Tailwind CSS
+│   ├── components/
+│   │   ├── Loading.tsx         # Standard boot and secret-loading entry
+│   │   ├── SelectPersona.tsx   # Archetype selection and synchronization
+│   │   ├── Helix.tsx           # Memory navigation and sequence resolution
+│   │   ├── Shifter.tsx         # In-session persona switching
+│   │   ├── Pigeon.tsx          # Contact form and EmailJS integration
+│   │   ├── secrets/            # Secrets and Easter eggs
+│   │   │   └── assets/
+│   │   └── sequences/          # Six indexed memories per persona
+│   │       ├── Casual/
+│   │       ├── Gamer/
+│   │       └── Professional/
+│   ├── data/
+│   │   ├── assassins.json      # Lineage entries
+│   │   ├── memories.json       # Memory slot metadata
+│   │   ├── personas.json       # Archetype definitions
+│   │   └── skills.json         # Skills and icon metadata
+│   ├── services/
+│   │   ├── github.ts           # GitHub repository data
+│   │   └── skillicons.ts       # Technology icon resolution
+│   ├── assets/
+│   │   ├── archetypes/         # Persona artwork
+│   │   ├── assassins/          # Lineage portraits
+│   │   ├── icons/
+│   │   ├── logos/
+│   │   ├── pics/
+│   │   └── aclogo.webp
+│   └── utils/
+│       └── FullscreenGate.tsx # Fullscreen initialization gate
+├── package.json                # Scripts and project dependencies
+└── vercel.json                 # SPA rewrites and Git deployment setting
+```
 
 ## System context
 
@@ -117,7 +169,7 @@ The contexts are intentionally small coordination stores rather than a general s
 | `activePersona` | Persona context | Current persona: `professional`, `casual`, or `gamer`; initially `null`. |
 | `selectedMemoryID` | Persona context | The current memory slot (`mem-1` through `mem-6`); selecting a persona resets it to `mem-1`. |
 | `isShifterActive` | Persona context | Prevents competing HUD shortcuts while the Shifter is open or switching. |
-| View-local state | Owning component | Hover, modal, animation, form, selection, zoom, fetch, and game state that does not need to be shared. |
+| **View-local state** | Owning component | Hover, modal, animation, form, selection, zoom, fetch, and game state that does not need to be shared. |
 
 `useAnimus()` and `usePersona()` throw if used outside `AppProviders`; this makes provider wiring errors explicit. Keep transient interface state local unless another mounted subsystem needs to coordinate on it.
 
@@ -131,15 +183,13 @@ The contexts are intentionally small coordination stores rather than a general s
 - Animated status messages, progress, branding, telemetry, and a zoom-out completion transition.
 - Reduced-motion behavior for the canvas animation.
 
-[`src/components/secrets/SecretLoading.tsx`](../src/components/secrets/SecretLoading.tsx) is the rare alternative. It has a phase-driven flow: a hidden memory and poem wait for Enter/Space, a collapse transition runs, then a repair progress display completes and calls the same `onComplete` contract as normal loading. Both paths lead to persona selection; neither owns lifecycle state.
-
 ### Persona selection
 
 [`src/components/SelectPersona.tsx`](../src/components/SelectPersona.tsx) reads persona presentation and memory labels from JSON. The selected persona determines the accent palette and background portrait; hover drives a preview panel without committing the selection. Arrow keys navigate, Enter/Space confirms, and pointer controls provide equivalent selection paths. Confirmation uses a short synchronization transition, bypassed when reduced motion is requested.
 
 On confirmation, `AppContent` calls `selectPersona(persona)` and then advances lifecycle to `main`. `selectPersona` also resets the selected memory slot, so a persona switch always begins at `mem-1`.
 
-### Helix and memory resolution
+### Helix
 
 [`src/components/Helix.tsx`](../src/components/Helix.tsx) contains the `MemoryView`, `HelixNav`, and HUD toggle:
 
@@ -157,7 +207,7 @@ The sequence registry is convention-based, not a separate manifest. File path, p
 
 During the open/switching states, Shifter publishes `isShifterActive`, disables body pointer events, and hides the Helix navigation. A short commit delay is skipped for reduced motion. Switching uses the shared `selectPersona` action, which resets the memory slot.
 
-### Pigeon contact relay
+### Pigeon
 
 [`src/components/Pigeon.tsx`](../src/components/Pigeon.tsx) owns the contact interface and submission lifecycle:
 
@@ -218,9 +268,9 @@ JSON is imported directly into the frontend and bundled by Vite. Treat IDs and c
 
 ### CSS and animation
 
-[`src/index.css`](../src/index.css) imports Tailwind CSS v4. Screen-level and sequence-level styles are imported by their owning TSX files, keeping styles close to the UI they define. HUD styles use persona CSS custom properties such as `--accent`; sequence modules set their own scoped accent variables.
+[`src/index.css`](../src/index.css) imports Tailwind CSS v4 and defines the shared theme tokens, custom utilities, and keyframes. Components style their UI with Tailwind utilities in TSX; persona accents and sequence-specific colors are passed through CSS custom properties such as `--accent`, rather than separate component stylesheets.
 
-Framer Motion provides screen transitions and component-level motion. Canvas 2D is used where direct drawing is more appropriate, including the normal loading field and the standalone mini-games. Prefer transform/opacity animation for large visual transitions, cancel animation frames and timers on unmount, and respect `prefers-reduced-motion` for nonessential motion.
+Motion, imported from `motion/react`, provides screen transitions and component-level animation. CSS transitions and keyframes handle local effects. Canvas 2D draws the normal loading particle field and resamples lineage images in the Gamer sequence. Prefer transform/opacity for large transitions, clean up animation frames and timers in effects, and respect `prefers-reduced-motion` for nonessential motion.
 
 ## Keyboard, pointer, and accessibility behavior
 
@@ -229,25 +279,14 @@ Several subsystems listen on `window`, so input ownership is part of the archite
 | Input | Owner / behavior |
 |---|---|
 | `F11` | Fullscreen gate polls briefly after the key event and verifies the fullscreen state. |
-| Arrow keys, Enter, Space | Persona selection navigation/confirmation; Gamer lineage also uses arrows while its sequence is active. |
+| `←` / `→` / `Enter` | Persona selection navigation/confirmation; The Asssassin lineage also uses mouse clicks while its sequence is active. |
 | `H` | Helix toggle, ignored while Shifter is active or focus is in an editable control. |
 | `Shift` | Shifter hold-to-open and release-to-commit. |
-| `P` / Escape | Pigeon open/close, except while another subsystem owns the interaction. |
-| Game controls | Mini-game modules listen globally while mounted; close/unmount removes their handlers. |
+| `P` / `Esc` | Pigeon open/close, except while another subsystem owns the interaction. |
 
 The lineage component registers capture-phase keyboard handlers while mounted to keep its hold-to-inspect interaction from triggering HUD shortcuts. When adding another global shortcut, guard against repeated/modifier keys and editable targets, coordinate with `isShifterActive`, and remove listeners during cleanup.
 
 Use semantic buttons for actions, accessible labels for icon-only controls, live/status regions for changing feedback, and reduced-motion alternatives. Existing memory pages selectively implement these patterns; preserve them when extending a sequence.
-
-## Dormant and experimental modules
-
-The following code exists but is **not mounted by the active `App` tree**:
-
-- [`HiddenGames.tsx`](../src/components/secrets/HiddenGames.tsx) listens for the typed words `snake`, `tetris`, or `sokoban`; if mounted, it lazy-loads the selected game inside a dialog. Its three canvas-based games are under `src/components/secrets/games/`.
-- [`RandomCursor.tsx`](../src/components/secrets/RandomCursor.tsx) implements a Konami-code-triggered canvas cursor effect.
-- [`Bonnie.tsx`](../src/components/secrets/Bonnie.tsx) is currently a stub.
-
-Do not treat these as active runtime features unless they are deliberately connected to the application. By contrast, `SecretLoading` is imported by `Loading` and is active.
 
 ## Build, checks, and deployment
 
@@ -255,11 +294,11 @@ The project is a Vite + React + TypeScript frontend. Key commands in [`package.j
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the Vite development server. |
 | `npm run build` | Run TypeScript project builds, then produce the Vite production build. |
 | `npm run typecheck` | Run the TypeScript project check without emitting. |
 | `npm run lint` | Run ESLint over the repository. |
 | `npm run preview` | Serve the built Vite output locally. |
+| `npm run dev` | Start the Vite development server. |
 
 There is no test script currently defined in `package.json`.
 
@@ -271,9 +310,8 @@ There is no test script currently defined in `package.json`.
 
 1. Confirm the persona key and memory ID in `src/data/memories.json`.
 2. Add `src/components/sequences/<Persona>/Memory<N>.tsx` using the exact case and the number represented by the slot ID (for example, `mem-4` maps to `Memory4.tsx`).
-3. Import the sequence stylesheet from the component, typically `./styles/MemoryN.css`.
-4. Run `npm run typecheck`, `npm run lint`, and `npm run build`.
-5. Verify the Helix node becomes available and that the view renders for the correct persona.
+3. Run `npm run typecheck`, `npm run lint`, and `npm run build`.
+4. Verify the Helix node becomes available and that the view renders for the correct persona.
 
 No separate sequence registry update is needed: the eager Vite glob discovers matching files. The metadata entry controls the node's visible title; the file path controls whether it is implemented.
 
