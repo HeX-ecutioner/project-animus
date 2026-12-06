@@ -77,13 +77,13 @@ export default function FullscreenGate({ onContinue, children }: FullscreenGateP
 
   if (continued) return <>{children}</>;
   return (
-    <main className="fixed inset-0 z-[100] text-white flex flex-col items-center justify-center p-6 select-none font-mono cursor-pointer"
+    <main className="fixed inset-0 flex items-center justify-center p-6 font-mono"
       onClick={handleOverlayClick}>
-      <div className="max-w-md w-full text-center space-y-6 p-8 rounded-lg border border-white/10 bg-[#0a0a0a] shadow-2xl">
-        <div className="inline-flex gap-2 px-3 py-1 bg-white/5 border border-white/10 rounded text-[10px] tracking-[0.25em] text-white/50">
+      <div className="max-w-md w-full text-center space-y-6 p-8 rounded-lg border border-white/10 bg-[#0a0a0a]">
+        <div className="inline-flex px-3 py-1 bg-white/5 border border-white/10 rounded text-[10px] tracking-[0.25em] text-white/50">
           PROJECT ANIMUS // SYSTEM INITIALIZATION
         </div>
-        <h1 className="text-xl sm:text-2xl font-black uppercase tracking-wider text-white">Fullscreen Required</h1>
+        <h1 className="text-2xl"><b>FULLSCREEN REQUIRED</b></h1>
         <p className="text-xs text-white/50 tracking-wider">Press <b>F11</b> or click anywhere to enter fullscreen</p>
       </div>
     </main>
