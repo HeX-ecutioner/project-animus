@@ -16,7 +16,6 @@
             "skills": [
                 "HTML5",
                 "CSS3",
-                "Sass",
                 "JavaScript",
                 "TypeScript",
                 "JSON",
@@ -27,17 +26,7 @@
             "title": "Frontend Frameworks & Libraries",
             "skills": [
                 "React",
-                "Next.js",
-                "Vue.js",
-                "Angular"
-            ]
-        },
-        {
-            "title": "Cross-Platform Development",
-            "skills": [
-                "React Native",
-                "Flutter",
-                "Electron"
+                "Next.js"
             ]
         },
         {
@@ -57,24 +46,7 @@
                 "Node.js",
                 "Express",
                 "FastAPI",
-                "Flask",
-                "Django",
-                "Spring Boot"
-            ]
-        },
-        {
-            "title": "Databases, BaaS & ODMs",
-            "skills": [
-                "PostgreSQL",
-                "MySQL",
-                "SQLite",
-                "Redis",
-                "MongoDB",
-                "Firestore",
-                "Firebase",
-                "Supabase",
-                "Mongoose",
-                "Cassandra"
+                "Flask"
             ]
         },
         {
@@ -124,10 +96,7 @@
                 "Google Cloud Platform",
                 "Vercel",
                 "Netlify",
-                "Cloudflare",
-                "Docker",
-                "Kubernetes",
-                "Nginx"
+                "Cloudflare"
             ]
         },
         {
@@ -135,8 +104,7 @@
             "skills": [
                 "Git",
                 "GitHub",
-                "GitHub Actions",
-                "GitLab"
+                "GitHub Actions"
             ]
         },
         {
@@ -162,12 +130,10 @@
             "title": "Build, Lint & Package Tooling",
             "skills": [
                 "Vite",
-                "Webpack",
                 "esbuild",
                 "Babel",
                 "ESLint",
                 "npm",
-                "pnpm",
                 "CMake",
                 "Gradle",
                 "Maven"
@@ -176,7 +142,6 @@
         {
             "title": "Testing & Authentication",
             "skills": [
-                "Jest",
                 "Vitest",
                 "Pytest"
             ]
