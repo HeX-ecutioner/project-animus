@@ -1,42 +1,58 @@
 <div align="center">
   <img src="./public/logo.webp" width="160" alt="Project Animus logo" />
-
   <h1>PROJECT ANIMUS</h1>
-  <p><strong>A personal portfolio, reimagined as an interactive genetic-memory system. <br> Choose an archetype. Explore its memories. Follow the Helix.</strong></p>
-
   <p>
-    <a href="./package.json">
-      <img src="https://img.shields.io/badge/version-1.0.0-8b5cf6?style=for-the-badge" alt="Version 1.0.0" />
-    </a>
-    <a href="./package.json">
-      <img src="https://img.shields.io/badge/codename-Whiteroom-06b6d4?style=for-the-badge" alt="Codename Whiteroom" />
-    </a>
+      <img src="https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/HeX-ecutioner/project-animus/main/package.json&query=$.version&label=version&color=22c55e&style=for-the-badge
+      " alt="Version" />
+      <img src="https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/HeX-ecutioner/project-animus/main/package.json&query=$.codename&label=codename&color=3b82f6&style=for-the-badge
+      " alt="Codename" />
+      <img src="https://img.shields.io/badge/license-MIT-f97316?style=for-the-badge" alt="License" />
   </p>
 
   <p>
-    <a href="#screenshots">Screenshots</a> ·
-    <a href="#experience-the-memories">Explore</a> ·
-    <a href="#get-started">Get started</a> ·
+    <a href="#️-get-started">Get started</a> ·
+    <a href="#-deployment">Deployment</a> ·
+    <a href="./screenshots/">Screenshots</a> ·
     <a href="./docs/ARCHITECTURE.md">Architecture</a>
   </p>
 </div>
 
----
+## 🧭 The Experience
 
-## 🧭 The experience
+***Project Animus*** is a cinematic personal portfolio reimagined as an interactive genetic-memory interface inspired by ***Assassin's Creed*** and ***Grand Theft Auto V***. Instead of a traditional scrolling page, it lets visitors switch between three distinct subject archetypes and explore their memories through an animated HUD.
 
-Project Animus is a cinematic, keyboard-friendly portfolio inspired by the memory interface of *Assassin's Creed* and the character switching of *Grand Theft Auto V*. Instead of presenting one long page, it lets you choose between three subject archetypes and explore their memories through an animated HUD.
+## ✨ Core Systems
 
-### ✨ Core systems
-
-| System | Icon | What it does |
+| System | Icon | Function |
 |---|---|---|
-| **Animus subsystem** | <img src="./src/assets/icons/Animus.svg" width="36" style="filter: invert(1)" alt="Animus mark" /> | Fullscreen initialization, animated synchronization, and persona selector. |
-| **Helix** | <img src="./src/assets/icons/Helix.svg" width="36" style="filter: invert(1)" alt="Helix icon" /> | Browse six memory slots per persona and see which sequences are ready to explore. `[H]` |
-| **Shifter** | <img src="./src/assets/icons/Shifter.svg" width="36" style="filter: invert(1)" alt="Shifter icon" /> | Open a radial archetype switcher without leaving the main experience. `[Shift] (Hold)` |
-| **Pigeon** | <img src="./src/assets/icons/Pigeon.svg" width="36" style="filter: invert(1)" alt="Pigeon icon" /> | Send a message through a themed contact form with validation and delivery feedback. `[P]` |
+| **Animus Subsystem** | <img src="./src/assets/icons/Animus.svg" width="36" style="filter: invert(1)" alt="Animus" /> | Fullscreen initialization, animated synchronization, and persona selector. |
+| **Helix** `[H]` | <img src="./src/assets/icons/Helix.svg" width="36" style="filter: invert(1)" alt="Helix" /> | Browse six memory slots per persona and see which sequences are ready to explore. |
+| **Shifter** `(Hold) [Shift]` | <img src="./src/assets/icons/Shifter.svg" width="36" style="filter: invert(1)" alt="Shifter" /> | Open a radial archetype switcher without leaving the main experience.  |
+| **Pigeon** `[P]` | <img src="./src/assets/icons/Pigeon.svg" width="36" style="filter: invert(1)" alt="Pigeon" /> | Send a message through a themed contact form with validation and delivery feedback. |
 
-The interface combines custom SVG icon assets, inline SVG HUD graphics, canvas effects, CSS, and Framer Motion transitions. Persona accents carry through the selector, memory navigation, and HUD controls.
+*Persona accents carry through the selector, memory navigation, and HUD controls.*
+## 🧰 Tech Stack Used
+
+<table align="center">
+  <tr>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/catppuccin/typescript-react.svg" alt="React" height="44" /><br /><b>React</b></td>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/devicon/typescript.svg" alt="TypeScript" height="44" /><br /><b>TypeScript</b></td>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/thesvg-color/vite.svg" alt="Vite" height="44" /><br /><b>Vite</b></td>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/devicon/tailwindcss.svg" alt="Tailwind CSS" height="44" /><br /><b>Tailwind CSS</b></td>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/devicon/motion.svg" alt="Motion" height="44" /><br /><b>Motion</b></td>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/devicon/emailjs.svg" alt="EmailJS" height="44" /><br /><b>EmailJS</b></td>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/devicon/vercel.svg" alt="Vercel" height="44" /><br /><b>Vercel</b></td>
+    <td align="center" width="12.5%"><img src="https://api.iconify.design/logos/github-actions.svg" alt="GitHub Actions" height="44" /><br /><b>GitHub Actions</b></td>
+  </tr>
+</table>
+
+- **React + TypeScript** — Single-page architecture with strictly typed memory interfaces.
+- **Vite** — Fast HMR development, asset bundling, and optimized production builds.
+- **Tailwind CSS v4** — Utility-first layout engine and dynamic theme token system.
+- **Motion** — Choreographed transitions and tactile interaction feedback.
+- **EmailJS** — Client-side contact form delivery without a backend server.
+- **Vercel** — Automated preview deployments and edge hosting.
+- **GitHub Actions** — Continuous integration and automated build pipelines.
 
 ## 📸 Screenshots
 
@@ -87,19 +103,19 @@ The interface combines custom SVG icon assets, inline SVG HUD graphics, canvas e
 
 ## 🧠 Experience the memories
 
-Every archetype has six indexed memory slots. Implemented sequences open as interactive portfolio sections; unfinished slots remain visible as clearly labeled placeholders.
+Every archetype has six indexed memory slots. Implemented sequences open as interactive portfolio sections.
 
 | Archetype | Available memories |
 |---|---|
 | 🧑‍💻 **Professional** | Bio · Education · Projects · Skills |
 | 🎨 **Casual** | Personal Blog |
-| 🎮 **Gamer** | Assassin's Creed lineage |
+| 🎮 **Gamer** | Assassin's Creed |
 
 **6 of 18 memory sequences are implemented.** The current set includes:
 
-- **Professional:** biography, academic archive, GitHub project vault, and an interactive skills board.
-- **Casual:** mock editorial posts with tag filtering and a focused reading view.
-- **Gamer:** an 18-character Assassin's Creed chronology with image-slice selection, character details, and an era timeline.
+- **Professional:** Biography, academic archive, GitHub project vault, and an interactive skills board.
+- **Casual:** Mock editorial posts with tag filtering and a focused reading view.
+- **Gamer:** An 18-character Assassin's Creed chronology with image-slice selection, character details, and an era timeline.
 
 ## 🎛️ Controls
 
@@ -107,13 +123,12 @@ Every archetype has six indexed memory slots. Implemented sequences open as inte
 |---|---|
 | `F11` or click | Enter fullscreen to begin |
 | `←` / `→` | Browse personas or move through lineage entries |
-| `Enter` / `Space` | Confirm a persona or interact with the active sequence |
+| `Enter` | Confirm a persona or interact with the active sequence |
 | `H` | Toggle the Helix memory navigator |
-| Hold `Shift`, point to a persona, release | Open the Shifter and switch archetypes |
+| (Hold) `Shift`, point to a persona, release | Open the Shifter and switch archetypes |
 | `P` | Open the Pigeon contact form |
 | `Esc` | Close an active dialog or selector |
 
-The Assassin's Creed lineage also supports click-and-hold or arrow-key browsing. Individual memory views may provide their own controls; their on-screen hints take precedence.
 
 ## 🛠️ Get started
 
@@ -121,6 +136,8 @@ The Assassin's Creed lineage also supports click-and-hold or arrow-key browsing.
 
 - **Node.js** `^20.19.0` or `>=22.12.0`
 - npm (included with Node.js)
+- **Tailwind CSS v4** `^4.2.2`
+- **Motion** `^15.0.1`
 
 ### Run locally
 
@@ -148,40 +165,17 @@ VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_PUBLIC_KEY=your_public_key
 ```
 
-These `VITE_*` values are included in browser code. Use only EmailJS's designated public key here; never put private credentials in frontend environment variables. Restart the Vite server after changing environment values.
-
-## 🧰 Built with
-
-<table align="center">
-  <tr>
-    <td align="center" width="16%"><img src="https://api.iconify.design/devicon/react.svg" alt="React logo" height="44" /><br /><b>React</b></td>
-    <td align="center" width="16%"><img src="https://api.iconify.design/devicon/typescript.svg" alt="TypeScript logo" height="44" /><br /><b>TypeScript</b></td>
-    <td align="center" width="16%"><img src="https://api.iconify.design/devicon/vite.svg" alt="Vite logo" height="44" /><br /><b>Vite</b></td>
-    <td align="center" width="16%"><img src="https://api.iconify.design/devicon/tailwindcss.svg" alt="Tailwind CSS logo" height="44" /><br /><b>Tailwind CSS</b></td>
-    <td align="center" width="16%"><img src="https://api.iconify.design/logos/framer.svg" alt="Framer logo" height="44" /><br /><b>Framer Motion</b></td>
-    <td align="center" width="16%"><img src="https://api.iconify.design/devicon/emailjs.svg" alt="EmailJS logo" height="44" /><br /><b>EmailJS</b></td>
-  </tr>
-</table>
-
-- **React + TypeScript** for the single-page application and typed memory interfaces.
-- **Vite** for development, asset processing, and production builds.
-- **Tailwind CSS v4 + component stylesheets** for layout and visual systems.
-- **Framer Motion** for cinematic transitions and interaction feedback.
-- **Canvas 2D and SVG** for particle fields, game boards, diagrams, and HUD details.
-- **GitHub REST API, Iconify, and SVG icon sources** for live project and technology details.
-- **EmailJS** for optional client-side contact delivery.
+⚠️ These `VITE_*` values are included in browser code. Use only EmailJS's designated public key here; never put private credentials in frontend environment variables. Restart the Vite server after changing environment values.
 
 ## 🧪 Development commands
 
 | Command | Purpose |
 |---|---|
-| `npm run dev` | Start the local Vite development server. |
 | `npm run typecheck` | Check TypeScript without emitting build output. |
 | `npm run lint` | Run ESLint. |
 | `npm run build` | TypeScript project build followed by the Vite production build. |
 | `npm run preview` | Preview the production build locally. |
-
-There is no automated test script configured yet.
+| `npm run dev` | Start the local Vite development server. |
 
 ## 🚀 Deployment
 
@@ -193,7 +187,7 @@ Production releases are deployed to Vercel by [`.github/workflows/deploy.yml`](.
 2. Link a local checkout to that project with the Vercel CLI (`vercel link`). Add the `orgId` and `projectId` from `.vercel/project.json` as GitHub repository **Actions secrets** named `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID`.
 3. Create a Vercel access token and add it as the `VERCEL_TOKEN` GitHub repository **Actions secret**.
 
-Keep the token private; do not commit it or add it to frontend environment variables. The workflow needs all three secrets to authenticate and deploy.
+⚠️ Keep the token private; do not commit it or add it to frontend environment variables. The workflow needs all three secrets to authenticate and deploy.
 
 ### Publish a production deployment
 
@@ -206,37 +200,13 @@ git push origin vx.y.z
 
 The workflow pulls the production Vercel settings, builds production artifacts, then deploys those prebuilt artifacts. Check the run under the repository's **Actions** tab; the deployment is ready when the workflow completes successfully. Since the trigger matches any tag, only push tags when you intend to start a deployment.
 
-## 🗺️ Project map
-
-```yml
-src/
-├── App.tsx                 # Lifecycle orchestration and top-level screen selection
-├── context.tsx             # Animus lifecycle and persona/memory shared state
-├── types.ts                # Lifecycle, persona, and memory ID contracts
-├── components/
-│   ├── Loading.tsx         # Normal boot and randomized secret-boot entry
-│   ├── SelectPersona.tsx   # Archetype selection and synchronization
-│   ├── Helix.tsx           # Memory navigator and sequence resolver
-│   ├── Shifter.tsx         # In-session persona switching
-│   ├── Pigeon.tsx          # Contact form and EmailJS integration
-│   ├── sequences/          # Persona-specific memory experiences
-│   └── secrets/            # Secret loading and experimental easter eggs
-├── data/                   # Persona, memory, skills, and lineage metadata
-├── services/               # GitHub data and technology-icon resolution
-├── assets/                 # SVG icons, portraits, logos, and lineage artwork
-└── utils/                  # Fullscreen initialization gate
-```
-
-See **[Architecture](./docs/ARCHITECTURE.md)** for the lifecycle diagram, component boundaries, data contracts, integration behavior, keyboard ownership, and instructions for adding a memory sequence. Browse **[CHANGELOG](./CHANGELOG.md)** for release history.
-
 ## ⚠️ Current scope
 
 - Twelve memory slots are still placeholders; Helix identifies them as unavailable.
 - The Casual blog currently uses mock posts.
 - The resume action in the Professional Bio is intentionally disabled.
-- `HiddenGames` and `RandomCursor` exist as experimental components but are not mounted by the active app shell.
 
-## 📄 License
+## ⚖️ License
 
 This project is distributed under the [MIT License](./LICENSE).
 
