@@ -3,11 +3,12 @@
         {
             "title": "Programming & Scripting Languages",
             "skills": [
-                "C",
-                "C++",
                 "Java",
                 "Python",
+                "C",
+                "Kotlin",
                 "GNU Bash",
+                "C++",
                 "PowerShell"
             ]
         },
@@ -33,11 +34,10 @@
             "title": "UI Systems, 3D & Motion",
             "skills": [
                 "Tailwind CSS",
-                "Bootstrap",
+                "Material Design",
                 "Material UI",
                 "Motion",
-                "Three.js",
-                "WebGL"
+                "Three.js"
             ]
         },
         {
@@ -55,9 +55,15 @@
                 "NumPy",
                 "Pandas",
                 "Matplotlib",
-                "scikit-learn",
-                "Jupyter",
-                "Google Colab"
+                "scikit-learn"
+            ]
+        },
+        {
+            "title": "Databases & Caching",
+            "skills": [
+                "SQLite",
+                "MongoDB",
+                "Redis"
             ]
         },
         {
@@ -72,10 +78,10 @@
         {
             "title": "AI Models & Assistants",
             "skills": [
-                "ChatGPT",
                 "Gemini",
-                "Copilot",
+                "ChatGPT",
                 "Claude",
+                "Copilot",
                 "Grok",
                 "Deepseek"
             ]
@@ -83,20 +89,20 @@
         {
             "title": "AI-Enabled IDEs & Coding Agents",
             "skills": [
-                "Cursor",
-                "Windsurf",
+                "GitHub Copilot",
                 "Antigravity",
                 "Claude Code",
-                "GitHub Copilot"
+                "Codex",
+                "Cursor",
+                "Windsurf"
             ]
         },
         {
             "title": "Cloud Platforms & Containerization",
             "skills": [
-                "Google Cloud Platform",
+                "GCP",
                 "Vercel",
-                "Netlify",
-                "Cloudflare"
+                "Netlify"
             ]
         },
         {
@@ -122,6 +128,7 @@
                 "Visual Studio Code",
                 "IntelliJ IDEA",
                 "PyCharm",
+                "Android Studio",
                 "Nano",
                 "Vim"
             ]
