@@ -3,8 +3,11 @@
 src/data/*.json linguist-documentation=false
 src/data/*.json linguist-detectable
 
-github.svg linguist-documentation=false
-github.svg linguist-detectable
+Animus.svg linguist-documentation=false
+Animus.svg linguist-detectable
+
+.github/*.md linguist-documentation=false
+.github/*.md linguist-detectable
 
 *.yml linguist-documentation=false
 *.yml linguist-detectable
