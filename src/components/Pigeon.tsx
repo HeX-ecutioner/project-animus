@@ -180,7 +180,7 @@ export function Pigeon() {
       <AnimatePresence>
         {open && (
           <div className="fixed inset-0 z-9999 grid place-items-center overflow-y-auto bg-black/92 p-[clamp(20px,5vw,56px)] backdrop-blur-[10px]"
-            style={style} role="presentation" onClick={e => e.target === e.currentTarget && close()}>
+            style={style} role="presentation">
             <motion.section className="relative flex max-h-[calc(100dvh-40px)] w-[min(768px,calc(100vw-48px))] flex-col overflow-hidden border border-[color-mix(in_srgb,var(--accent)_55%,rgba(220,226,230,0.22))] bg-[#06080c]/97 font-ui-mono text-[9px] leading-[1.4] uppercase tracking-[0.12em] text-white shadow-[0_24px_60px_rgba(0,0,0,0.85),0_0_30px_color-mix(in_srgb,var(--accent)_16%,transparent)]"
               role="dialog" id="pigeon-dialog" aria-modal="true" aria-labelledby="pigeon-title"
               initial={{ opacity: 0, scale: 1.3 }} animate={{ opacity: 1, scale: 1.3 }} exit={{ opacity: 0, scale: 1.25 }}>
@@ -201,9 +201,10 @@ export function Pigeon() {
 
                 {FIELDS.map(([name, title, detail, placeholder, max]) => {
                   const err = errors[name];
-                  const inputCls = ` w-full border bg-[#0e1218]/70 px-2.5 py-2 font-ui-mono text-[12px] normal-case tracking-[0.04em] text-white placeholder:text-[9.5px] placeholder:uppercase placeholder:text-white/22 focus:border-(--accent) focus:shadow-[0_0_12px_color-mix(in_srgb,var(--accent)_22%,transparent)] focus:outline-none ${err ? 'border-[#ef4444]' : 'border-white/14'}`;
+                  const inputCls = `w-full border bg-[#0e1218]/70 px-2.5 py-2 font-ui-mono text-[12px] normal-case tracking-[0.04em] text-white caret-white [color-scheme:dark] placeholder:text-[9.5px] placeholder:uppercase placeholder:text-white/22 [&:-webkit-autofill]:[box-shadow:0_0_0_1000px_#0b0e14_inset] [&:-webkit-autofill]:[-webkit-text-fill-color:#ffffff] [&:-webkit-autofill]:[transition:background-color_999999s_ease-in-out_0s] focus:border-(--accent) focus:shadow-[0_0_12px_color-mix(in_srgb,var(--accent)_22%,transparent)] focus:outline-none ${err ? 'border-[#ef4444]' : 'border-white/14'}`;
                   const shared = {
                     id: `pigeon-${name}`, name, maxLength: max, disabled: sending, placeholder,
+                    autocomplete: 'off',
                     value: data[name],
                     onChange: (e: SyntheticEvent<HTMLInputElement | HTMLTextAreaElement>) => {
                       const val = e.currentTarget.value;
