@@ -2,11 +2,9 @@
   <img src="./public/logo.webp" width="160" alt="Project Animus logo" />
   <h1>PROJECT ANIMUS</h1>
   <p>
-      <img src="https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/HeX-ecutioner/project-animus/main/package.json&query=$.version&label=version&color=22c55e&style=for-the-badge
-      " alt="Version" />
-      <img src="https://img.shields.io/badge/dynamic/json?url=https://raw.githubusercontent.com/HeX-ecutioner/project-animus/main/package.json&query=$.codename&label=codename&color=3b82f6&style=for-the-badge
-      " alt="Codename" />
-      <img src="https://img.shields.io/badge/license-MIT-f97316?style=for-the-badge" alt="License" />
+      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHeX-ecutioner%2Fproject-animus%2Fmain%2Fpackage.json&query=%24.version&label=version&color=00640f&style=for-the-badge" alt="Version" />
+      <img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FHeX-ecutioner%2Fproject-animus%2Fmain%2Fpackage.json&query=%24.codename&label=codename&color=00579a&style=for-the-badge" alt="Codename" />
+      <img src="https://img.shields.io/badge/license-MIT-ff6100?style=for-the-badge" alt="License" />
   </p>
 
   <p>
