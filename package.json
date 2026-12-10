@@ -3,7 +3,7 @@
   "name": "project-animus",
   "author": "Sagnik Maitra",
   "private": true,
-  "version": "1.0.2",
+  "version": "1.0.3",
   "codename": "Whiteroom",
   "type": "module",
   "scripts": {

@@ -2,6 +2,17 @@
 
 All notable changes to **Project Animus** are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.0.3-whiteroom] - 2026-12-11
+
+### Changed
+- Updated skills list in `skills.json` for accuracy and completeness.
+
+### Fixed
+- Adjusted tech icon label sizing and wrapping in `Professional/Memory5`.
+- Preserved exact input field colors and typography across focus, autofill, and validation states in `Pigeon`.
+- Prevented `Pigeon` from closing upon clicking outside the dialog box.
+- Updated badge links in `README.md` that sync with version and codename changes.
+
 ## [1.0.2-whiteroom] - 2026-12-07
 
 ### Added
