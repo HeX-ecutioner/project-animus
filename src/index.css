@@ -30,6 +30,9 @@
   --animate-vault-enter: vaultEnter 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-vault-tile: vaultTileIn 0.34s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 45ms) both;
   --animate-vault-pulse: vaultPulse 1.8s ease-in-out infinite;
+  --animate-hidden-game-open: hiddenGameOpen 160ms ease-out both;
+  --animate-hidden-game-close: hiddenGameClose 140ms ease-in both;
+  --animate-bonnie-strobe: bonnieStrobe 0.8s steps(2, end) infinite;
 
   @keyframes atmospherePulse {
     0%,
@@ -162,6 +165,42 @@
       transform: scaleY(1);
     }
   }
+
+  @keyframes hiddenGameOpen {
+    from {
+      opacity: 0;
+      transform: scale(0.97) translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+
+  @keyframes hiddenGameClose {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(0.97) translateY(5px);
+    }
+  }
+
+  @keyframes bonnieStrobe {
+    0%,
+    100% {
+      border-color: var(--accent);
+      box-shadow: 0 0 5px color-mix(in srgb, var(--accent), transparent 20%);
+      color: white;
+    }
+    50% {
+      border-color: color-mix(in srgb, var(--accent), white 30%);
+      box-shadow: 0 0 16px color-mix(in srgb, var(--accent), transparent 5%);
+      color: var(--accent);
+    }
+  }
 }
 
 #root:has(.ac-metadata) :is(.ac-root, :has(.ac-root)) ~ * {
@@ -170,12 +209,9 @@
 
 @utility mask-grid-radial {
   mask-image: radial-gradient(ellipse at center, black 15%, transparent 75%);
-  -webkit-mask-image: radial-gradient(
-    ellipse at center,
-    black 15%,
-    transparent 75%
-  );
+  -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 75%);
 }
+
 @utility no-scrollbar {
   scrollbar-width: none;
   &::-webkit-scrollbar {
