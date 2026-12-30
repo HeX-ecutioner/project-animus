@@ -2,6 +2,24 @@
 
 All notable changes to **Project Animus** are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [1.1.0-beta.1-meadow] - 2026-12-31
+
+### ⚠️ This is an early beta release that contains known bugs and is not recommended for critical use. For the latest stable version, please continue using v1.0.3.
+
+### Added
+- Added Easter egg discovery support through `Bonnie`, an HUD control that appears after the first hidden feature is found.
+- Added hidden Snake, Tetris, and Sokoban games, activated by typing `snake`, `tetris`, or `sokoban` and lazy-loaded for faster initial startup.
+- Added a project metadata terminal activated by typing `metadata`, with Escape and backdrop controls.
+- Added a randomized cursor-effects Easter egg activated by the Konami Code.
+- Included `copilot-instructions.md` and `sequences.instructions.md` inside `.github` to enforce architecture, Tailwind v4, motion/react, and HUD keyboard-isolation rules.
+
+### Changed
+- Updated SVG language weights and allowed Linguist detection for Markdown files inside `.github`.
+
+### Known Bugs
+- `Bonnie` Toggle Glitch: The Konami Code for `RandomCursor` or `Sokoban` conflicts because of the `B` key.
+- Easter egg features are implemented but require further polishing and refinement.
+
 ## [1.0.3-whiteroom] - 2026-12-11
 
 ### Changed
