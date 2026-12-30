@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <title>Bonnie Easter egg icon</title>
+  <g stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M39 54 30 15c-2.4-10.5 10.7-15.7 17-6.7L64 42"/>
+    <path d="m89 54 9-39c2.4-10.5-10.7-15.7-17-6.7L64 42"/>
+    <path d="M18 75c0-21 18.5-36 46-36s46 15 46 36v10c0 24-18.5 39-46 39S18 109 18 85z"/>
+  </g>
+  <g fill="currentColor">
+    <circle cx="47" cy="76" r="4"/>
+    <circle cx="81" cy="76" r="4"/>
+    <path d="m64 85 7 7-7 5-7-5z"/>
+  </g>
+  <path d="M64 97v7m0 0c-4 6-9 6-14 3m14-3c4 6 9 6 14 3" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>
+</svg>
